@@ -5,6 +5,9 @@ namespace App\Providers;
 use App\Domain\Poems\PoemCatalog;
 use App\Domain\Random\RandomSource;
 use App\Domain\Random\SecureRandomSource;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,6 +29,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        // HTTP-REQ-009: one round needs about ten requests; 30 per minute per IP leaves room.
+        RateLimiter::for('ritual', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
     }
 }

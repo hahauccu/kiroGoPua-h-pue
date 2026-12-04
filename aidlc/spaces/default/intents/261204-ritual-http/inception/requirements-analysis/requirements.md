@@ -2,6 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-ritual-http/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：D-07、D-19、ritual-rules「永遠不要 1、2」；Q1–Q4（Kiro 代為決定）
+> 測試：`tests/Feature/Ritual/RitualHttpTest.php`（含 HTTP-REQ-005 的 property-based test）
 
 ## Introduction
 

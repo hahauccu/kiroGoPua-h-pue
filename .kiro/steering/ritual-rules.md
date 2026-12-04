@@ -48,7 +48,7 @@ const { outcome } = await post('/ritual/throw');
 playToss(outcome);
 ```
 
-擋下它的：ritual-http spec 的測試「任何前端送來的結果欄位都被忽略」（待實作）。
+擋下它的：前端不在本規則的程式範圍內；伺服器端由 `RitualController` 只接受動作名稱（`POST /ritual/draw`、`/ritual/throw`），結果一律由伺服器產生。前端動畫 spec（13–17）會加入對應檢查。
 
 ### 2. 永遠不要採信前端送來的結果、籤號、seed 或機率
 
@@ -62,7 +62,7 @@ $stick = $request->integer('stick');
 $stick = $session->currentStick();
 ```
 
-擋下它的：ritual-http、share-link spec 的測試（待實作）。
+擋下它的：`tests/Feature/Ritual/RitualHttpTest.php` 的 HTTP-REQ-005 PBT（同一個 seed 跑兩次，一次附上隨機偽造的 body、query、header，回應必須完全相同）與 HTTP-REQ-006 arch test（`RitualController` 不得使用 `Request`）。故意讓控制器讀 `stick` 時，PBT 立刻失敗。share-link spec 會再加上分享紀錄的檢查（待實作）。
 
 ### 3. 永遠不要改權重或用浮點數比較
 
