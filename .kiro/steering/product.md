@@ -4,24 +4,30 @@ inclusion: always
 
 # 產品：Oracle Sticks
 
-> 同步來源：`aidlc/spaces/default/intents/261204-oracle-sticks-scope/`（Ideation 階段）。
-> 本檔只記錄已確認的內容。scope intent 核准後補齊其餘章節。
+> 同步來源：`aidlc/spaces/default/intents/261204-oracle-sticks-scope/ideation/intent-capture/intent-statement.md`（完整版與決定來源在該檔）。
 
-## 已確認
+## 概念
 
-- **名稱**：Oracle Sticks
-- **活動**：Kiroween 2026 hackathon
-- **概念**：重現台灣廟宇的求籤儀式（抽籤 + 擲筊），把這個有三千年歷史的隨機數產生器改造成決策工具。
-- **評審測試**：評審可免費測試，期限為 1 月 29 日（年份待確認）。核心功能不得依賴付費 LLM。
+重現台灣廟宇的求籤儀式（抽籤 + 擲筊），把這個有三千年歷史的隨機數產生器改造成決策工具。參加 Kiroween 2026 hackathon；評審免費測試到 2027-01-29。
 
-## 待確認（見 `ideation/intent-capture/intent-capture-questions.md`）
+## 流程
 
-- 儀式流程與決策工具的運作方式
-- 籤詩套數與解籤內容來源
-- 帳號、紀錄、分享
-- 介面語言
-- 參賽類別、時程、部署平台
+開始 → 默想問題（60 秒或按「想好了」）→ 搖籤、一支籤落地 → 擲筊 → 聖筊：到籤詩櫃取籤詩 → 看籤詩與解籤 → 選填姓名產生專屬連結。
+
+- 擲筊一次，聖筊就成功；笑筊、陰筊算失敗，可以重抽或離開；立筊顯示「神明顯靈」並再擲一次，不計次數。
+- 包含第一次最多抽 3 次；用完顯示「今日緣分未到，建議明天再來」，只有「重試」回首頁。
+
+## 內容與語言
+
+- 六十甲子籤 60 首，之後可加其他套。傳統吉凶等級並附英文。
+- 英譯與中英解籤在開發時用 AI 產生、人工審稿，存成靜態資料。
+- 預設英文，可切換繁中。中文原詩旁有按鈕展開英文翻譯與解釋。
+- 擲筊結果文案：The gods say OK.（聖筊）／The gods laugh.（笑筊）／The gods say no.（陰筊）／The gods are here.（立筊）
+
+## 不做
+
+帳號、抽籤前的擲筊請示、三聖筊、可驗證公平。
 
 ## Intent 待辦
 
-scope intent 的 Scope Definition 階段核准後填入。已知的第一個實作 intent：`project-bootstrap`。
+scope-definition 階段核准後填入（19 個 spec）。

@@ -223,3 +223,102 @@
 **Event**: DECISION_RECORDED
 **Stage**: intent-capture
 **Details**: 使用者提供 Kiroween 評分重點（Technological Implementation 20%：Specs、Steering、Hooks、MCP、PBT），整理於 knowledge > kiroween-judging.md。
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T08:40:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 59e886a Add Kiro steering, AI-DLC scope intent, and 3D ritual prototype（main，未 push）
+**Person Reply**: 1 go
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-04T08:45:00Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: Q13: B（有資料庫；正式環境使用者部署的 MySQL，本機 SQLite）。Q24: X（同上）。Q23: 部分（左右兩片各自計算，每片「49.5 正、49.5 反、0.5 立」，合計 99.5% 待確認）。spec 切分交由 Kiro 依理解提出。
+**Person Reply**: spec 你用理解 幫我切 / 後端 走有db 好了 我在部署 本地可以先用sqllite / 4 左右各算一次 49.5 正 49.5反 0.5立
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-04T08:50:00Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: Q23: A（每片 49.75 / 49.75 / 0.5）。另要求結果文案寫成 "God says OK / God laughs / God says nothing"，對應方式與主詞待確認（新增 Q25）。
+**Person Reply**: a 吧 另外可以再出結果是 寫 god says ok  or god laugh or god say nothing
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-04T08:55:00Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: Q25: 主詞 D（The gods）。查詢立筊意義（Wikipedia、JinBodhi），兩種說法記入 knowledge > jiaobei-research.md，並提出文案草稿。
+**Person Reply**: D 查一下 立交的意義 補文案
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-04T09:00:00Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: Q25 文案核准；Q23 立筊處理為 E（神明顯靈，再擲一次，不計次數）。文案已套用到 prototype.html。
+**Person Reply**: ok
+
+---
+
+## Question Answered
+**Timestamp**: 2026-12-04T09:10:00Z
+**Event**: QUESTION_ANSWERED
+**Stage**: intent-capture
+**Details**: 依建議：Q10 Blade + Alpine.js + three.js + JSON 端點；Q11 先試 Kiro 內建 PBT，備案 Pest 自寫 generator；Q14 A（待確認 2026 類別）；Q15 A（截止日未提供）；Q16 3 個 express、16 個 classic；Q17 A；19 個 spec 清單採用。Q12：repo 公開，部署細節不進 repo，由使用者在自己機器上處理。
+**Person Reply**: 照建議 因為repo 是公開的 很多我在機器上做就好
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-04T09:10:00Z
+**Event**: GATE_APPROVED
+**Stage**: rough-mockups
+**Details**: 使用者核准原型第 3 版（含 Q25 文案）。
+
+---
+
+## Stage Completed
+**Timestamp**: 2026-12-04T09:10:00Z
+**Event**: STAGE_COMPLETED
+**Stage**: rough-mockups
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T09:12:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: intent-capture
+**Details**: intent-statement.md、stakeholder-map.md；同步更新 .kiro/steering/product.md、tech.md、project-rules.md。
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-04T09:12:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: intent-capture
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-04T09:20:00Z
+**Event**: GATE_APPROVED
+**Stage**: intent-capture
+**Details**: 核准 intent-statement.md、stakeholder-map.md（含「籤詩由使用者本人審稿」假設）；稽核檔名與本機路徑維持原狀。
+**Person Reply**: ok go
+
+---
+
+## Stage Completed
+**Timestamp**: 2026-12-04T09:20:00Z
+**Event**: STAGE_COMPLETED
+**Stage**: intent-capture

@@ -142,10 +142,10 @@
   <label class="pick"><span data-t="demoNext"></span>
     <select id="force">
       <option value="random">Random</option>
-      <option value="sheng">聖筊 Divine Yes</option>
-      <option value="xiao">笑筊 Laughing</option>
-      <option value="yin">陰筊 No</option>
-      <option value="li">立筊 Standing</option>
+      <option value="sheng">聖筊 The gods say OK</option>
+      <option value="xiao">笑筊 The gods laugh</option>
+      <option value="yin">陰筊 The gods say no</option>
+      <option value="li">立筊 The gods are here</option>
     </select>
   </label>
 </div>
@@ -184,11 +184,12 @@ const SAMPLE = {
   enExplain: 'Obstacles are clearing like clouds at sunrise. What you asked about is heading in a good direction. Stay with your plan and move forward with confidence.'
 };
 
+// Copy approved in Q25 (subject "The gods"). 立筊 = presence + throw again, not counted (Q23 E).
 const OUTCOMES = {
-  sheng: { faces: ['flat', 'round'],  zh: '聖筊', en: 'Divine Yes (Shèng)', mZh: '一平一凸，神明應允。', mEn: 'One flat, one round: the gods say yes.' },
-  xiao:  { faces: ['flat', 'flat'],   zh: '笑筊', en: 'Laughing (Xiào)',    mZh: '兩平面朝上，神明笑而不答。', mEn: 'Both flat sides up: the gods laugh and give no answer.' },
-  yin:   { faces: ['round', 'round'], zh: '陰筊', en: 'No (Yīn)',           mZh: '兩凸面朝上，神明不允。', mEn: 'Both rounded sides up: the gods say no.' },
-  li:    { faces: ['stand', 'round'], zh: '立筊', en: 'Standing (Lì)',      mZh: '筊杯立起，請再擲一次（本次不計）。', mEn: 'A block stands on its tips: throw again (this throw does not count).' }
+  sheng: { faces: ['flat', 'round'],  zh: '聖筊：神明應允',   en: 'The gods say OK.',  mZh: '一平一凸，就是這支籤。', mEn: 'One flat, one round. This is your stick.' },
+  xiao:  { faces: ['flat', 'flat'],   zh: '笑筊：神明笑而不答', en: 'The gods laugh.',   mZh: '也許心裡已有答案。靜下心，再抽一次。', mEn: 'They smile and say nothing. Draw again with a clear heart.' },
+  yin:   { faces: ['round', 'round'], zh: '陰筊：神明不允',   en: 'The gods say no.',  mZh: '不是這支籤，或時機未到。', mEn: 'Not this stick, or not this time.' },
+  li:    { faces: ['stand', 'round'], zh: '立筊：神明顯靈',   en: 'The gods are here.', mZh: '筊杯立起，極為罕見。再擲一次，聽神明的回答。', mEn: 'A block stands on its edge, a rare sign of their presence. Throw again to hear their answer.' }
 };
 
 const T = {

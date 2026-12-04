@@ -28,8 +28,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 7（Initialization 3 + Ideation 4）
-- **Completed**: 3
-- **In Progress**: intent-capture、rough-mockups
+- **Completed**: 4
+- **In Progress**: intent-capture（等待核准）
 
 ## Phase Progress
 - **Initialization**: Verified
@@ -45,12 +45,12 @@
 - [x] state-init — EXECUTE
 
 ### IDEATION PHASE
-- [-] intent-capture — EXECUTE
+- [x] intent-capture — EXECUTE
 - [ ] market-research — SKIP（hackathon 專案，不需要市場研究）
 - [ ] feasibility — SKIP（可行性在各機制 intent 內處理）
 - [ ] scope-definition — EXECUTE
 - [ ] team-formation — SKIP（單人開發）
-- [?] rough-mockups — EXECUTE（2026-12-04 由 SKIP 改為 EXECUTE：使用者要先看 demo 再決定前端技術）
+- [x] rough-mockups — EXECUTE（2026-12-04 由 SKIP 改為 EXECUTE：使用者要先看 demo 再決定前端技術）
 - [ ] approval-handoff — EXECUTE
 
 ### INCEPTION / CONSTRUCTION / OPERATION
@@ -60,10 +60,10 @@
 - **Lifecycle Phase**: IDEATION
 - **Current Stage**: intent-capture
 - **Next Stage**: scope-definition
-- **Status**: Waiting for answers（Q8/Q23、Q10、Q11、Q12、Q14–Q17、Q24）；rough-mockups 等待核准
-- **Last Updated**: 2026-12-04T06:53:13Z
+- **Status**: Awaiting approval（intent-capture）
+- **Last Updated**: 2026-12-04T09:10:00Z
 
 ## Session Resume Point
-- **Last Completed Stage**: state-init
-- **Next Action**: 使用者看過 `ideation/rough-mockups/prototype.html` 後核准或要求修改；回答剩餘問題後產生 `intent-statement.md` 和 `stakeholder-map.md`
-- **Pending Artifacts**: intent-statement.md, stakeholder-map.md
+- **Last Completed Stage**: rough-mockups
+- **Next Action**: 使用者核准 `intent-statement.md` 與 `stakeholder-map.md` 後，進入 scope-definition，產生 `scope-document.md` 與 `intent-backlog.md`（19 個 spec）
+- **Pending Artifacts**: scope-document.md, intent-backlog.md

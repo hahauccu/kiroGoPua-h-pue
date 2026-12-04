@@ -124,7 +124,7 @@ C. React starter kit（Inertia + React）
 D. 不用 starter kit，Blade + Alpine.js
 X. Other (please specify)
 
-[Answer]: 未定。使用者要先看 demo 的結果再決定。原型見 `ideation/rough-mockups/prototype.html`。
+[Answer]: X（看過 demo 後依建議）。不用 starter kit（無帳號）：Blade + Alpine.js + three.js（Vite 打包），後端提供 JSON 端點；前端只送出動作，播放伺服器回傳的結果。
 
 ## Q11. [Developer] Property-based test 的做法
 
@@ -135,7 +135,7 @@ B. 自己寫輕量 generator 與迴圈，搭配 Pest
 C. 由 Kiro 在 bootstrap 時評估後提出建議
 X. Other (please specify)
 
-[Answer]:
+[Answer]: X（依建議）。先試 Kiro spec 內建的 property-based testing；若不支援 PHP / Pest，改用 Pest 搭配自寫 generator（B）。測試注入固定 seed 的 `Random\Randomizer`，正式環境用 `Random\Engine\Secure`。
 
 ## Q12. [Developer] 部署平台
 
@@ -146,7 +146,7 @@ D. 自架 VPS
 E. 還沒決定，bootstrap 不處理部署
 X. Other (please specify)
 
-[Answer]:
+[Answer]: X。repo 是公開的，部署由使用者在自己的機器上處理；平台、主機、帳號、連線資訊都不進 repo。repo 只放與平台無關的部署準備（`.env.example`、建置指令、正式環境檢查清單）。
 
 ## Q13. [Developer] 資料庫
 
@@ -155,7 +155,7 @@ B. MySQL
 C. PostgreSQL
 X. Other (please specify)
 
-[Answer]: B。使用者已有 MySQL 資料庫。（待確認：位置、版本、測試用資料庫，見 Q24）
+[Answer]: B。要有資料庫（評估過不用資料庫的做法後，使用者選擇有資料庫）。正式環境用使用者部署的 MySQL；本機先用 SQLite。
 
 ---
 
@@ -169,14 +169,14 @@ C. Skeleton Crew（可重複使用的骨架）
 D. Costume Contest（介面設計）
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A（依建議）。2026 年官方類別名稱待使用者確認。
 
 ## Q15. [Lead] 時程
 
 A. 評審免費測試期限是 2027-01-29，請另外告訴我提交截止日
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A（依建議）。提交截止日未提供。
 
 ## Q16. [Lead] 後續機制 intent 走哪一條 AI-DLC 路線？
 
@@ -188,7 +188,7 @@ B. 全部走 classic
 C. 全部走 express
 X. Other (please specify)
 
-[Answer]:
+[Answer]: X（依建議）。project-bootstrap、kiro-automation、deployment 走 express；其餘 16 個走 classic。
 
 ## Q17. [Lead] EARS 需求的內文語言
 
@@ -197,7 +197,7 @@ B. 全英文
 C. 全繁中，例如「當使用者送出問題時，系統應產生擲筊結果」
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A
 
 ---
 
@@ -284,7 +284,34 @@ E. 這次不算，直接再擲一次，不消耗抽籤次數（建議；原型�
 F. 當成特殊彩蛋，例如「神明親臨」，直接算成功
 X. Other (please specify)
 
-[Answer]:
+[Answer]: A + E。左右兩片筊各自獨立計算：平面朝上 49.75%、凸面朝上 49.75%、立起 0.5%（整數權重 199 : 199 : 2，每片用 `random_int(0, 399)`）。組合結果：聖筊 49.50%、笑筊 24.75%、陰筊 24.75%、立筊約 1.00%。立筊：顯示「神明顯靈」，再擲一次，不消耗抽籤次數。
+
+---
+
+## Q25. [Product] 擲筊結果的英文文案
+
+使用者希望結果直接寫成 "God says OK"、"God laughs"、"God says nothing" 這類說法。
+
+對應方式：
+
+A. 聖筊 = God says OK；笑筊 = God laughs；陰筊 = God says no；立筊 = God says nothing（神明不明白，再擲一次）
+B. 聖筊 = God says OK；笑筊 = God laughs；陰筊 = God says nothing；立筊另取一句
+X. Other (please specify)
+
+主詞：
+
+C. "God"（使用者原案）
+D. "The gods"（台灣廟宇是多神信仰，各廟主神不同）
+X. Other (please specify)
+
+[Answer]: 主詞 D（The gods）。對應方式依研究調整後由使用者核准：
+
+| 結果 | 標題（EN） | 說明（EN） | 標題（中） | 說明（中） |
+|---|---|---|---|---|
+| 聖筊 | The gods say OK. | One flat, one round. This is your stick. | 聖筊：神明應允 | 一平一凸，就是這支籤。 |
+| 笑筊 | The gods laugh. | They smile and say nothing. Draw again with a clear heart. | 笑筊：神明笑而不答 | 也許心裡已有答案。靜下心，再抽一次。 |
+| 陰筊 | The gods say no. | Not this stick, or not this time. | 陰筊：神明不允 | 不是這支籤，或時機未到。 |
+| 立筊 | The gods are here. | A block stands on its edge, a rare sign of their presence. Throw again to hear their answer. | 立筊：神明顯靈 | 筊杯立起，極為罕見。再擲一次，聽神明的回答。 |
 
 ## Q24. [Developer] MySQL 的細節
 
@@ -295,4 +322,4 @@ X. Other (please specify)
 
 另請提供 MySQL 版本。連線資訊只放在 `.env`，不會進 repo。
 
-[Answer]:
+[Answer]: X。正式環境 MySQL 由使用者部署；本機開發先用 SQLite。（MySQL 版本、測試用資料庫待確認）

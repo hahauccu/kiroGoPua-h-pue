@@ -40,6 +40,17 @@ Jordan 的註解指出：
 
 沒有找到可靠的實測統計。各種說法都只描述它「非常少見」。
 
+立筊的意義有兩種說法（2026-12-04 查詢）：
+
+| 說法 | 內容 | 來源 |
+|---|---|---|
+| 神明不明白 | 至少一片立起，表示神明不明白問題，要重新擲 | [Wikipedia: Jiaobei](https://en.wikipedia.org/wiki/Jiaobei) |
+| 神明顯靈 | 極為罕見，被視為神明顯靈的明確徵兆；通常發生在信徒沒有所求、純粹表達虔誠的時候 | [JinBodhi: How to Properly Ask Questions with Moon Blocks](https://www.jinbodhi.org/en/how-to-properly-ask-questions-with-moon-blocks/) |
+
+同一來源（JinBodhi）對另外三種結果的說法：聖筊表示同意；陰筊表示否定，可能是時機不對；笑筊表示神明微笑不直接回答，可能是問題不清楚，或心裡其實已有答案。
+
+（以上為摘要改寫，非原文引用。）
+
 ## 文化上的其他規則（本專案不採用，但可作為之後的選項）
 
 - 只用筊杯、不搭配抽籤時，常要求連續三個聖筊；也有三次中兩次聖筊就算的說法。（Wikipedia）

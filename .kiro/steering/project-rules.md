@@ -16,7 +16,12 @@ inclusion: always
 
 - 需求使用 EARS 句型，關鍵字保持英文大寫：`WHEN`、`WHILE`、`IF … THEN`、`WHERE`、`THE <系統> SHALL`。
 - 每條需求有穩定 ID，格式 `<INTENT-CODE>-REQ-<NNN>`，例如 `BOOT-REQ-001`。AI-DLC 產出物和 Kiro spec 使用同一組 ID。
-- 待 scope intent 確認 EARS 內文語言後，更新本節。
+- 關鍵字用英文，內文用繁體中文，例如：`WHEN 使用者點擊筊杯, THE 系統 SHALL 由伺服器產生兩片筊的落地結果`。
+
+## 公開 repo
+
+- 這個 repo 是公開的。永遠不要把密鑰、`.env`、主機位址、部署平台帳號、資料庫連線資訊寫進 repo 或 commit message。
+- 部署細節由使用者在自己的機器上處理；repo 只放與平台無關的部署準備（`.env.example`、建置指令、檢查清單）。
 
 ## 不可違反的技術約束
 
