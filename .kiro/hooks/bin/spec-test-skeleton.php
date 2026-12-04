@@ -66,8 +66,8 @@ run(HOOK, 'PostFileSave', function () use ($argv): int {
 function requirementIds(string $markdown): array
 {
     $ids = [];
-    foreach (preg_split('/\R/', $markdown) ?: [] as $line) {
-        if (preg_match('/`?([A-Z][A-Z0-9]*-REQ-\d{3})`?\s*(.*)$/', $line, $m) === 1 && ! isset($ids[$m[1]])) {
+    foreach (preg_split('/\R/u', $markdown) ?: [] as $line) {
+        if (preg_match('/`?([A-Z][A-Z0-9]*-REQ-\d{3})`?\s*(.*)$/u', $line, $m) === 1 && ! isset($ids[$m[1]])) {
             $text = trim(str_replace('`', '', $m[2]));
             $ids[$m[1]] = mb_strlen($text) > 140 ? mb_substr($text, 0, 139).'…' : $text;
         }

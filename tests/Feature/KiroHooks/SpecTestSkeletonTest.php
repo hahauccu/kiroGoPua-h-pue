@@ -64,6 +64,15 @@ it('KIRO-REQ-019: produces the same file when run twice', function () {
     expect(file_get_contents($this->pending))->toBe($first);
 });
 
+it('KIRO-REQ-017: keeps Chinese text whole, including characters that contain byte 0x85', function () {
+    // 者 is E8 80 85; without the /u flag, \R treats 0x85 as a line break and cuts the text.
+    file_put_contents($this->root.'/.kiro/specs/demo-spec/requirements.md', "1. `DEMO-REQ-009` WHEN 開發者執行匯入指令, THE 系統 SHALL 寫入籤詩檔。\n");
+
+    skeleton($this->root);
+
+    expect(file_get_contents($this->pending))->toContain("it('DEMO-REQ-009: WHEN 開發者執行匯入指令, THE 系統 SHALL 寫入籤詩檔。')->todo();");
+});
+
 it('KIRO-REQ-016: ignores files that are not spec requirements', function (string $file) {
     $result = runHook('spec-test-skeleton.php', $this->root, null, [$file]);
 

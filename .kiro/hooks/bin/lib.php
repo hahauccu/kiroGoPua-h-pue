@@ -170,7 +170,7 @@ function runCommand(array $command): array
 /** Last $lines lines of a text. */
 function tail(string $text, int $lines = 30): string
 {
-    $all = preg_split('/\R/', rtrim($text)) ?: [];
+    $all = preg_split('/\R/u', rtrim($text)) ?: [];
 
     return implode("\n", array_slice($all, -$lines));
 }

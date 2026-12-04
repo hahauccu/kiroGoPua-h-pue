@@ -6,7 +6,7 @@ use App\Domain\Random\RandomSource;
 
 /**
  * Draws one stick from the cylinder (DRAW-REQ-001). Sticks go back after each draw,
- * so a redraw may give the same number.
+ * so a redraw may give the same number, as with a real cylinder.
  */
 final class StickDraw
 {

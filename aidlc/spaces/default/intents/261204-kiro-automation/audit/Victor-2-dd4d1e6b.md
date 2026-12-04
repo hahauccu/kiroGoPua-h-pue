@@ -182,3 +182,11 @@
 **Timestamp**: 2026-12-04T13:18:16Z
 **Event**: WORKFLOW_COMPLETED
 **Details**: intent 2 / 19 完成（真實觸發待補驗）。
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T14:15:35Z
+**Event**: NOTE
+**Stage**: build-and-test
+**Details**: 補驗：H1 php-quality pass、H2 repo-guard allow 與 block（.env.hooktest 被擋）、H3 spec-test-skeleton generated、H5 usage-log 都已在 Kiro 中真實觸發。H3 真實觸發時發現 \R 未加 /u 會截斷含 0x85 位元組的中文（如「者」），已修正並加回歸測試。
