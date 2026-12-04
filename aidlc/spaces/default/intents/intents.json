@@ -110,5 +110,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a241dd-8993-7786-8f76-720673daf611",
+        "slug": "stick-shake-animation",
+        "dirName": "261204-stick-shake-animation",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
