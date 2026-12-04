@@ -2,6 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-ritual-session/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：D-05、D-06、D-07、D-09；Q1–Q4（Kiro 代為決定）
+> 測試：`tests/Unit/Ritual/RitualStateTest.php`、`RitualStateMachineTest.php`（PBT）、`tests/Feature/Ritual/RitualSessionTest.php`
 
 ## Introduction
 

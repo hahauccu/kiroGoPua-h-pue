@@ -92,7 +92,7 @@ if ($outcome !== Outcome::Standing) {
 }
 ```
 
-擋下它的：ritual-session spec 的 property-based test「抽籤次數 ≤ 3」（待實作）。
+擋下它的：`tests/Unit/Ritual/RitualStateMachineTest.php`（任意 1–40 步操作序列 × 500 組的 property-based test，與獨立的規則模型比對階段與抽籤次數）。故意把立筊改成消耗次數時，這個測試在第 22 組失敗並回報可重現的 seed。實作在 `App\Domain\Ritual\RitualState::withThrow()`。
 
 ### 5. 永遠不要用 "God" 當主詞
 
