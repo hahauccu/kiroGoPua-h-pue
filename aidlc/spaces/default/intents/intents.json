@@ -78,5 +78,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a241a1-f544-72db-8665-2d967a414fe1",
+        "slug": "fortune-reveal",
+        "dirName": "261204-fortune-reveal",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
