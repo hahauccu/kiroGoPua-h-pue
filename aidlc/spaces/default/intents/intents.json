@@ -22,5 +22,13 @@
         "scope": "express",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a24137-1a46-730c-b4df-0981707cc2e9",
+        "slug": "rng-engine",
+        "dirName": "261204-rng-engine",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
