@@ -13,6 +13,9 @@ return [
         'zh_TW' => '繁體中文',
         'switch' => '切換',
     ],
+    'scene' => [
+        'no_webgl' => '這個瀏覽器無法顯示 3D 畫面，其他功能仍可使用。',
+    ],
     'ritual' => [
         'start' => '開始',
         'meditate_title' => '請在心中默想你要問的問題',

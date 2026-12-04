@@ -14,6 +14,9 @@ return [
         'zh_TW' => '繁體中文',
         'switch' => 'Switch',
     ],
+    'scene' => [
+        'no_webgl' => '3D could not start in this browser. Everything else still works.',
+    ],
     'ritual' => [
         'start' => 'Begin',
         'meditate_title' => 'Hold your question in your heart',

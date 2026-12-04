@@ -48,7 +48,7 @@ const { outcome } = await post('/ritual/throw');
 playToss(outcome);
 ```
 
-擋下它的：前端不在本規則的程式範圍內；伺服器端由 `RitualController` 只接受動作名稱（`POST /ritual/draw`、`/ritual/throw`），結果一律由伺服器產生。前端動畫 spec（13–17）會加入對應檢查。
+擋下它的：`tests/Feature/Scene/SceneFoundationTest.php` 的 SCENE-REQ-009（`resources/js/` 不得呼叫 `Math.random()` 或 `crypto.getRandomValues()`；故意在 `views.js` 加一個 `Math.random()` 時測試失敗）。伺服器端由 `RitualController` 只接受動作名稱（`POST /ritual/draw`、`/ritual/throw`），結果一律由伺服器產生。ritual-ui-flow spec（17）再加上「畫面只播放伺服器回傳的結果」的檢查。
 
 ### 2. 永遠不要採信前端送來的結果、籤號、seed 或機率
 

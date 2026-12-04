@@ -50,6 +50,26 @@ function tempDir(): string
 }
 
 /**
+ * Call an export of a front-end module in Node through tests/js/harness.mjs (scene-foundation spec).
+ * Feature tests only (uses the Process facade).
+ *
+ * @param  list<mixed>  $args
+ */
+function runJs(string $module, string $export, array $args = []): mixed
+{
+    $result = Process::path(repoPath())
+        ->input(json_encode(['module' => $module, 'export' => $export, 'args' => $args], JSON_THROW_ON_ERROR))
+        ->timeout(120)
+        ->run(['node', repoPath('tests/js/harness.mjs')]);
+
+    if (! $result->successful()) {
+        throw new RuntimeException("node {$module}#{$export} failed: ".$result->errorOutput());
+    }
+
+    return json_decode($result->output(), true, flags: JSON_THROW_ON_ERROR);
+}
+
+/**
  * Run a Kiro hook script the way Kiro does: event JSON on STDIN, optional arguments.
  * KIRO_REPO_ROOT and KIRO_USAGE_LOG point at $root, so tests never touch the real log.
  *

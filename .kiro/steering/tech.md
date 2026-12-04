@@ -28,6 +28,8 @@ inclusion: always
 
 Laravel Framework 12.75.0、Pest 4.7.8、Larastan 3.15.0（PHPStan 2.4.0，level 6）、Laravel Boost 2.11.1、Composer 2.11.3。
 
+前端（scene-foundation）：three 0.187.0（鎖定）、alpinejs 3.17.6，由 Vite 打包，不從 CDN 載入。前端純函式模組由 Pest 透過 `runJs()`（`tests/js/harness.mjs`）在 Node 執行測試，不另裝 JS 測試框架。
+
 - `composer.json` 要求 PHP `^8.2`，但 Pest 4（dev）需要 8.3。正式環境用 `composer install --no-dev` 可在 8.2 執行；開發與 CI 用 8.3。
 
 ## 指令

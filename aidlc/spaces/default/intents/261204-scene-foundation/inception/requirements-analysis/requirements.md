@@ -14,14 +14,14 @@
 
 #### Acceptance Criteria
 
-1. `SCENE-REQ-001` THE 專案 SHALL 以 npm 安裝 `three`（鎖定 `0.187.0`）與 `alpinejs`，並由 Vite 打包；`resources/views/` 與 `resources/js/` SHALL NOT 從 CDN 載入程式（不得出現 `cdn.jsdelivr.net`、`unpkg.com`、`esm.sh`、`cdnjs`）。
+1. `SCENE-REQ-001` THE 專案 SHALL 以 npm 安裝 `three`（鎖定 `0.187.0`，`package-lock.json` 同版本）與 `alpinejs`，並由 Vite 打包；`resources/views/` 與 `resources/js/` SHALL NOT 從 CDN 載入程式（不得出現 `cdn.jsdelivr.net`、`unpkg.com`、`esm.sh`、`cdnjs`）。
 2. `SCENE-REQ-002` THE Vite 設定 SHALL 包含 `resources/js/stage.js` entry，並把 `three` 拆成獨立 chunk。
 
 ### Requirement 2：舞台
 
 #### Acceptance Criteria
 
-1. `SCENE-REQ-003` WHEN 首頁載入且瀏覽器支援 WebGL, THE 舞台 SHALL 在標題後方的全螢幕 canvas 顯示場景（背景、霧、環境光、主光、燭光、地板、拜墊），第一幀畫完後 SHALL 在 canvas 加上 `data-stage-ready="true"`。
+1. `SCENE-REQ-003` WHEN 首頁載入且瀏覽器支援 WebGL, THE 舞台 SHALL 在標題後方的全螢幕 canvas 顯示場景（背景、霧、環境光、主光、燭光、地板、筊杯落點的紅色地墊），第一幀畫完後 SHALL 在 canvas 加上 `data-stage-ready="true"`。
 2. `SCENE-REQ-004` IF 瀏覽器不支援 WebGL, THEN THE 頁面 SHALL 隱藏 canvas，顯示目前語言的提示（`ui.scene.no_webgl`），其他內容照常可用。
 3. `SCENE-REQ-005` FOR ANY tween 組合（長度與延遲 ≥ 0）與任意每幀時間間隔序列, THE tween 排程 SHALL 只以 0 到 1 之間、遞增的進度呼叫每個 tween，最後一次進度恰好是 1，且每個 tween 只完成一次；累計時間達到「延遲 + 長度」時 SHALL 已完成。每幀時間間隔 SHALL 限制在 0 到 0.05 秒。
 4. `SCENE-REQ-006` FOR ANY 畫面長寬比（0.3 到 3）, THE 相機視角 SHALL 保持注視點與方向不變，且與注視點的距離不小於原本設定；長寬比小於 1.3（直式螢幕）時 SHALL 依比例拉遠。

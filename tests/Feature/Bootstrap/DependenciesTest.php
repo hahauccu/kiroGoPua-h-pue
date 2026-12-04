@@ -29,12 +29,17 @@ it('BOOT-REQ-009: keeps Vite and Tailwind CSS', function () {
         ->and(repoJson('package.json')['scripts']['build'])->toBe('vite build');
 });
 
-it('BOOT-REQ-010: does not install Alpine.js or three.js yet', function () {
+it('BOOT-REQ-010: Alpine.js and three.js arrive only with the scene-foundation spec', function () {
+    // Bootstrap left them out on purpose; scene-foundation (SCENE-REQ-001) is the spec that adds them.
     $package = repoJson('package.json');
     $all = array_merge($package['dependencies'] ?? [], $package['devDependencies'] ?? []);
+    $added = array_intersect(['alpinejs', 'three'], array_keys($all));
 
-    expect($all)->not->toHaveKey('alpinejs')
-        ->not->toHaveKey('three');
+    if ($added !== []) {
+        expect(repoFile('.kiro/specs/scene-foundation/requirements.md'))->toContain('SCENE-REQ-001')->toContain('alpinejs');
+    } else {
+        expect($added)->toBe([]);
+    }
 });
 
 it('BOOT-REQ-013: installs Laravel Boost as a dev dependency', function () {

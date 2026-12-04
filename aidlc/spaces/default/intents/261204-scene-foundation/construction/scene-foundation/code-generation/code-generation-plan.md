@@ -23,11 +23,11 @@ tests/js/harness.mjs                 讀 stdin JSON {module, fn, args}，輸出 
 
 ## 步驟
 
-- [ ] 1. 安裝套件、Vite 設定、BOOT-REQ-010 測試調整
+- [x] 1. 安裝套件、Vite 設定、BOOT-REQ-010 測試調整
   - _Requirements: SCENE-REQ-001, SCENE-REQ-002_
-- [ ] 2. 純函式模組：tweens.js、views.js 與 JS harness
+- [x] 2. 純函式模組：tweens.js、views.js 與 JS harness
   - _Requirements: SCENE-REQ-005, SCENE-REQ-006, SCENE-REQ-007_
-- [ ] 3. createStage 與 entry、首頁 canvas、WebGL 提示
+- [x] 3. createStage 與 entry、首頁 canvas、WebGL 提示
   - _Requirements: SCENE-REQ-003, SCENE-REQ-004, SCENE-REQ-008, SCENE-REQ-010_
-- [ ] 4. 測試（範例與 PBT）、ritual-rules 更新、截圖確認與全部檢查
+- [x] 4. 測試（範例與 PBT）、ritual-rules 更新、截圖確認與全部檢查
   - _Requirements: 全部，含 SCENE-REQ-009_

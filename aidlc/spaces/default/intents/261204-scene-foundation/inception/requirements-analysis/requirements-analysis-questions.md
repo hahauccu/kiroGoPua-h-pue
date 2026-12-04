@@ -11,7 +11,7 @@ X. Other (please specify)
 [Answer]: A（Kiro 代為決定）
 
 ## Q2. [Product] 本 spec 的範圍
-A. 只做「舞台」：renderer、場景（背景、霧、環境光、主光、燭光、地板、紅色拜墊）、共用材質、相機視角與移動、tween 排程、畫面縮放、每幀回呼。籤筒、筊杯、籤詩櫃各由 spec 14–16 加入；畫面流程由 spec 17 接上（建議，一個 spec 一個機制）
+A. 只做「舞台」：renderer、場景（背景、霧、環境光、主光、燭光、地板、筊杯落點的紅色地墊）、共用材質、相機視角與移動、tween 排程、畫面縮放、每幀回呼。籤筒、筊杯、籤詩櫃各由 spec 14–16 加入；畫面流程由 spec 17 接上（建議，一個 spec 一個機制）
 B. 一次搬完整個原型
 X. Other (please specify)
 

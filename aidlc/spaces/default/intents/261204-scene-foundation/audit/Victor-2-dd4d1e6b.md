@@ -31,3 +31,27 @@
 **Event**: GATE_APPROVED
 **Stage**: requirements-analysis
 **Details**: 依 D-26 預先授權；進入 code-generation。
+
+---
+
+## Code generation complete
+**Timestamp**: 2026-12-04T16:17:10Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Details**: three 0.187.0、alpinejs 3.17.6；scene/{views,tweens,set,stage}.js、stage.js entry、首頁 canvas 與 WebGL 提示、tests/js/harness.mjs 與 runJs()。冒煙測試發現 tween 因浮點誤差晚一幀完成，加入 1e-9 snap。BOOT-REQ-010 測試改為只在 scene-foundation spec 存在時允許兩個套件。
+
+---
+
+## Build and test complete
+**Timestamp**: 2026-12-04T16:17:13Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+**Details**: 303 passed；lint、analyse、build 通過。植入錯誤：tween 不移除（PBT 第 1 組失敗）、忽略減少動態效果（第 2 組失敗）、前端 Math.random（SCENE-REQ-009 失敗），已還原。puppeteer 確認 WebGL、無 WebGL、中文、手機四種畫面。
+
+---
+
+## scene-foundation complete
+**Timestamp**: 2026-12-04T16:17:16Z
+**Event**: WORKFLOW_COMPLETED
+**Stage**: build-and-test
+**Details**: SCENE-REQ-001–010 全部有測試；H3 已刪除 pending 測試；ritual-rules 永遠不要 1 改指向 SCENE-REQ-009。
