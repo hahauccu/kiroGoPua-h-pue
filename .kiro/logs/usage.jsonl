@@ -279,3 +279,17 @@
 {"ts":"2026-12-04T14:58:28Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":0}
 {"ts":"2026-12-04T14:58:48Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-session/construction/build-and-test/test-results.md","outcome":"allow","ms":3}
 {"ts":"2026-12-04T14:58:49Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-session/construction/build-and-test/test-results.md","outcome":"logged","ms":1}
+{"ts":"2026-12-04T14:59:07Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":1}
+{"ts":"2026-12-04T15:00:13Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":0}
+{"ts":"2026-12-04T15:00:34Z","hook":"usage-log","event":"Stop","tool":"","path":"","outcome":"logged","ms":0}
+{"ts":"2026-12-04T15:05:01Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/inception/requirements-analysis/requirements-analysis-questions.md","outcome":"allow","ms":5}
+{"ts":"2026-12-04T15:05:01Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":1}
+{"ts":"2026-12-04T15:05:01Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/inception/requirements-analysis/requirements-analysis-questions.md","outcome":"logged","ms":1}
+{"ts":"2026-12-04T15:05:10Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":".kiro/specs/ritual-http/requirements.md","outcome":"allow","ms":6}
+{"ts":"2026-12-04T15:05:10Z","hook":"spec-test-skeleton","event":"PostFileSave","tool":"","path":".kiro/specs/ritual-http/requirements.md","outcome":"generated","count":10,"ms":15}
+{"ts":"2026-12-04T15:05:10Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":".kiro/specs/ritual-http/requirements.md","outcome":"logged","ms":0}
+{"ts":"2026-12-04T15:05:17Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/construction/ritual-http/code-generation/code-generation-plan.md","outcome":"allow","ms":3}
+{"ts":"2026-12-04T15:05:17Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/construction/ritual-http/code-generation/code-generation-plan.md","outcome":"logged","ms":0}
+{"ts":"2026-12-04T15:05:18Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/aidlc-state.md","outcome":"allow","ms":3}
+{"ts":"2026-12-04T15:05:19Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":"aidlc/spaces/default/intents/261204-ritual-http/aidlc-state.md","outcome":"logged","ms":0}
+{"ts":"2026-12-04T15:05:42Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":0}

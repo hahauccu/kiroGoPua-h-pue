@@ -70,5 +70,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a24196-56d6-7d8c-934a-643451255c11",
+        "slug": "ritual-http",
+        "dirName": "261204-ritual-http",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
