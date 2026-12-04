@@ -26,4 +26,4 @@ inclusion: always
 
 ## 已知環境問題
 
-- 本機執行 `composer --version` 時沒有回應，`project-bootstrap` 開始前要先排除。
+- Composer 2.6.5 本身正常；在 agent 的 shell 執行時若沒有關閉標準輸入會卡住。一律加 `--no-interaction` 並把標準輸入導向 `/dev/null`（例如 `composer install --no-interaction </dev/null`）。

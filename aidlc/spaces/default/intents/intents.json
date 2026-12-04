@@ -1,10 +1,10 @@
 [
-  {
-    "uuid": "01a23fb3-c579-743e-9bf5-3f0c2852ae5d",
-    "slug": "oracle-sticks-scope",
-    "dirName": "261204-oracle-sticks-scope",
-    "scope": "composed",
-    "repos": [],
-    "status": "in-flight"
-  }
+    {
+        "uuid": "01a23fb3-c579-743e-9bf5-3f0c2852ae5d",
+        "slug": "oracle-sticks-scope",
+        "dirName": "261204-oracle-sticks-scope",
+        "scope": "composed",
+        "repos": [],
+        "status": "complete"
+    }
 ]
