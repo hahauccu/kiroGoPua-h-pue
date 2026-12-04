@@ -46,5 +46,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a24150-7fea-7a1e-bc08-231de1c9d44a",
+        "slug": "poem-catalog",
+        "dirName": "261204-poem-catalog",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
