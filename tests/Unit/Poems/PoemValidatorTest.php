@@ -83,11 +83,11 @@ it('POEM-REQ-004: any string that is not seven Han characters is rejected as a l
     );
 });
 
-it('POEM-REQ-005: maps every grade to English and to a verdict', function () {
+it('POEM-REQ-005, CONT-REQ-015: maps every grade, including 大吉, to English and to a verdict', function () {
     $verdicts = array_map(fn (Grade $g) => [$g->value, $g->english(), $g->verdict()->zh()], Grade::cases());
 
     expect($verdicts)->toBe([
-        ['上上', 'Great Fortune', '吉'], ['上吉', 'High Fortune', '吉'], ['上', 'Good Fortune', '吉'], ['中吉', 'Moderate Fortune', '吉'],
+        ['上上', 'Supreme Fortune', '吉'], ['大吉', 'Great Fortune', '吉'], ['上吉', 'High Fortune', '吉'], ['上', 'Good Fortune', '吉'], ['中吉', 'Moderate Fortune', '吉'],
         ['中平', 'Even', '平'], ['中', 'Middling', '平'], ['下', 'Misfortune', '凶'], ['下下', 'Great Misfortune', '凶'],
     ])->and(Verdict::Favorable->en())->toBe('Favorable');
 });
@@ -98,7 +98,7 @@ it('POEM-REQ-005/006/007: published poems need grade, translation, explanations,
 
     expect(implode("\n", $errors))->toContain($message);
 })->with([
-    ['grade', '大吉', 'grade must be one of'],
+    ['grade', '超吉', 'grade must be one of'],
     ['translation', ['en' => ['a', 'b', 'c']], 'translation.en must be 4 non-empty lines'],
     ['explanation.en', null, 'explanation.en must not be empty'],
     ['source', '', 'source must name'],

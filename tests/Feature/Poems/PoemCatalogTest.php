@@ -24,18 +24,18 @@ it('POEM-REQ-002: looks poems up by number and rejects unknown numbers and sets'
         ->and(fn () => $catalog->poem(1, '../../.env'))->toThrow(InvalidArgumentException::class, 'Invalid poem set name');
 });
 
-it('POEM-REQ-011: poem 1 is published with the verified text; the other 59 are pending', function () {
+it('POEM-REQ-011: all 60 poems are published with source and grade; poem 1 has the verified text', function () {
     $poems = app(PoemCatalog::class)->load();
 
-    expect($poems[1]->published)->toBeTrue()
-        ->and($poems[1]->lines)->toBe(['日出便見風雲散', '光明清淨照世間', '一向前途通大道', '萬事清吉保平安'])
-        ->and($poems[1]->grade)->toBe(Grade::GreatFortune)
+    expect($poems[1]->lines)->toBe(['日出便見風雲散', '光明清淨照世間', '一向前途通大道', '萬事清吉保平安'])
+        ->and($poems[1]->grade)->toBe(Grade::GreatFortune) // 大吉 in level_spiritfile (D-27)
         ->and($poems[1]->verdict()?->zh())->toBe('吉')
-        ->and(count(array_filter($poems, fn ($p) => ! $p->published)))->toBe(59);
+        ->and($poems[42]->grade)->toBe(Grade::GreatMisfortune)
+        ->and(array_filter($poems, fn ($p) => ! $p->published || $p->source === null || $p->grade === null))->toBe([]);
 });
 
 it('POEM-REQ-009: poems:validate passes on format and fails with --complete while poems are pending', function () {
-    $this->artisan('poems:validate')->assertSuccessful()->expectsOutputToContain('1 published');
+    $this->artisan('poems:validate')->assertSuccessful()->expectsOutputToContain('0 format error(s)');
     $this->artisan('poems:validate --complete')->assertFailed();
     $this->artisan('poems:validate no-such-set')->assertFailed();
 });

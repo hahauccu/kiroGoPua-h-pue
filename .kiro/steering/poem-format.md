@@ -9,9 +9,15 @@ fileMatchPattern: ["resources/poems/**"]
 
 ## 檔案格式
 
-每首一個物件：`number`、`ganzhi`、`status`（`published` / `pending`）、`grade`、`lines`（4 句）、`translation.en`（4 句）、`explanation.zh`、`explanation.en`、`source`、`reviewed`。`pending` 的籤除了 `number`、`ganzhi`、`status`、`reviewed` 以外都必須是 `null`。
+每首一個物件：`number`、`ganzhi`、`status`（`published` / `draft` / `pending`）、`grade`、`lines`（4 句）、`variants`、`translation.en`（4 句）、`explanation.zh`、`explanation.en`、`source`、`reviewed`。`pending` 的籤除了 `number`、`ganzhi`、`status`、`reviewed` 以外都必須是 `null`；`draft` 必須有原詩，其餘可以暫缺，且不得標為已審稿。
 
-等級與判斷：上上、上吉、上、中吉 → 吉（Favorable）；中平、中 → 平（Neutral）；下、下下 → 凶（Unfavorable）。
+等級與判斷：上上、大吉、上吉、上、中吉 → 吉（Favorable）；中平、中 → 平（Neutral）；下、下下 → 凶（Unfavorable）。
+
+## 來源與等級（D-27）
+
+- 原詩：六十甲子籤（天上聖母靈籤）通行版。主表 gods-birth.com 的 60 首對照頁（逐字照錄台灣好廟網 temples.tw/stick/fs60，註明為傳統公有文本）；以 pdways 知籤意 60 首逐字校對無差異；台灣好廟網第 1、2、21、46、60 籤抽查一致。原始匯入檔：`resources/poems/imports/liushi-jiazi.lines.json`。
+- 等級：採用 60 首齊全的 `level_spiritfile`（大吉 15、上吉 11、中吉 11、中平 11、下 10、下下 2）。`level_jianan` 只有 12 首、且含「中下」，不採用。
+- 更新原詩或等級：`php artisan poems:import-lines <file> --grade-field=level_spiritfile`，再 `php artisan poems:publish`。
 
 存檔後 poem-validate hook 會自動執行 `php artisan poems:validate`；上線前用 `--complete` 確認 60 首都已發布並審稿。
 

@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-poem-content/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 決定來源：`requirements-analysis-questions.md`（Q1–Q4）
-> 測試：`tests/Feature/Poems/PoemContentTest.php`、`tests/Unit/Poems/NoRuntimeLlmTest.php`（測試名稱以完整需求 ID 開頭）
+> 測試：`tests/Feature/Poems/PoemContentTest.php`、`tests/Unit/Poems/NoRuntimeLlmTest.php`、`tests/Unit/Poems/PoemValidatorTest.php`（測試名稱以完整需求 ID 開頭）
 
 ## Introduction
 
@@ -46,6 +46,16 @@
 
 1. `CONT-REQ-010` WHEN agent 儲存翻譯批次檔, THE H7 hook SHALL 以 agent 類動作指示：先合併這一批並修正錯誤，再取下一批佇列；佇列有內容就產生下一個批次檔，佇列為空就停止並回報。
 2. `CONT-REQ-011` THE H7 的指示 SHALL 要求：不得改動原詩、不得轉載現有的現代解籤、英譯每首四句、解籤用自己的話說明籤意並給出明確的方向。
+
+### Requirement 6：出處、等級與發布（2026-12-04 追加）
+
+使用者提供的第二版檔案加入出處（gods-birth.com 轉錄的台灣好廟網整理版，與 pdways 逐字校對）與兩套等級：`level_spiritfile`（60 首齊全）與 `level_jianan`（只有 12 首）。採用 60 首齊全的 `level_spiritfile`（D-27）。
+
+#### Acceptance Criteria
+
+1. `CONT-REQ-013` WHEN 匯入檔的項目含 `source` 與 `--grade-field` 指定的等級欄位, THE `poems:import-lines` SHALL 一併寫入出處與等級（已發布籤詩也更新出處與等級，但不改原詩）；IF 任何等級不是已知的傳統等級, THEN THE 指令 SHALL 整批不寫入。
+2. `CONT-REQ-014` WHEN 開發者執行 `php artisan poems:publish`, THE 指令 SHALL 把等級、英譯、解籤、出處都齊全的草稿改為已發布，維持 `reviewed: false`，並列出仍缺內容的籤號。
+3. `CONT-REQ-015` THE 傳統等級 SHALL 包含「大吉」（Great Fortune，吉）；「上上」的英文為 Supreme Fortune。
 
 ### Requirement 5：runtime 不呼叫 LLM
 

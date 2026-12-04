@@ -76,6 +76,51 @@ it('CONT-REQ-003: never changes a published poem', function () {
     expect(json_decode(file_get_contents("{$dir}/liushi-jiazi.json"), true)['poems'][0]['lines'][0])->toBe('日出便見風雲散');
 });
 
+it('CONT-REQ-013: imports source and the chosen grade field, also for published poems', function () {
+    $dir = scratchPoems();
+    $file = importFile([
+        ['number' => 1, 'ganzhi' => '甲子', 'lines' => ['日日日日日日日', '月月月月月月月', '風風風風風風風', '雲雲雲雲雲雲雲'], 'level_spiritfile' => '大吉', 'source' => '好廟網整理版'],
+        ['number' => 2, 'ganzhi' => '甲寅', 'lines' => ['於今此景正當時', '看看欲吐百花魁', '若能遇得春色到', '一洒清吉脫塵埃'], 'level_spiritfile' => '上吉', 'source' => '好廟網整理版'],
+    ]);
+
+    $this->artisan('poems:import-lines', ['file' => $file, '--grade-field' => 'level_spiritfile'])->assertSuccessful();
+    $poems = json_decode(file_get_contents("{$dir}/liushi-jiazi.json"), true)['poems'];
+
+    expect($poems[0])->toMatchArray(['grade' => '大吉', 'source' => '好廟網整理版', 'status' => 'published'])
+        ->and($poems[0]['lines'][0])->toBe('日出便見風雲散')
+        ->and($poems[1])->toMatchArray(['grade' => '上吉', 'source' => '好廟網整理版', 'status' => 'draft']);
+});
+
+it('CONT-REQ-013: rejects the whole import when a grade is unknown', function () {
+    $dir = scratchPoems();
+    $before = file_get_contents("{$dir}/liushi-jiazi.json");
+    $file = importFile([['number' => 2, 'ganzhi' => '甲寅', 'lines' => ['於今此景正當時', '看看欲吐百花魁', '若能遇得春色到', '一洒清吉脫塵埃'], 'level_jianan' => '中下']]);
+
+    $this->artisan('poems:import-lines', ['file' => $file, '--grade-field' => 'level_jianan'])
+        ->assertFailed()
+        ->expectsOutputToContain('is not a known grade');
+
+    expect(file_get_contents("{$dir}/liushi-jiazi.json"))->toBe($before);
+});
+
+it('CONT-REQ-014: publishes only complete drafts and keeps them unreviewed', function () {
+    $dir = scratchPoems();
+    $lines = ['於今此景正當時', '看看欲吐百花魁', '若能遇得春色到', '一洒清吉脫塵埃'];
+    $this->artisan('poems:import-lines', ['file' => importFile([
+        ['number' => 2, 'ganzhi' => '甲寅', 'lines' => $lines, 'level' => '上吉', 'source' => 'src'],
+        ['number' => 3, 'ganzhi' => '甲辰', 'lines' => $lines, 'level' => '中吉', 'source' => 'src'],
+    ]), '--grade-field' => 'level']);
+    $batch = tempDir().'/batch.json';
+    file_put_contents($batch, json_encode(['set' => 'liushi-jiazi', 'poems' => [['number' => 2, 'translation' => ['en' => ['a', 'b', 'c', 'd']], 'explanation' => ['zh' => '解', 'en' => 'x']]]]));
+    $this->artisan('poems:merge-translations', ['file' => $batch])->assertSuccessful();
+
+    $this->artisan('poems:publish')->assertSuccessful()->expectsOutputToContain('published 1 poem(s)');
+    $poems = json_decode(file_get_contents("{$dir}/liushi-jiazi.json"), true)['poems'];
+
+    expect($poems[1])->toMatchArray(['status' => 'published', 'reviewed' => false])
+        ->and($poems[2]['status'])->toBe('draft');
+});
+
 it('CONT-REQ-004: any well-formed draft validates; a reviewed draft or a bad line does not', function () {
     Property::forAll(
         fn (SeededRandomSource $rng) => [[line($rng), line($rng), line($rng), line($rng)], $rng->int(0, 1) === 1],
@@ -100,7 +145,10 @@ it('CONT-REQ-004: any well-formed draft validates; a reviewed draft or a bad lin
 });
 
 it('CONT-REQ-005: drafts are not published', function () {
-    $poems = app(PoemCatalog::class)->load();
+    $dir = scratchPoems();
+    $this->artisan('poems:import-lines', ['file' => importFile([['number' => 2, 'ganzhi' => '甲寅', 'lines' => ['於今此景正當時', '看看欲吐百花魁', '若能遇得春色到', '一洒清吉脫塵埃']]])])->assertSuccessful();
+
+    $poems = (new PoemCatalog(new PoemValidator, $dir))->load();
     $drafts = array_filter($poems, fn ($p) => ! $p->published && $p->lines !== null);
 
     expect($drafts)->not->toBeEmpty()

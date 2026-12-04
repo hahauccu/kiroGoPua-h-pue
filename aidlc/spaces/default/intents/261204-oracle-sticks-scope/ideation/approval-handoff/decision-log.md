@@ -30,3 +30,5 @@
 | D-23 | 19 個 intent；3 個 express、16 個 classic | 10 個 intent；全部同一路線 | Q16、對話 |
 | D-24 | EARS 關鍵字英文、內文繁中 | 全英文、全繁中 | Q17 |
 | D-25 | 每個 spec 先 commit、再實作；心得文數據只用實際紀錄 | 事後補文件、估計數字 | kiroween-judging.md |
+| D-26 | 加速模式：Kiro 依建議作答、核准預先授權、精簡路線 | 每階段等待使用者核准 | 使用者「一路做到完」 |
+| D-27 | 原詩採 gods-birth.com／台灣好廟網通行版（pdways 校對）；等級採 60 首齊全的 `level_spiritfile`，新增「大吉」等級，「上上」英文改為 Supreme Fortune | `level_jianan`（只有 12 首、含非標準「中下」）；AI 補寫 | 使用者提供 poems-60 (1).json |

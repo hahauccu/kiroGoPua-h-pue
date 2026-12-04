@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domain\Poems\Grade;
 use App\Domain\Poems\PoemFile;
 use App\Domain\Poems\PoemValidator;
 use App\Domain\Ritual\Stick;
@@ -16,7 +17,7 @@ use RuntimeException;
  */
 class ImportPoemLines extends Command
 {
-    protected $signature = 'poems:import-lines {file : JSON list of {number, ganzhi, lines, variants}} {--set=liushi-jiazi}';
+    protected $signature = 'poems:import-lines {file : JSON list of {number, ganzhi, lines, variants, source?}} {--set=liushi-jiazi} {--grade-field= : Entry field holding the traditional grade, e.g. level_spiritfile}';
 
     protected $description = 'Import original poem lines into a poem set as drafts';
 
@@ -33,7 +34,8 @@ class ImportPoemLines extends Command
             return self::FAILURE;
         }
 
-        $errors = $this->importErrors(is_array($import) ? $import : []);
+        $gradeField = (string) $this->option('grade-field');
+        $errors = $this->importErrors(is_array($import) ? $import : [], $gradeField);
         if ($errors !== []) {
             array_map(fn (string $e) => $this->error($e), $errors);
 
@@ -47,14 +49,22 @@ class ImportPoemLines extends Command
             $index = $entry['number'] - 1;
             $poem = $data['poems'][$index];
 
+            // CONT-REQ-013: source and grade, when the import carries them.
+            $meta = array_filter([
+                'source' => $entry['source'] ?? null,
+                'grade' => $gradeField === '' ? null : $entry[$gradeField],
+            ], fn ($v) => $v !== null);
+
             if ($poem['status'] === 'published') {
-                $skipped++; // CONT-REQ-003: never touch published text
+                $data['poems'][$index] = [...$poem, ...$meta]; // CONT-REQ-003: the text itself is never touched
+                $skipped++;
 
                 continue;
             }
 
             $data['poems'][$index] = [
                 ...$poem,
+                ...$meta,
                 'status' => 'draft',
                 'lines' => array_values($entry['lines']),
                 'variants' => array_values($entry['variants'] ?? []),
@@ -80,7 +90,7 @@ class ImportPoemLines extends Command
      * @param  array<int|string, mixed>  $import
      * @return list<string>
      */
-    private function importErrors(array $import): array
+    private function importErrors(array $import, string $gradeField = ''): array
     {
         if ($import === [] || ! array_is_list($import)) {
             return ['the import file must be a non-empty JSON list'];
@@ -113,6 +123,12 @@ class ImportPoemLines extends Command
                 if (! PoemValidator::isPoemLine($variant)) {
                     $errors[] = "{$at} (poem {$n}): variant \"{$variant}\" is not a 7-character line";
                 }
+            }
+            if ($gradeField !== '' && Grade::tryFrom((string) ($entry[$gradeField] ?? '')) === null) {
+                $errors[] = "{$at} (poem {$n}): {$gradeField} \"".($entry[$gradeField] ?? 'null').'" is not a known grade';
+            }
+            if (array_key_exists('source', $entry) && (! is_string($entry['source']) || trim($entry['source']) === '')) {
+                $errors[] = "{$at} (poem {$n}): source must be a non-empty string";
             }
         }
 

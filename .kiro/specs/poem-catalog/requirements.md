@@ -50,4 +50,4 @@
 
 #### Acceptance Criteria
 
-1. `POEM-REQ-011` THE `liushi-jiazi` 的第一首 SHALL 為已發布：「日出便見風雲散／光明清淨照世間／一向前途通大道／萬事清吉保平安」，等級上上，其餘 59 首為待完成。
+1. `POEM-REQ-011` THE `liushi-jiazi` 的 60 首 SHALL 皆為已發布並附出處與等級（2026-12-04 由 poem-content 完成，D-27）；第一首為「日出便見風雲散／光明清淨照世間／一向前途通大道／萬事清吉保平安」。
