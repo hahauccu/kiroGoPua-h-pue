@@ -241,3 +241,25 @@
 **Timestamp**: 2026-12-04T11:20:00Z
 **Event**: STAGE_AWAITING_APPROVAL
 **Stage**: build-and-test
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-04T11:25:00Z
+**Event**: GATE_APPROVED
+**Stage**: build-and-test
+**Person Reply**: ok
+
+---
+
+## Stage Completed
+**Timestamp**: 2026-12-04T11:25:00Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+
+---
+
+## Workflow Completed
+**Timestamp**: 2026-12-04T11:25:00Z
+**Event**: WORKFLOW_COMPLETED
+**Details**: intent 1 / 19 完成。交接給 261204-kiro-automation。
