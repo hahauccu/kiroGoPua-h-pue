@@ -68,3 +68,43 @@
 **Timestamp**: 2026-12-04T11:50:00Z
 **Event**: STAGE_COMPLETED
 **Stage**: requirements-analysis
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T11:51:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 2b7fbad Add kiro-automation requirements (spec before code)
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-04T11:52:00Z
+**Event**: STAGE_STARTED
+**Stage**: code-generation
+**Agent**: Kiro
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T12:05:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: code-generation
+**Details**: code-generation-plan.md（9 個步驟）；鏡像 .kiro/specs/kiro-automation/design.md、tasks.md
+
+---
+
+## Plan Approval Requested
+**Timestamp**: 2026-12-04T12:05:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: code-generation
+**Details**: Plan Approval：核准前不產生程式碼。
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-04T12:10:00Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: code-generation-plan.md（9 個步驟）核准。
+**Person Reply**: ok 專案正式能跑的部分 推了嗎
