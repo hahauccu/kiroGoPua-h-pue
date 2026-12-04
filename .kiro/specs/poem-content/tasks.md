@@ -13,5 +13,5 @@
   - _Requirements: CONT-REQ-010, CONT-REQ-011, CONT-REQ-012_
 - [x] 5. 測試與全部檢查
   - _Requirements: 全部_
-- [ ] 6. 由 H7 驅動翻譯 60 首（6 批）
+- [x] 6. 由 H7 驅動翻譯 60 首（6 批）
   - _Requirements: CONT-REQ-007, CONT-REQ-010, CONT-REQ-011_

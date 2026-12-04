@@ -43,8 +43,18 @@
                 "若能遇得春色到",
                 "一洒清吉脫塵埃"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Now is the moment this scene was waiting for;",
+                    "the finest of a hundred flowers is about to open.",
+                    "If you can meet the arrival of spring,",
+                    "all dust is washed away, clean and auspicious."
+                ]
+            },
+            "explanation": {
+                "zh": "時機已經成熟，就像花苞將開，只差一點春風。你心中的事快要有結果，耐心再等一下，順勢而為，阻礙自然會消散。",
+                "en": "The timing is right, like a bud about to bloom that only needs a little spring warmth. What you are asking about is close to bearing fruit. Be patient a little longer and move with the season; the obstacles will clear on their own."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -60,8 +70,18 @@
                 "和合重重常吉慶",
                 "時來終遇得明珠"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Hold your heart steady and do not let it waver;",
+                    "heaven has set aside enough to clothe and feed you.",
+                    "Harmony upon harmony brings lasting good fortune,",
+                    "and when your time comes you will find the pearl."
+                ]
+            },
+            "explanation": {
+                "zh": "先把心定下來，不要三心二意。你需要的東西其實已經有了著落，與人和睦相處就會越來越順。時候到了，好結果自然出現，現在不必急。",
+                "en": "Settle your mind first and stop second-guessing. What you need is already provided for, and keeping good relations will make things smoother and smoother. When the time arrives, the good result will appear; there is no need to rush now."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -77,8 +97,18 @@
                 "凡事不須多憂慮",
                 "福祿自有慶家門"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The wind is gentle and the waves are still; the boat can sail.",
+                    "It is just like the full moon of mid-autumn.",
+                    "In all matters there is no need to worry much;",
+                    "blessings and prosperity will gladden your home."
+                ]
+            },
+            "explanation": {
+                "zh": "風平浪靜，正是出發的好時機。事情會像中秋月一樣圓滿，不必多慮。可以放心去做，家人也會一起受惠。",
+                "en": "Calm wind and still water: this is a good time to set out. The matter will turn out as full and complete as the mid-autumn moon, so do not over-worry. Go ahead with confidence; your family will share in the good fortune."
+            },
             "source": null,
             "reviewed": false,
             "variants": [
@@ -96,8 +126,18 @@
                 "且守長江無大事",
                 "命逢太白守身邊"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "I fear the road ahead may take a turn;",
+                    "I urge you to act quickly and act first.",
+                    "Hold to the long river and nothing serious will happen;",
+                    "the protecting star stands guard at your side."
+                ]
+            },
+            "explanation": {
+                "zh": "前方可能有變化，該做的準備要趁早。守住本分、不冒進，就不會出大事，冥冥中也有保護。重點是提早行動，但不要躁進。",
+                "en": "Things ahead may change, so prepare early. If you keep to your proper course and avoid reckless moves, nothing serious will go wrong, and you are protected. Act early, but do not act rashly."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -113,8 +153,18 @@
                 "命內此事難和合",
                 "更逢一足出外鄉"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Wind and clouds bring rain that falls in floods;",
+                    "seasonal disaster is sure to do some harm.",
+                    "In your fate this matter is hard to bring together,",
+                    "and you may even have to leave for a distant place."
+                ]
+            },
+            "explanation": {
+                "zh": "眼前像是一場大雨，形勢不利，硬做容易受傷。這件事現在很難談成，也可能需要離開熟悉的環境。建議先避開風頭，等雨停再說。",
+                "en": "It is like a heavy storm: conditions are against you, and forcing things may hurt you. This matter is hard to bring together right now, and you may need to step away from familiar ground. Shelter first and wait for the rain to stop."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -130,8 +180,18 @@
                 "婚姻皆由天註定",
                 "和合清吉萬事成"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The clouds part and the moon comes out, clear and bright;",
+                    "there is no need to ask whether to advance or retreat.",
+                    "Marriage is all decided by heaven;",
+                    "in harmony and good fortune, every matter succeeds."
+                ]
+            },
+            "explanation": {
+                "zh": "雲開見月，事情已經明朗，不必再猶豫進退。緣分的事自有安排，順其自然就會和合。你可以安心，事情會成。",
+                "en": "The clouds have parted and the moon is out: the situation is clear, so stop hesitating about whether to move forward. Matters of fate and partnership are already arranged; let them take their course and they will come together. You can be at ease; it will succeed."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -147,8 +207,18 @@
                 "回到家中寬心坐",
                 "妻兒鼓舞樂團圓"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The rice is ripening, soon the harvest is done;",
+                    "this matter will surely be complete for both sides.",
+                    "Come home and sit down with an easy heart;",
+                    "wife and children dance and rejoice, the family whole."
+                ]
+            },
+            "explanation": {
+                "zh": "努力已經快要收成，事情會兩全其美。可以放下心來，回到家人身邊。這是圓滿、團聚的籤，放心去收成果。",
+                "en": "Your effort is about to be harvested, and the outcome will be good for everyone involved. You can relax and return to the people close to you. This is a sign of completion and reunion; go ahead and gather what you have grown."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -164,8 +234,18 @@
                 "不知此去相愛愉",
                 "他日與我卻無干"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Dragon and tiger walk together deep in the mountains;",
+                    "why do you keep looking back behind you?",
+                    "You cannot tell whether this road brings shared joy;",
+                    "one day it may have nothing to do with me."
+                ]
+            },
+            "explanation": {
+                "zh": "身邊的人看似強大可靠，但心意未必相同。不要一直回頭猜疑，也不要把希望全放在別人身上。這件事的結果難以確定，宜保持距離、自己做主。",
+                "en": "The people beside you look strong and dependable, but their intentions may not match yours. Stop looking back in doubt, and do not put all your hope in someone else. The outcome is uncertain; keep some distance and decide for yourself."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -181,8 +261,18 @@
                 "漸漸日落西山去",
                 "勸君不用向前途"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The flowers bloomed and set fruit, but half has withered;",
+                    "what a pity this year has been spent in vain.",
+                    "Little by little the sun sinks behind the western hills;",
+                    "I urge you not to press on down this road."
+                ]
+            },
+            "explanation": {
+                "zh": "付出了心力，結果卻只成一半，今年的時運不在這件事上。像夕陽西下，現在再往前推只會更吃力。建議先停手，保留力氣，換個方向或等待新的時機。",
+                "en": "You put in effort, but only half of it bore fruit; this year's luck is not with this matter. Like the setting sun, pushing forward now will only get harder. Stop for now, save your strength, and change direction or wait for a new season."
+            },
             "source": null,
             "reviewed": false,
             "variants": [
@@ -200,8 +290,18 @@
                 "雲開月出照天下",
                 "郎君即便見太平"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The sacred rooster crows and things grow clear;",
+                    "in all matters, watch the hours before dawn.",
+                    "The clouds part and the moon shines over the world;",
+                    "the one you wait for will soon see peace."
+                ]
+            },
+            "explanation": {
+                "zh": "黑夜將盡，事情會一點一點清楚起來。關鍵在天亮前的那段時間，再撐一下就好。雲開月出之後，一切會平安順利。",
+                "en": "The night is ending and things will become clear little by little. The key is the stretch just before dawn; hold on a bit longer. Once the clouds part and the moon shines, everything will settle into peace."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -217,8 +317,18 @@
                 "必有貴人相扶助",
                 "凶事脫出見太平"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "On the long river the wind and waves slowly calm;",
+                    "now you may move forward and find peace.",
+                    "A person of standing will surely lend a hand,",
+                    "and you will escape misfortune and see calm days."
+                ]
+            },
+            "explanation": {
+                "zh": "風浪正在平息，現在可以往前走。會有人在關鍵時刻幫你一把，不好的事會過去。放心前進，但記得接受別人的幫助。",
+                "en": "The storm is settling, so you can move ahead now. Someone will help you at the key moment, and the bad stretch will pass. Go forward with confidence, and accept the help that is offered."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -234,8 +344,18 @@
                 "作福問神難得過",
                 "恰是行舟上高灘"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Your fate has met an ill-starred pass;",
+                    "you spend all your cunning and still find no rest.",
+                    "Offerings and prayers will hardly get you through;",
+                    "it is like rowing a boat up a rocky shoal."
+                ]
+            },
+            "explanation": {
+                "zh": "這段時間運勢逆行，再怎麼費心安排都很吃力，像逆水行舟。不要硬拚或一直求外力，先減少損失、保存力氣。這件事現在不宜強求。",
+                "en": "Luck is running against you right now; however carefully you plan, it is hard going, like rowing against the current. Do not force it or keep looking for outside rescue. Cut your losses, save your strength, and do not push this matter now."
+            },
             "source": null,
             "reviewed": false,
             "variants": [
@@ -253,8 +373,18 @@
                 "寬心且看月中桂",
                 "郎君即便見太平"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Little by little your fortune becomes clear;",
+                    "flowers bloom and fall, and the fruit is formed.",
+                    "Ease your heart and watch the laurel in the moon;",
+                    "the one you wait for will soon see peace."
+                ]
+            },
+            "explanation": {
+                "zh": "事情正慢慢明朗，該經歷的起落都經歷過了，果實已經成形。放寬心等待，不必焦急。結果會是安穩的。",
+                "en": "Things are slowly becoming clear; the ups and downs have run their course and the fruit has formed. Relax and wait without anxiety. The outcome will be steady and safe."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -270,8 +400,18 @@
                 "目下緊事休相問",
                 "勸君且守待運通"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "At eighty the old Grand Duke was still unknown,",
+                    "yet late in life he met King Wen.",
+                    "Do not ask about the urgent matter now;",
+                    "I urge you to hold on and wait for your luck to turn."
+                ]
+            },
+            "explanation": {
+                "zh": "姜太公八十歲才遇到賞識他的人，好運來得晚，但會來。眼前急著想要的事，現在問不出結果。先守住、繼續準備，時機到了自然有人看見你。",
+                "en": "The Grand Duke Jiang was eighty before he met the king who valued him: good fortune can come late, but it comes. The urgent thing you want will not resolve now. Hold your ground and keep preparing; when the time comes, you will be seen."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -287,8 +427,18 @@
                 "陽世不知陰世事",
                 "官法如爐不自由"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "No need to make offerings, no need to plead;",
+                    "you spend all your cunning and still find no rest.",
+                    "The living cannot know the affairs of the unseen world;",
+                    "the law is a furnace, and you are not free."
+                ]
+            },
+            "explanation": {
+                "zh": "這件事不是靠求、靠算計能改變的，背後有你看不到的規則在運作。可能牽涉法律、規定或無法掌控的力量。不要再鑽漏洞，照規矩來，接受目前的限制。",
+                "en": "This is not something pleading or scheming can change; rules you cannot see are at work. It may involve law, regulations, or forces outside your control. Stop looking for loopholes, follow the rules, and accept the limits for now."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -304,8 +454,18 @@
                 "須當謹防宜作福",
                 "龍蛇交會得和合"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Old grudges pile up and are not yet mended,",
+                    "though disaster at home will not reach you.",
+                    "You must be careful and do good deeds;",
+                    "when dragon and snake meet, harmony is found."
+                ]
+            },
+            "explanation": {
+                "zh": "舊的心結還沒解開，但不至於釀成災禍。現在要小心處理、多做善事，主動修補關係。時機對了，雙方會和好。",
+                "en": "Old resentments are still unresolved, but they will not turn into disaster. Handle things carefully, do good where you can, and take the first step to mend the relationship. When the timing is right, the two sides will reconcile."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -321,8 +481,18 @@
                 "若得貴人多得利",
                 "和合自有兩分明"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "You ask about the cause behind this matter;",
+                    "soon wealth and rank will gather on your road ahead.",
+                    "If a person of standing helps you, you will gain much;",
+                    "harmony will come, and both sides will see clearly."
+                ]
+            },
+            "explanation": {
+                "zh": "前途看好，名利有機會一起到來。關鍵在於找到對的人幫忙，有貴人就能大有收穫。把話說清楚，雙方都會滿意。",
+                "en": "The road ahead looks good, and recognition and reward may come together. The key is finding the right person to help you; with that support you will gain a lot. Be clear with each other, and both sides will be satisfied."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -338,8 +508,18 @@
                 "不然且回依舊路",
                 "雲開月出自分明"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Wealth and rank are fixed by fate, set by heaven;",
+                    "aiming too high will surely cost you your chance.",
+                    "If not, turn back to your old road for now;",
+                    "when the clouds part, the moon shines clear by itself."
+                ]
+            },
+            "explanation": {
+                "zh": "目標訂得太高反而會錯過機會。不如先回到原本熟悉、穩當的路上。時候到了，事情自然會清楚，不必勉強。",
+                "en": "Setting your sights too high will make you miss the chance you have. Return to the familiar, steady path for now. When the time comes, things will become clear on their own; do not force it."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -355,8 +535,18 @@
                 "兩家必定防損失",
                 "勸君且退莫咨嗟"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Your career ahead has not yet gone as hoped;",
+                    "I fear there are crossed currents in your fate.",
+                    "Both households must guard against loss;",
+                    "I urge you to step back and not lament."
+                ]
+            },
+            "explanation": {
+                "zh": "事業或目標目前不順，命中有阻礙交錯。跟人合作或交易時要特別防範損失。建議先退一步，不要怨嘆，等情況好轉再行動。",
+                "en": "Your plans are not going well right now; obstacles are crossing your path. Be especially careful about losses in any partnership or deal. Step back, do not dwell on regret, and act again once things improve."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -372,8 +562,18 @@
                 "紅日當空常照耀",
                 "還有貴人到家堂"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The Buddha's teaching reaches all ten directions;",
+                    "great trouble and disaster will pass you by.",
+                    "The red sun stands high and shines without end,",
+                    "and a person of standing will come to your home."
+                ]
+            },
+            "explanation": {
+                "zh": "有神佛庇佑，大的災難不會落到你身上。前景光明，像太陽高照。還會有貴人主動來幫忙，可以放心往前。",
+                "en": "You are protected; serious trouble will not fall on you. The outlook is bright, like the sun high in the sky. Someone helpful will come to you, so you can move forward with confidence."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -389,8 +589,18 @@
                 "命內自然逢大吉",
                 "茅屋中間百事亨"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The Grand Duke built his fortune at eighty;",
+                    "the moon rises and its light fills the four seas.",
+                    "By your fate you will meet great good fortune;",
+                    "even in a thatched hut, every matter goes well."
+                ]
+            },
+            "explanation": {
+                "zh": "成功可能來得晚，但一定會來，而且光明盛大。不論現在條件多簡陋，事情都會順利。耐心經營，好結果會到。",
+                "en": "Success may come late, but it will come, and it will be bright and full. However humble your situation is now, things will go well. Keep building patiently; the good outcome is on its way."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -406,8 +616,18 @@
                 "如今絲綸常在手",
                 "只恐魚水不相逢"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "You wish to cross the long river, but the water is vast;",
+                    "the road ahead is unfinished, your luck not yet open.",
+                    "Though the fishing line is always in your hand,",
+                    "I fear the fish and the water will not meet."
+                ]
+            },
+            "explanation": {
+                "zh": "你已經準備好了，工具也在手上，但時機和對象還沒對上。現在硬要過河，只會白費力氣。先等待，觀察對的機會出現再出手。",
+                "en": "You are ready and have the tools in hand, but the timing and the match are not right yet. Forcing the crossing now will waste your effort. Wait and watch for the right opening before you act."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -423,8 +643,18 @@
                 "浮雲掃退終無事",
                 "可保禍患不臨身"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The moon rises and its light fills the four seas;",
+                    "on the road ahead, rank and reward bring calm.",
+                    "The drifting clouds are swept away and all is well;",
+                    "you can be sure trouble will not touch you."
+                ]
+            },
+            "explanation": {
+                "zh": "眼前的疑雲會被掃開，前途平順，也有實際的收穫。擔心的麻煩不會找上你。可以放心照計畫進行。",
+                "en": "The clouds of doubt will be swept away; the road ahead is smooth and brings real reward. The trouble you fear will not reach you. Go ahead with your plan with peace of mind."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -440,8 +670,18 @@
                 "但看雞犬日過後",
                 "不須作福事如何"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Do not wear out your heart over the road ahead;",
+                    "asking the gods and sages again and again is in vain.",
+                    "Just wait until the days of rooster and dog have passed;",
+                    "then, without offerings, see how the matter stands."
+                ]
+            },
+            "explanation": {
+                "zh": "不必再反覆求問、過度操心，答案現在還不會出現。給它一段時間，等一陣子過去再回頭看。到時候事情自然有結果。",
+                "en": "Stop asking over and over and worrying so much; the answer will not show itself yet. Give it some time and look again after a while. By then the matter will have resolved itself."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -457,8 +697,18 @@
                 "世間若問相知處",
                 "萬事逢春正及時"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The finest branch of peony has been chosen;",
+                    "I urge you to pick it and not hesitate.",
+                    "If you ask where in the world your true match is,",
+                    "every matter meets its spring, right on time."
+                ]
+            },
+            "explanation": {
+                "zh": "最好的機會已經在你面前，不要猶豫，伸手去拿。時機正好，對的人或事都已經到位。現在就行動。",
+                "en": "The best opportunity is right in front of you; do not hesitate, reach out and take it. The timing is right, and the right person or thing is already in place. Act now."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -474,8 +724,18 @@
                 "財寶自然終吉利",
                 "凡事無傷不用求"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Ease your heart and be free;",
+                    "your home is clean and blessed, your family without worry.",
+                    "Wealth will in the end come to you with good fortune;",
+                    "nothing will be harmed, and you need not plead."
+                ]
+            },
+            "explanation": {
+                "zh": "放寬心，家裡平安，沒有需要擔心的事。財務和事情都會自然順利，不用刻意強求。照平常的步調過就好。",
+                "en": "Relax: your home is safe and there is nothing to fear. Money and matters will work out on their own without forcing. Simply carry on at your usual pace."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -491,8 +751,18 @@
                 "世間凡事何難定",
                 "千山萬水也遲疑"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Do not act on this matter at this time;",
+                    "a tiger on the open plain is bullied by dogs.",
+                    "In this world, how hard it is to settle anything;",
+                    "a thousand mountains and rivers, and still you hesitate."
+                ]
+            },
+            "explanation": {
+                "zh": "現在不是你的主場，就像老虎下了山被狗欺負。勉強行動只會受委屈。這件事先不要做，等回到有利的位置再說。",
+                "en": "You are off your own ground right now, like a tiger come down to the plain and harassed by dogs. Acting now will only bring humiliation. Do not do this yet; wait until you are back in a strong position."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -508,8 +778,18 @@
                 "寬心且守風霜退",
                 "還君依舊作乾坤"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "A pity the withered tree has not yet met spring;",
+                    "for now it lies hidden in the dark.",
+                    "Ease your heart and hold on until wind and frost withdraw;",
+                    "then heaven and earth will be yours again as before."
+                ]
+            },
+            "explanation": {
+                "zh": "現在像冬天的枯樹，表面看不到生機，但根還在。先低調守住，熬過這段寒冷。春天一到，你會恢復原本的局面。",
+                "en": "You are like a tree in winter: no sign of life on the surface, but the roots are alive. Keep a low profile and hold on through the cold. When spring returns, you will regain your footing."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -525,8 +805,18 @@
                 "改變顏色前途去",
                 "凡事必定見重勞"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Little by little the moon comes to its fullness;",
+                    "afterwards beware, for you have not yet risen high.",
+                    "Changing your face, you go on down the road,",
+                    "and every matter will surely take great labor."
+                ]
+            },
+            "explanation": {
+                "zh": "事情看似漸入佳境，但還沒到高點，不要提早鬆懈。接下來如果改變方向，會需要花很多力氣。要繼續做可以，但要有吃苦的準備。",
+                "en": "Things seem to be improving, but you have not reached the top; do not relax too soon. Changing course from here will take a lot of effort. You can continue, but be ready for hard work."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -542,8 +832,18 @@
                 "花果結實無殘謝",
                 "福祿自有慶家門"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The green willows are lush; now is the time;",
+                    "go forth and make your own world.",
+                    "Flowers and fruit will set without withering,",
+                    "and blessings and prosperity will gladden your home."
+                ]
+            },
+            "explanation": {
+                "zh": "正是生機旺盛的時候，放手去做。努力會開花結果，不會半途凋謝。這支籤鼓勵你大膽前進，家人也會跟著受惠。",
+                "en": "This is a season of growth; go for it. Your effort will flower and bear fruit without fading halfway. This stick encourages you to move ahead boldly, and your family will share the benefit."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -559,8 +859,18 @@
                 "黃金忽然變成鐵",
                 "何用作福問神仙"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Dragon and tiger clash before your gate;",
+                    "this matter is surely bound up with another.",
+                    "Gold suddenly turns into iron;",
+                    "what use are offerings or asking the immortals?"
+                ]
+            },
+            "explanation": {
+                "zh": "眼前有兩股力量在拉扯，事情牽連很廣。看似好的東西可能突然變質，原本的期待會落空。這時求神也幫不上忙，要冷靜面對、及早止損。",
+                "en": "Two forces are pulling against each other, and the matter is tangled up with others. Something that looked valuable may suddenly lose its worth, and your hopes may fall through. Prayer will not fix this; face it calmly and cut your losses early."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -576,8 +886,18 @@
                 "戶內用心再作福",
                 "看看魚水得相逢"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "You wish to cross the long river, but the water is vast;",
+                    "steer the boat steadily and you will meet no storm.",
+                    "At home, be diligent and do good once more,",
+                    "and soon the fish and the water will meet."
+                ]
+            },
+            "explanation": {
+                "zh": "路途看起來很遠，但只要穩穩把舵，就不會遇到風浪。先把家裡和本分顧好，多做好事。時機很快就會對上，所求的事能成。",
+                "en": "The way looks long, but if you hold the helm steady you will meet no storm. Take care of home and your duties first, and do good where you can. The timing will line up soon, and what you seek can come true."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -593,8 +913,18 @@
                 "若見蘭桂漸漸發",
                 "長蛇反轉變成龍"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "You have crossed all the dangerous high mountains;",
+                    "do not complain that this road has many turns.",
+                    "When you see orchid and laurel slowly bloom,",
+                    "the long snake will turn and become a dragon."
+                ]
+            },
+            "explanation": {
+                "zh": "最危險的路段已經走過了，不要嫌路途曲折。開始看到好的跡象時，處境會大翻轉，由弱轉強。繼續走下去就對了。",
+                "en": "The most dangerous stretch is behind you; do not complain that the road winds. When you begin to see good signs, your situation will turn around, from weak to strong. Keep going."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -610,8 +940,18 @@
                 "看看此去得和合",
                 "漸漸脫出見太平"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Why spend your cunning on this matter?",
+                    "Strange changes ahead will make themselves known.",
+                    "Soon, going this way, you will find harmony,",
+                    "and little by little escape into calm days."
+                ]
+            },
+            "explanation": {
+                "zh": "不必費盡心機去算計，該發生的變化到時候自然會看見。照現在的方向走，事情會逐漸和順。慢慢脫離困境，不用急。",
+                "en": "There is no need to scheme; the changes ahead will reveal themselves in time. Keep to your present course and things will gradually come together. You will slowly work free of the trouble, so do not rush."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -627,8 +967,18 @@
                 "命內自然逢大吉",
                 "祈保分明自平安"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Blessings as wide as the eastern sea, life as long as the mountains;",
+                    "why do you sigh over hardship?",
+                    "By your fate you will meet great good fortune;",
+                    "pray for protection and you will plainly be safe."
+                ]
+            },
+            "explanation": {
+                "zh": "福氣深厚，不必為眼前的辛苦嘆氣。命中本來就有好運，事情會平安。保持虔誠和感恩的心，放心前行。",
+                "en": "Your blessings run deep; there is no need to sigh over present hardships. Good fortune is already in your fate, and things will be safe. Keep a grateful heart and move ahead without fear."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -644,8 +994,18 @@
                 "一向前途無難事",
                 "決意之中保清吉"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Luck turns your way and your standing rises;",
+                    "everything about you is to your benefit.",
+                    "On the road ahead there is nothing difficult;",
+                    "in the middle of resolve, keep yourself clean and well."
+                ]
+            },
+            "explanation": {
+                "zh": "運勢轉好，你的處境會明顯提升，各方面都對你有利。前面的路沒有大難關。下定決心去做，同時保持清白正直，就會順利。",
+                "en": "Your luck is turning and your position will clearly improve; everything works in your favor. There is no great obstacle ahead. Commit to it, keep your conduct clean, and it will go smoothly."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -661,8 +1021,18 @@
                 "看看早晚日過後",
                 "即時得意在其間"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Your name is about to shine at the center;",
+                    "you need not pray, and your heart will be at ease.",
+                    "Soon, once some days have passed,",
+                    "you will have what you want right away."
+                ]
+            },
+            "explanation": {
+                "zh": "你的能力會被看見，地位會提升。不用刻意求，安心等待就好。再過一段時間，心願很快就會達成。",
+                "en": "Your ability will be noticed and your standing will rise. There is no need to push for it; wait with an easy mind. After a little while, what you want will come quickly."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -678,8 +1048,18 @@
                 "寬心且守寬心坐",
                 "必然遇得貴人扶"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "If in your heart you ask the immortals for the way,",
+                    "I urge you to step back and look out from a high tower.",
+                    "Ease your heart and hold on; sit with an easy heart;",
+                    "you will surely meet a person of standing who helps you."
+                ]
+            },
+            "explanation": {
+                "zh": "現在不是往前衝的時候，先退一步，站高一點看全局。放寬心守住現況。會有貴人出現幫你，到時再行動。",
+                "en": "This is not the time to charge ahead. Step back and look at the whole picture from higher ground. Stay calm and hold your position; someone helpful will appear, and that is when to act."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -695,8 +1075,18 @@
                 "此中必定無損失",
                 "夫妻百歲喜相隨"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "A lifetime of wealth and rank, with office and reward;",
+                    "your household gate will surely shine.",
+                    "In this matter there will surely be no loss;",
+                    "husband and wife will live a hundred years in joy."
+                ]
+            },
+            "explanation": {
+                "zh": "這是興旺圓滿的籤，事業和家庭都會有光彩。所問的事不會有損失。感情與家庭長久和樂，可以放心進行。",
+                "en": "This is a sign of prosperity and completeness; both career and home will shine. What you ask about will bring no loss. Love and family will be lasting and happy, so go ahead with confidence."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -712,8 +1102,18 @@
                 "雞犬相聞消息近",
                 "婚姻夙世結成雙"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Having come this far, it is truly hard to go on;",
+                    "you sing and drink and wander back and forth.",
+                    "Roosters and dogs can be heard; the news is near;",
+                    "a marriage destined from a past life will make a pair."
+                ]
+            },
+            "explanation": {
+                "zh": "目前卡住了，猶豫不決、借酒澆愁也沒有用。其實好消息已經很近。若是問感情或合作，這是有緣分的，耐心等待就會成雙。",
+                "en": "You feel stuck and keep going in circles; hesitating and drowning your worries will not help. Good news is actually close. If you are asking about love or partnership, the bond is real; wait patiently and it will come together."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -729,8 +1129,18 @@
                 "任他改求終不過",
                 "是非終久未得安"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "River after river, mountain after mountain;",
+                    "who knew the road ahead would be so hard again?",
+                    "However you change your plea, you will not get through;",
+                    "the quarrel will not be settled for a long time."
+                ]
+            },
+            "explanation": {
+                "zh": "一關接一關，前路比想像中更難。換方法、換說法都過不去，是非糾纏也很難平息。這件事建議放手，不要再投入心力。",
+                "en": "One barrier follows another, and the road is harder than you expected. Changing methods or arguments will not get you through, and the dispute will not settle soon. Let this matter go and stop pouring energy into it."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -746,8 +1156,18 @@
                 "貴人還在千里外",
                 "音信月中漸漸知"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "All year you have worked in a rush, as if flying;",
+                    "ease your heart and do not hesitate.",
+                    "The person of standing is still a thousand miles away;",
+                    "within the month, news will slowly reach you."
+                ]
+            },
+            "explanation": {
+                "zh": "你一直很急，但事情急不得。放寬心，決定好就不要猶豫。能幫你的人還在遠方，大約一個月內會慢慢有消息。",
+                "en": "You have been rushing, but this cannot be hurried. Relax, and once you decide, do not waver. The person who can help is still far off; news should arrive gradually within about a month."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -763,8 +1183,18 @@
                 "雖是中間逢進退",
                 "月出光輝得運時"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The traveler on the road ahead will gain much;",
+                    "why do the two of you doubt each other?",
+                    "Though there is advance and retreat along the way,",
+                    "when the moon rises bright, your time of luck comes."
+                ]
+            },
+            "explanation": {
+                "zh": "往外發展、出門做事會有收穫。雙方不必互相猜疑，彼此信任才能成。過程中會有進有退，但時機一到就會好轉。",
+                "en": "Going out and pursuing this will bring gain. The two sides should stop doubting each other; trust is what makes it work. There will be some back and forth along the way, but when the moment comes, things will turn in your favor."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -780,8 +1210,18 @@
                 "君子小人相會合",
                 "萬事清吉莫煩惱"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The flowers have bloomed and now bear fruit;",
+                    "wealth and honor will last into old age.",
+                    "The noble and the common meet together;",
+                    "every matter is clear and blessed, so do not worry."
+                ]
+            },
+            "explanation": {
+                "zh": "努力已經有了成果，而且會長久。各種人都能和你合作，事情順利。不用煩惱，放心去做。",
+                "en": "Your effort has already borne fruit, and it will last. All kinds of people will work well with you, and things go smoothly. Do not worry; go ahead."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -797,8 +1237,18 @@
                 "若遇一輪明月照",
                 "十五團圓光滿天"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Success and recognition will make you shine;",
+                    "the road ahead brings wealth and calm joy.",
+                    "If you meet the bright full moon shining down,",
+                    "on the fifteenth, all is reunited and light fills the sky."
+                ]
+            },
+            "explanation": {
+                "zh": "名聲與成就都會到來，前途富足安穩。事情會在圓滿的時刻達成，像十五的月亮。這是很好的籤，可以放心前進。",
+                "en": "Recognition and achievement will come, and the road ahead is prosperous and calm. The matter will be fulfilled at its proper moment, like the moon on the fifteenth. This is a very good sign; move forward with confidence."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -814,8 +1264,18 @@
                 "於今且看月中旬",
                 "凶事脫出化成吉"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Why must you ask about signs from the sages?",
+                    "Everything in your own heart is to your benefit.",
+                    "For now, watch the middle of the month;",
+                    "misfortune will be shed and turn into good."
+                ]
+            },
+            "explanation": {
+                "zh": "答案其實已經在你心裡，照你的本心去做就對了。大約到月中，壞事會轉為好事。不必再到處求問。",
+                "en": "The answer is already in your own heart; follow it. Around the middle of the month, bad will turn to good. There is no need to keep asking around."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -831,8 +1291,18 @@
                 "心中意欲前途去",
                 "只恐命內運未通"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Your work in this world is not yet in harmony;",
+                    "clouds cover the moonlight, dim and blurred.",
+                    "Your heart wants to go on ahead,",
+                    "but I fear your luck has not yet opened."
+                ]
+            },
+            "explanation": {
+                "zh": "跟人意見還沒一致，局勢也不明朗，像月亮被雲遮住。雖然你很想往前，但時運未到。建議先等一等，不要勉強出發。",
+                "en": "You and the others involved are not yet in agreement, and the situation is unclear, like a moon behind clouds. You want to move ahead, but the timing has not arrived. Wait for now and do not force a start."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -848,8 +1318,18 @@
                 "暗中終得明消息",
                 "君爾何須問重重"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Though there is much talk, do not follow it;",
+                    "where wind and clouds are still, the dragon does not yet move.",
+                    "In secret, clear news will come in the end;",
+                    "why must you ask again and again?"
+                ]
+            },
+            "explanation": {
+                "zh": "旁人意見很多，不要隨之起舞。現在情勢還沒動起來，先按兵不動。消息最後會清楚浮現，不必一再追問。",
+                "en": "Many people are offering opinions; do not be swayed by them. The situation has not started moving yet, so hold still for now. Clear news will surface in the end, so there is no need to keep asking."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -865,8 +1345,18 @@
                 "此物原來本是鐵",
                 "也能變化得成金"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Before the Buddha you vowed a single heart;",
+                    "watch the road ahead for good news.",
+                    "This thing was iron to begin with,",
+                    "yet it too can be transformed into gold."
+                ]
+            },
+            "explanation": {
+                "zh": "只要誠心不變、說到做到，前方會有好消息。原本平凡甚至不起眼的事，也能轉變成有價值的成果。堅持你的承諾，繼續努力。",
+                "en": "If your sincerity holds and you keep your word, good news lies ahead. Something ordinary, even unpromising, can be turned into something of real worth. Keep your promise and keep working."
+            },
             "source": null,
             "reviewed": false,
             "variants": [
@@ -884,8 +1374,18 @@
                 "勸君把定莫煩惱",
                 "家門自有保安康"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "East, west, south and north, no way can be walked;",
+                    "yet this matter ahead is one you can take on.",
+                    "I urge you to hold steady and not fret;",
+                    "your household will be kept safe and well."
+                ]
+            },
+            "explanation": {
+                "zh": "四處奔走都不順，但眼前這件事你是擔得起的。不要分心到處嘗試，專注在這一件。穩住心，家裡也會平安。",
+                "en": "Running in every direction gets you nowhere, but the matter in front of you is one you can handle. Stop trying everything at once and focus on this one thing. Stay steady, and your home will be safe."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -901,8 +1401,18 @@
                 "若問中間遲與速",
                 "風雲際會在眼前"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Rank and career come from heaven in the first place;",
+                    "there is no need to keep them hanging on your mind.",
+                    "If you ask whether it comes slow or fast,",
+                    "the meeting of wind and clouds is right before your eyes."
+                ]
+            },
+            "explanation": {
+                "zh": "成就有它的時序，不必一直掛在心上。你問快慢，答案是機會已經近在眼前。做好準備，時機一來就抓住。",
+                "en": "Achievement keeps its own timetable, so stop carrying it around in your head. As for slow or fast, the opportunity is already right in front of you. Be ready, and seize it when it comes."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -918,8 +1428,18 @@
                 "運亨財子雙雙至",
                 "指日喜氣溢門閭"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "I see you come to ask about the matter in your heart;",
+                    "a house that gathers good deeds has blessings to spare.",
+                    "Luck flows, and wealth and children arrive together;",
+                    "any day now, joy will overflow your gate."
+                ]
+            },
+            "explanation": {
+                "zh": "你平日累積的善行會有回報，福氣綽綽有餘。財運和家運會一起來，喜事近在眼前。放心進行，繼續行善。",
+                "en": "The good you have done will come back to you, with blessings to spare. Wealth and family fortune will arrive together, and happy news is near. Go ahead with confidence, and keep doing good."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -935,8 +1455,18 @@
                 "若逢陰中有善果",
                 "燒得好香達神明"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "A lonely lamp, silent, the night deep and dark;",
+                    "yet every matter is clear, every matter succeeds.",
+                    "If in the unseen there is good fruit,",
+                    "burn good incense and it will reach the gods."
+                ]
+            },
+            "explanation": {
+                "zh": "現在可能覺得孤單、看不到光，但事情其實會成。你默默付出的善意會有回報。保持誠心，所求會被聽見。",
+                "en": "You may feel alone and unable to see the light, but the matter will in fact succeed. The quiet good you have done will be repaid. Keep your sincerity, and what you ask for will be heard."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -952,8 +1482,18 @@
                 "珠玉深藏還未變",
                 "心中但得枉徒然"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Know that all talk of advance and retreat is empty;",
+                    "what looks dark is not necessarily all lost.",
+                    "Pearls and jade lie deeply hidden and have not yet changed;",
+                    "what you hold in your heart is spent in vain."
+                ]
+            },
+            "explanation": {
+                "zh": "別人說的進退都不可靠，局勢看似暗淡，但也還沒完全失去。真正的價值還藏著，時機未到。現在心裡的盤算多半落空，建議先放下，不要強求。",
+                "en": "Talk of advancing or retreating is unreliable, and though things look dim, not everything is lost. The real value is still hidden and its time has not come. What you are planning now will likely come to nothing; let it go for now and do not force it."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -969,8 +1509,18 @@
                 "去後不須回頭問",
                 "心中事務盡消磨"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "In sickness, if you labor with a troubled heart,",
+                    "in the end you will come to no harm.",
+                    "Once you have gone, do not look back and ask;",
+                    "the matters in your heart will all wear away."
+                ]
+            },
+            "explanation": {
+                "zh": "雖然辛苦、憂心，最後不會有大礙。事情過去就讓它過去，不要一直回頭追問。放下心中的重擔，煩惱會慢慢消散。",
+                "en": "Though it is hard and worrying, in the end no serious harm will come. Once something is past, let it stay past and stop looking back. Put down the weight in your heart, and the worry will slowly fade."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -986,8 +1536,18 @@
                 "到底中間無大事",
                 "又遇神仙守安居"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "Hold your heart steady and do not let it waver;",
+                    "the road ahead is clear and blessed, your luck has come.",
+                    "In the end nothing serious happens along the way,",
+                    "and you will meet immortals who guard your home."
+                ]
+            },
+            "explanation": {
+                "zh": "心定下來，好運已經到了。過程中不會有大事，還有保護在身邊。安心往前走。",
+                "en": "Settle your mind; your good fortune has arrived. Nothing serious will happen along the way, and you are protected. Move ahead with peace of mind."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -1003,8 +1563,18 @@
                 "久病且作寬心坐",
                 "言語雖多不可從"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The snake longs to become a dragon,",
+                    "but I fear your luck has not yet opened.",
+                    "In long illness, sit with an easy heart;",
+                    "though there is much talk, do not follow it."
+                ]
+            },
+            "explanation": {
+                "zh": "你想要大幅躍進，但時運還沒到。像久病一樣，需要時間慢慢恢復，急不得。別聽信太多雜音，先穩住、等待。",
+                "en": "You want a big leap forward, but the timing has not come. Like recovering from a long illness, this needs time and cannot be rushed. Ignore the noise around you, steady yourself, and wait."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -1020,8 +1590,18 @@
                 "此事必能成會合",
                 "財寶自然喜相隨"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "If you mean to do good, do not hesitate;",
+                    "seeking a name is clean and blessed, and now is the time.",
+                    "This matter will surely come together,",
+                    "and wealth will follow you with joy."
+                ]
+            },
+            "explanation": {
+                "zh": "想做就去做，不要猶豫，現在正是時機。所求的事會成，合作也能順利。收穫會自然跟著來。",
+                "en": "If you want to do it, do it now without hesitating; this is the right moment. What you seek will come together, and partnerships will go well. The rewards will follow naturally."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
@@ -1037,8 +1617,18 @@
                 "戶內用心再作福",
                 "當官分理便有益"
             ],
-            "translation": null,
-            "explanation": null,
+            "translation": {
+                "en": [
+                    "The moon rises with a light that is pure and blessed by nature,",
+                    "though drifting clouds keep casting their shade.",
+                    "At home, be diligent and do good once more;",
+                    "settle matters fairly before the officials and you will gain."
+                ]
+            },
+            "explanation": {
+                "zh": "本質上是好的，只是暫時被一些雜事或誤會遮住。把家裡和本分顧好，多做好事。遇到需要講理的事，就依規矩公正處理，結果會對你有利。",
+                "en": "At heart things are good; they are only temporarily clouded by distractions or misunderstandings. Take care of your home and duties, and do good where you can. When something must be settled, handle it fairly and by the rules, and the result will favor you."
+            },
             "source": null,
             "reviewed": false,
             "variants": []
