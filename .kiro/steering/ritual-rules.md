@@ -101,4 +101,4 @@ if ($outcome !== Outcome::Standing) {
 正確：The gods say OK.
 ```
 
-擋下它的：i18n spec 的翻譯測試（待實作）。
+擋下它的：`tests/Unit/I18n/TranslationCatalogTest.php`。I18N-REQ-007 在 `lang/en/`、`resources/views/`、`resources/js/` 搜尋 `\bGod\b`（區分大小寫，"The gods" 不會中）；I18N-REQ-006 把四種結果的標題與說明逐字比對本檔「文案」表格與 Q25。文案在 `lang/en/ui.php`、`lang/zh_TW/ui.php`。

@@ -8,7 +8,7 @@
 ```
 config/app.php                              'supported_locales' => ['en', 'zh_TW']（預設 locale 維持 en）
 lang/en/ui.php、lang/zh_TW/ui.php           介面文案（取自原型 T 物件與 Q25；原型專用的 demo、sample 字串不搬）
-app/Http/Middleware/SetLocale.php           讀 locale cookie；在清單內才 App::setLocale，否則用 config('app.locale')
+app/Http/Middleware/SetLocale.php           讀 locale cookie；在清單內才採用，否則用清單第一個（en）。不用 config("app.locale")：App::setLocale 會改寫它（I18N-REQ-004 的 PBT 找到）
 bootstrap/app.php                           appendToGroup('web', SetLocale::class)（在 EncryptCookies 之後，讀到的是解密後的值）
 app/Http/Requests/UpdateLocaleRequest.php   locale：required、string、Rule::in(supported_locales)
 app/Http/Controllers/LocaleController.php   update：附上一年效期 cookie；JSON 回 {locale}，否則 back()

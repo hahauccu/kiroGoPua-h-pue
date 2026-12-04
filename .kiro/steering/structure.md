@@ -10,6 +10,7 @@ inclusion: manual
 /                          Laravel 12 應用程式
 ├── app/  routes/  config/  database/  resources/  tests/   Laravel 慣例目錄
 ├── resources/poems/       籤詩資料（poem-catalog spec 建立）
+├── lang/{en,zh_TW}/ui.php 介面文案（i18n spec；兩種語言的 key 與 :placeholder 必須相同）
 ├── .github/workflows/     CI：lint → analyse → test → build
 ├── .kiro/
 │   ├── steering/          常駐與條件載入的規則

@@ -5,7 +5,7 @@
 ```
 config/app.php                              'supported_locales' => ['en', 'zh_TW']（預設 locale 維持 en）
 lang/en/ui.php、lang/zh_TW/ui.php           介面文案（取自原型 T 物件與 Q25；原型專用的 demo、sample 字串不搬）
-app/Http/Middleware/SetLocale.php           讀 locale cookie；在清單內才 App::setLocale，否則用 config('app.locale')
+app/Http/Middleware/SetLocale.php           讀 locale cookie；在清單內才採用，否則用清單第一個（en）。不用 config("app.locale")：App::setLocale 會改寫它（I18N-REQ-004 的 PBT 找到）
 bootstrap/app.php                           appendToGroup('web', SetLocale::class)（在 EncryptCookies 之後，讀到的是解密後的值）
 app/Http/Requests/UpdateLocaleRequest.php   locale：required、string、Rule::in(supported_locales)
 app/Http/Controllers/LocaleController.php   update：附上一年效期 cookie；JSON 回 {locale}，否則 back()
@@ -23,11 +23,11 @@ routes/web.php                              POST /locale（locale.update，throt
 
 ## 步驟
 
-- [ ] 1. 設定、翻譯檔與 SetLocale middleware
+- [x] 1. 設定、翻譯檔與 SetLocale middleware
   - _Requirements: I18N-REQ-001, I18N-REQ-004, I18N-REQ-005, I18N-REQ-006, I18N-REQ-007_
-- [ ] 2. UpdateLocaleRequest、LocaleController、路由
+- [x] 2. UpdateLocaleRequest、LocaleController、路由
   - _Requirements: I18N-REQ-002, I18N-REQ-003, I18N-REQ-011_
-- [ ] 3. 頁面：首頁、分享頁、切換表單、ui-strings
+- [x] 3. 頁面：首頁、分享頁、切換表單、ui-strings
   - _Requirements: I18N-REQ-009, I18N-REQ-010_
-- [ ] 4. 測試（範例與 PBT）、ritual-rules 更新與全部檢查
+- [x] 4. 測試（範例與 PBT）、ritual-rules 更新與全部檢查
   - _Requirements: 全部，含 I18N-REQ-008_

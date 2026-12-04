@@ -2,6 +2,7 @@
 
 use App\Domain\Poems\PoemNotAvailable;
 use App\Domain\Ritual\InvalidRitualAction;
+use App\Http\Middleware\SetLocale;
 use App\Http\Resources\RitualStateResource;
 use App\Support\RitualSession;
 use Illuminate\Foundation\Application;
@@ -15,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // I18N-REQ-001, I18N-REQ-004: appended after EncryptCookies, so it reads the decrypted cookie.
+        $middleware->appendToGroup('web', [SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         // HTTP-REQ-007: an action the phase does not allow is a conflict; send the current state back.

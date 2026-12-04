@@ -17,7 +17,7 @@
 1. `I18N-REQ-001` WHEN 請求沒有 `locale` cookie, THE 系統 SHALL 以英文（`en`）顯示頁面並輸出 `<html lang="en">`；`Accept-Language` 標頭 SHALL NOT 改變預設語言。
 2. `I18N-REQ-002` WHEN 使用者以 POST 請求 `/locale` 並送出 `en` 或 `zh_TW`, THE 系統 SHALL 把選擇存進一年效期的 `locale` cookie，之後的頁面以該語言顯示；JSON 請求 SHALL 回 `{"locale": …}`，一般表單請求 SHALL 導回上一頁。
 3. `I18N-REQ-003` IF 送出的語言不在支援清單（`config('app.supported_locales')`）, THEN THE 系統 SHALL 回 422，且不設定 cookie。
-4. `I18N-REQ-004` FOR ANY `locale` cookie 的值, THE 系統採用的語言 SHALL 是支援清單中的一個；不在清單時 SHALL 使用英文。
+4. `I18N-REQ-004` FOR ANY `locale` cookie 的值, THE 系統採用的語言 SHALL 是支援清單中的一個；不在清單時 SHALL 使用清單的第一個語言（英文），且不受同一個程序先前請求的語言影響。
 
 ### Requirement 2：翻譯檔
 

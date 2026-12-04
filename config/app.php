@@ -82,6 +82,9 @@ return [
 
     'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
 
+    // i18n spec (I18N-REQ-003, I18N-REQ-004): the only locales a visitor may pick. The first is the default.
+    'supported_locales' => ['en', 'zh_TW'],
+
     'faker_locale' => env('APP_FAKER_LOCALE', 'en_US'),
 
     /*
