@@ -62,5 +62,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a2418b-1eea-7755-b9c3-623bca699c2d",
+        "slug": "ritual-session",
+        "dirName": "261204-ritual-session",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
