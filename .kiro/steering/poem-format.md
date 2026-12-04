@@ -57,4 +57,4 @@ $stem = intdiv($n - 1, 6);
 $branch = ($stem % 2 === 0 ? '子寅辰午申戌' : '丑卯巳未酉亥')[($n - 1) % 6];
 ```
 
-擋下它的：stick-draw spec 的 property-based test「60 組干支一一對應」（待實作）。
+擋下它的：`tests/Unit/Ritual/StickTest.php`（DRAW-REQ-004、005、008：60 首窮舉、檢查點、陰陽同屬的 PBT）。實作在 `App\Domain\Ritual\Stick::ganzhi()`。

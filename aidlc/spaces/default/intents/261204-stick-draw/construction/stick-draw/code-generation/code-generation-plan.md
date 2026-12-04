@@ -21,9 +21,9 @@ app/Domain/Ritual/
 
 ## 步驟
 
-- [ ] 1. Stick 與 StickDraw
+- [x] 1. Stick 與 StickDraw
   - _Requirements: DRAW-REQ-001, DRAW-REQ-004, DRAW-REQ-006, DRAW-REQ-007_
-- [ ] 2. 測試（窮舉、PBT、分布）
+- [x] 2. 測試（窮舉、PBT、分布）
   - _Requirements: DRAW-REQ-001, DRAW-REQ-002, DRAW-REQ-003, DRAW-REQ-004, DRAW-REQ-005, DRAW-REQ-006, DRAW-REQ-007, DRAW-REQ-008_
-- [ ] 3. 全部檢查
+- [x] 3. 全部檢查
   - _Requirements: 全部_
