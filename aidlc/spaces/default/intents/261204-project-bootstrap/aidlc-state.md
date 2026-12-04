@@ -29,8 +29,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 6（Initialization 3 + requirements-analysis、code-generation、build-and-test）
-- **Completed**: 4
-- **In Progress**: code-generation
+- **Completed**: 5
+- **In Progress**: build-and-test
 
 ## Phase Progress
 - **Initialization**: Verified
@@ -50,8 +50,8 @@
 - [x] requirements-analysis — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [?] code-generation — EXECUTE（10 / 10 步驟完成，等待核准）
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE（10 / 10 步驟完成）
+- [?] build-and-test — EXECUTE（本機與 CI 全部通過，等待核准）
 
 ### OPERATION PHASE
 - [ ] deployment-pipeline — SKIP（部署由使用者在自己機器上處理，D-22）
@@ -60,12 +60,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: code-generation
-- **Next Stage**: build-and-test
-- **Status**: Awaiting approval（code-generation）
-- **Last Updated**: 2026-12-04T11:10:00Z
+- **Current Stage**: build-and-test
+- **Next Stage**: —（本 intent 最後一個階段；下一個 intent 是 kiro-automation）
+- **Status**: Awaiting approval（build-and-test）
+- **Last Updated**: 2026-12-04T11:20:00Z
 
 ## Session Resume Point
-- **Last Completed Stage**: requirements-analysis
-- **Next Action**: 使用者核准程式碼後進入 build-and-test：產生 build-instructions.md、test-results.md；push 後確認 GitHub Actions（BOOT-REQ-020）
-- **Pending Artifacts**: build-instructions.md, test-results.md
+- **Last Completed Stage**: code-generation
+- **Next Action**: 使用者核准後，本 intent 標為完成並 commit；建立 `kiro-automation` intent 並先問問題
+- **Pending Artifacts**: 無
