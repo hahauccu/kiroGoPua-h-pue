@@ -50,7 +50,7 @@
 - [x] requirements-analysis — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [-] code-generation — EXECUTE（計畫已核准，實作中）
+- [?] code-generation — EXECUTE（10 / 10 步驟完成，等待核准）
 - [ ] build-and-test — EXECUTE
 
 ### OPERATION PHASE
@@ -62,10 +62,10 @@
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Stage**: code-generation
 - **Next Stage**: build-and-test
-- **Status**: Awaiting plan approval（code-generation）
-- **Last Updated**: 2026-12-04T10:10:00Z
+- **Status**: Awaiting approval（code-generation）
+- **Last Updated**: 2026-12-04T11:10:00Z
 
 ## Session Resume Point
 - **Last Completed Stage**: requirements-analysis
-- **Next Action**: 使用者核准計畫後 commit design.md / tasks.md，再依 tasks.md 逐項實作並打勾
-- **Pending Artifacts**: 程式碼、code-summary.md、unit-test-instructions.md
+- **Next Action**: 使用者核准程式碼後進入 build-and-test：產生 build-instructions.md、test-results.md；push 後確認 GitHub Actions（BOOT-REQ-020）
+- **Pending Artifacts**: build-instructions.md, test-results.md

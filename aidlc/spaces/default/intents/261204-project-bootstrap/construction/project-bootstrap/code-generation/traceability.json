@@ -1,0 +1,27 @@
+{
+  "unit": "project-bootstrap",
+  "spec": ".kiro/specs/project-bootstrap/requirements.md",
+  "requirements": {
+    "BOOT-REQ-001": { "files": ["composer.json"], "tests": ["tests/Feature/Bootstrap/SkeletonTest.php"] },
+    "BOOT-REQ-002": { "files": [], "tests": [], "verification": "build-and-test/test-results.md (git index hash of .kiro and aidlc unchanged)" },
+    "BOOT-REQ-003": { "files": [".env.example"], "tests": ["tests/Feature/Bootstrap/SkeletonTest.php"] },
+    "BOOT-REQ-004": { "files": ["composer.json", "tests/Pest.php"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"] },
+    "BOOT-REQ-005": { "files": ["composer.json"], "tests": [], "verification": "composer test" },
+    "BOOT-REQ-006": { "files": ["phpunit.xml"], "tests": ["tests/Feature/Bootstrap/SkeletonTest.php"] },
+    "BOOT-REQ-007": { "files": ["composer.json"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"], "verification": "composer lint; negative probe exits 1" },
+    "BOOT-REQ-008": { "files": ["composer.json", "phpstan.neon"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"], "verification": "composer analyse" },
+    "BOOT-REQ-009": { "files": ["package.json", "vite.config.js"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"], "verification": "npm run build" },
+    "BOOT-REQ-010": { "files": ["package.json"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"] },
+    "BOOT-REQ-011": { "files": [".env.example", "config/database.php"], "tests": ["tests/Feature/Bootstrap/SkeletonTest.php"] },
+    "BOOT-REQ-012": { "files": ["database/migrations"], "tests": ["tests/Feature/Bootstrap/SkeletonTest.php"], "verification": "php artisan migrate --force" },
+    "BOOT-REQ-013": { "files": ["composer.json"], "tests": ["tests/Feature/Bootstrap/DependenciesTest.php"] },
+    "BOOT-REQ-014": { "files": [".kiro/settings/mcp.json"], "tests": ["tests/Feature/Bootstrap/BoostMcpTest.php"] },
+    "BOOT-REQ-015": { "files": [], "tests": ["tests/Feature/Bootstrap/BoostMcpTest.php"] },
+    "BOOT-REQ-016": { "files": [".gitignore"], "tests": ["tests/Feature/Bootstrap/RepositoryRulesTest.php"] },
+    "BOOT-REQ-017": { "files": [".gitignore", ".env.example"], "tests": ["tests/Feature/Bootstrap/RepositoryRulesTest.php"] },
+    "BOOT-REQ-018": { "files": ["routes/web.php", "resources/views/home.blade.php"], "tests": ["tests/Feature/Bootstrap/HomePageTest.php"] },
+    "BOOT-REQ-019": { "files": ["bootstrap/app.php"], "tests": ["tests/Feature/Bootstrap/HomePageTest.php"] },
+    "BOOT-REQ-020": { "files": [".github/workflows/ci.yml"], "tests": ["tests/Feature/Bootstrap/CiWorkflowTest.php"], "verification": "GitHub Actions run after push" },
+    "BOOT-REQ-021": { "files": [".github/workflows/ci.yml"], "tests": ["tests/Feature/Bootstrap/CiWorkflowTest.php"] }
+  }
+}

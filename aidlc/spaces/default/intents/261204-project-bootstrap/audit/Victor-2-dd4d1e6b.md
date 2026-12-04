@@ -124,3 +124,66 @@
 **Stage**: code-generation
 **Details**: code-generation-plan.md（10 個步驟）核准。
 **Person Reply**: ok
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T10:16:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: d86adc5 Add project-bootstrap design and tasks (approved plan, before code)
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T10:50:00Z
+**Event**: NOTE
+**Stage**: code-generation
+**Details**: 步驟 1–5、7–9 完成。Composer 2.6.5 → 2.11.3；Laravel Framework 12.75.0 骨架搬入後 `.kiro/`、`aidlc/` 的 git index hash 不變（6fb577091f83）；Pest 4.7.8 + pest-plugin-laravel 4.1.0；Larastan 3.15.0（PHPStan 2.4.0）level 6；Boost 2.11.1，`boost:mcp` 不需 `boost:install` 即可回應 initialize 與 tools/list（9 個工具）。
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T10:50:00Z
+**Event**: NOTE
+**Stage**: code-generation
+**Details**: 計畫外的發現與處理：(1) Laravel 骨架 `.gitignore` 第一行 `*.log` 會忽略 `.kiro/` 底下的 `.log` 檔，BOOT-REQ-016 測試抓到；在 `.gitignore` 末尾加入 `!/.kiro/` 與 `!/.kiro/**` 重新納入。(2) 骨架沒有 `package-lock.json`，CI 的 `npm ci` 需要它；執行 `npm install` 產生並納入版本控制。(3) CI 註解中的 "secrets." 字樣觸發 BOOT-REQ-021 測試，改寫註解。
+
+---
+
+## Error Logged
+**Timestamp**: 2026-12-04T10:50:00Z
+**Event**: ERROR_LOGGED
+**Stage**: code-generation
+**Details**: 步驟 6 未完成：寫入 `.kiro/settings/mcp.json` 被 Kiro 的權限規則擋下（kiro-scope 拒絕 agent 寫入 `.kiro/settings/`）。BOOT-REQ-014 測試失敗中（1 failed, 23 passed）。需要使用者手動建立該檔案。
+
+---
+
+## Recovery Completed
+**Timestamp**: 2026-12-04T11:05:00Z
+**Event**: RECOVERY_COMPLETED
+**Stage**: code-generation
+**Details**: 使用者先將 mcp.json 建在 repo 根目錄，經提醒後移到 `.kiro/settings/mcp.json`。BOOT-REQ-014 通過。
+**Person Reply**: check mcp.json / go
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T11:05:00Z
+**Event**: NOTE
+**Stage**: code-generation
+**Details**: commit 前發現使用者的全域 gitignore（~/.gitignore_global）排除 `.gitignore` 與 `.env.example`。以 `git add -f` 追蹤兩檔，並新增 BOOT-REQ-017 測試確認兩者被追蹤（加入前失敗、加入後通過）。tech.md 記錄此事。
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T11:10:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: code-generation
+**Details**: code-summary.md、unit-test-instructions.md、traceability.json；Laravel 12 骨架、Pest 4、Larastan、Boost、首頁、6 個驗收測試檔、CI workflow。tasks.md 10 / 10 打勾。
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-04T11:10:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: code-generation
