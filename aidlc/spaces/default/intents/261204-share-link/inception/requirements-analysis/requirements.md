@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-share-link/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：D-16、D-18、ritual-rules「永遠不要 2」；Q1–Q4（Kiro 代為決定）
-> 測試：`tests/Feature/Share/ShareLinkTest.php`
+> 測試：`tests/Feature/Share/ShareLinkTest.php`（含 SHARE-REQ-004 的 property-based test）、`tests/Feature/Share/ReadingsMigrationTest.php`
 
 ## Introduction
 

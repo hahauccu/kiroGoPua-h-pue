@@ -17,11 +17,11 @@ routes/web.php                             POST /ritual/share（ritual.share）�
 
 ## 步驟
 
-- [ ] 1. migration 與 Reading 模型
+- [x] 1. migration 與 Reading 模型
   - _Requirements: SHARE-REQ-001, SHARE-REQ-010_
-- [ ] 2. ShareReadingRequest、ShareController、路由
+- [x] 2. ShareReadingRequest、ShareController、路由
   - _Requirements: SHARE-REQ-002, SHARE-REQ-003, SHARE-REQ-004, SHARE-REQ-005, SHARE-REQ-006, SHARE-REQ-011_
-- [ ] 3. 公開頁
+- [x] 3. 公開頁
   - _Requirements: SHARE-REQ-007, SHARE-REQ-008, SHARE-REQ-009_
-- [ ] 4. 測試（範例與 PBT）與全部檢查
+- [x] 4. 測試（範例與 PBT）與全部檢查
   - _Requirements: 全部_

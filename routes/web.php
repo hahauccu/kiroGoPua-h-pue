@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\RitualController;
+use App\Http\Controllers\ShareController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
@@ -14,3 +15,7 @@ Route::prefix('ritual')->name('ritual.')->middleware('throttle:ritual')->control
     Route::post('/leave', 'leave')->name('leave');
     Route::get('/fortune', 'fortune')->name('fortune');
 });
+
+// share-link spec: only the name comes from the request; stick and time come from the session.
+Route::post('/ritual/share', [ShareController::class, 'store'])->middleware('throttle:ritual')->name('ritual.share');
+Route::get('/r/{reading}', [ShareController::class, 'show'])->whereUlid('reading')->name('readings.show');

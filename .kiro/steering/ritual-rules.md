@@ -62,7 +62,7 @@ $stick = $request->integer('stick');
 $stick = $session->currentStick();
 ```
 
-擋下它的：`tests/Feature/Ritual/RitualHttpTest.php` 的 HTTP-REQ-005 PBT（同一個 seed 跑兩次，一次附上隨機偽造的 body、query、header，回應必須完全相同）與 HTTP-REQ-006 arch test（`RitualController` 不得使用 `Request`）。故意讓控制器讀 `stick` 時，PBT 立刻失敗。share-link spec 會再加上分享紀錄的檢查（待實作）。
+擋下它的：`tests/Feature/Ritual/RitualHttpTest.php` 的 HTTP-REQ-005 PBT（同一個 seed 跑兩次，一次附上隨機偽造的 body、query、header，回應必須完全相同）與 HTTP-REQ-006 arch test（`RitualController` 不得使用 `Request`）。故意讓控制器讀 `stick` 時，PBT 立刻失敗。分享連結由 `tests/Feature/Share/ShareLinkTest.php` 的 SHARE-REQ-004 PBT 把關（除了姓名，任何偽造欄位都不影響存下的紀錄）；故意讓它採用 `stick_number` 時，PBT 在第 2 組失敗。
 
 ### 3. 永遠不要改權重或用浮點數比較
 

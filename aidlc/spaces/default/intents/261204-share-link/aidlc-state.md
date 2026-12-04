@@ -10,9 +10,9 @@
 - [x] workspace-detection — EXECUTE
 - [x] state-init — EXECUTE
 - [x] requirements-analysis — EXECUTE（Kiro 代為作答 Q1–Q4；Laravel 文件以 Boost MCP 查詢）
-- [-] code-generation — EXECUTE
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE（H4 migration-reminder 觸發，三項檢查完成）
+- [x] build-and-test — EXECUTE（259 passed；植入錯誤第 2 組被抓到）
 
 ## Current Status
-- **Current Stage**: code-generation
-- **Status**: Implementing
+- **Current Stage**: build-and-test
+- **Status**: Complete
