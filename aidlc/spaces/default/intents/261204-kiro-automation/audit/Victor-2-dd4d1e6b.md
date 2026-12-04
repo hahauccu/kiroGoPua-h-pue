@@ -167,3 +167,18 @@
 **Event**: NOTE
 **Stage**: build-and-test
 **Details**: 真實觸發測試：agent 修改 tests/Unit/ExampleTest.php（之後還原），usage.jsonl 仍為 0 行。觀察到 Kiro IDE 在 migration-reminder.json 加入 "enabled": true（其他 4 個定義檔沒有），表示 Agent Hooks 面板已讀到 hook，但其餘 hook 可能尚未啟用，或需要新的 session 才生效。等待使用者確認。
+
+---
+
+## Decision Recorded
+**Timestamp**: 2026-12-04T13:18:15Z
+**Event**: DECISION_RECORDED
+**Details**: 使用者選擇選項 B 並指示加速（D-26）：本 intent 以自動測試結果完成，真實觸發待補驗；後續 spec 由 Kiro 依建議作答、核准預先授權、精簡路線。
+**Person Reply**: 直接開始吧 進度落後了 一路做到完
+
+---
+
+## Workflow Completed
+**Timestamp**: 2026-12-04T13:18:16Z
+**Event**: WORKFLOW_COMPLETED
+**Details**: intent 2 / 19 完成（真實觸發待補驗）。
