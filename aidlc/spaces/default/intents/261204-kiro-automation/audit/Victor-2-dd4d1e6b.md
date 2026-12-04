@@ -138,3 +138,32 @@
 **Timestamp**: 2026-12-04T12:55:00Z
 **Event**: STAGE_AWAITING_APPROVAL
 **Stage**: code-generation
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T13:00:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 24acacc Add Kiro hooks and steering with tests (kiro-automation)；已 push。GitHub Actions run 47330352581：success。
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-04T13:05:00Z
+**Event**: GATE_APPROVED
+**Stage**: code-generation
+**Person Reply**: Continue
+
+---
+
+## Sta## Sta## Sta## Sta## Sta## Sta## Sta## Sta## Sta## S**: STAGE_STARTED
+**Stage**: build-and-test
+**Agent**: Kiro
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T13:06:00Z
+**Event**: NOTE
+**Stage**: build-and-test
+**Details**: 真實觸發測試：agent 修改 tests/Unit/ExampleTest.php（之後還原），usage.jsonl 仍為 0 行。觀察到 Kiro IDE 在 migration-reminder.json 加入 "enabled": true（其他 4 個定義檔沒有），表示 Agent Hooks 面板已讀到 hook，但其餘 hook 可能尚未啟用，或需要新的 session 才生效。等待使用者確認。

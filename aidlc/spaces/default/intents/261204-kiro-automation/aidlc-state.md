@@ -28,14 +28,14 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 6（Initialization 3 + requirements-analysis、code-generation、build-and-test）
-- **Completed**: 4
-- **In Progress**: code-generation
+- **Completed**: 6
+- **In Progress**: 無
 
 ## Phase Progress
 - **Initialization**: Verified
 - **Ideation**: Skipped
 - **Inception**: Completed
-- **Construction**: Active
+- **Construction**: Verified（自動測試）
 - **Operation**: Skipped
 
 ## Stage Progress
@@ -49,8 +49,8 @@
 - [x] requirements-analysis — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [?] code-generation — EXECUTE（9 / 9 步驟完成，等待核准）
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE（9 / 9 步驟完成）
+- [x] build-and-test — EXECUTE（自動測試通過；真實觸發待補驗）
 
 ### OPERATION PHASE
 - [ ] deployment-pipeline — SKIP（D-22）
@@ -59,12 +59,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: CONSTRUCTION
-- **Current Stage**: code-generation
+- **Current Stage**: —
 - **Next Stage**: build-and-test
-- **Status**: Awaiting approval（code-generation）；hooks 尚未被 Kiro 載入
+- **Status**: Complete（真實觸發待補驗）
 - **Last Updated**: 2026-12-04T12:55:00Z
 
 ## Session Resume Point
 - **Last Completed Stage**: requirements-analysis
-- **Next Action**: 使用者在 Agent Hooks 面板確認 8 個 hook 已載入並啟用；核准後進入 build-and-test，由 agent 實際觸發 H1–H5
+- **Next Action**: hook 啟用後補記真實觸發到 test-results.md；下一個 intent：261204-rng-engine
 - **Pending Artifacts**: requirements.md

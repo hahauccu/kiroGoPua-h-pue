@@ -56,6 +56,15 @@ inclusion: always
 
 未經使用者核准，不得進入下一個階段。
 
+### 加速模式（2026-12-04 起，D-26）
+
+使用者指示「直接開始，一路做到完」。自 rng-engine 起：
+
+- 每個 spec 仍建立問題檔，但由 Kiro 依建議作答，標註「Kiro 代為決定（使用者授權一路做完）」；使用者可隨時推翻。
+- 各階段核准視為已預先授權；spec 檔案仍在程式之前 commit。
+- 路線一律為精簡路線：requirements-analysis → code-generation（計畫 = design.md + tasks.md）→ build-and-test。
+- task 在對話中執行（agent 無法從對話按 Start task）；hook 的真實觸發待使用者在 Agent Hooks 面板確認後補驗。
+
 ### spec task 的執行方式
 
 從 rng-engine spec（intent 3）起，`tasks.md` 的 task 以 Kiro 的 spec task 執行功能逐項執行（在 `tasks.md` 按 Start task），讓 `PreTaskExec` / `PostTaskExec` hook 真的觸發、task 打勾由 Kiro 記錄。對話只用於提問、撰寫 spec 與核准。project-bootstrap、kiro-automation 兩個 spec 是在對話中執行的（hook 尚未建立）。

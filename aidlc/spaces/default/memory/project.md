@@ -7,6 +7,7 @@
 - AI-DLC 方法論以手動方式執行，不安裝 `aidlc` CLI，見 `.kiro/steering/project-rules.md`「AI-DLC 流程」。
 - 一個 intent 只處理一個機制。
 - **Integration branch**: main
+- 2026-12-04 起為加速模式（D-26，見 `.kiro/steering/project-rules.md`）：問題由 Kiro 依建議作答、核准預先授權、精簡路線。
 
 ## Walking Skeleton
 
