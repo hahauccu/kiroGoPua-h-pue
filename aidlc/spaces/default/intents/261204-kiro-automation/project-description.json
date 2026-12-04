@@ -1,0 +1,1 @@
+"Kiro 使用深度是五項評分裡的 Technological Implementation（佔 20%），評審看的是 .kiro 目錄＋心得文，重點這幾項（附去年贏家的量級當基準）：\n\n2. Steering Docs（2–3 份）\n\n專案規則＋負面範例（「永遠不要…」）。Blood Stream 靠這個宣稱錯誤率 30%→5% — 量化效果寫進心得文最有力。我們的 ritual-rules＋laravel-conventions＋poem-format 剛好 3 份。\n\n3. Hooks（3–4 個，要真有在跑）\n\n裝飾性 hook 沒分，要能展示「觸發→自動做了什麼」。我們的有：spec→測試骨架、籤詩異動→驗證＋解籤翻譯、migration→提醒、使用日誌。"

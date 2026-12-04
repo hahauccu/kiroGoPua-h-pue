@@ -14,5 +14,13 @@
         "scope": "express",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a240c3-c369-73fc-be00-8d1d429c6d43",
+        "slug": "kiro-automation",
+        "dirName": "261204-kiro-automation",
+        "scope": "express",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
