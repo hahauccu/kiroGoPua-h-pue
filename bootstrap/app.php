@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Poems\PoemNotAvailable;
 use App\Domain\Ritual\InvalidRitualAction;
 use App\Http\Resources\RitualStateResource;
 use App\Support\RitualSession;
@@ -22,4 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'error' => $e->getMessage(),
             'state' => new RitualStateResource(app(RitualSession::class)->get()),
         ], 409));
+
+        // REVL-REQ-006: the confirmed stick's poem is not published; say so without any content.
+        $exceptions->render(fn (PoemNotAvailable $e) => response()->json(['error' => $e->getMessage()], 404));
     })->create();

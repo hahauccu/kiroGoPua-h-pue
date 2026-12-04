@@ -15,9 +15,9 @@ PBT（REVL-REQ-005）：任意 HTTP 操作序列，每一步之後請求 `/ritua
 
 ## 步驟
 
-- [ ] 1. PoemResource、PoemNotAvailable、fortune 端點與路由
+- [x] 1. PoemResource、PoemNotAvailable、fortune 端點與路由
   - _Requirements: REVL-REQ-001, REVL-REQ-002, REVL-REQ-003, REVL-REQ-004, REVL-REQ-006, REVL-REQ-007, REVL-REQ-008_
-- [ ] 2. 測試（範例與 PBT）
+- [x] 2. 測試（範例與 PBT）
   - _Requirements: REVL-REQ-001, REVL-REQ-002, REVL-REQ-003, REVL-REQ-004, REVL-REQ-005, REVL-REQ-006, REVL-REQ-007, REVL-REQ-008_
-- [ ] 3. 全部檢查
+- [x] 3. 全部檢查
   - _Requirements: 全部_

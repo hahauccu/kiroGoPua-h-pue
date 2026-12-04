@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-fortune-reveal/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：D-11、D-14、D-19、D-27、RITE-REQ-008；Q1–Q4（Kiro 代為決定）
-> 測試：`tests/Feature/Ritual/FortuneRevealTest.php`
+> 測試：`tests/Feature/Ritual/FortuneRevealTest.php`（含 REVL-REQ-005 的 property-based test）
 
 ## Introduction
 

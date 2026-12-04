@@ -12,4 +12,5 @@ Route::prefix('ritual')->name('ritual.')->middleware('throttle:ritual')->control
     Route::post('/draw', 'draw')->name('draw');
     Route::post('/throw', 'throw')->name('throw');
     Route::post('/leave', 'leave')->name('leave');
+    Route::get('/fortune', 'fortune')->name('fortune');
 });
