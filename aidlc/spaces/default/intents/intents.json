@@ -38,5 +38,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a24145-6572-7368-aba5-8a50c6591b43",
+        "slug": "stick-draw",
+        "dirName": "261204-stick-draw",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
