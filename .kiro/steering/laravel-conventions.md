@@ -65,7 +65,7 @@ $stick = random_int(1, 60);
 $stick = $this->rng->int(1, 60);
 ```
 
-擋下它的：rng-engine spec 的 Pest arch test（待實作）。
+擋下它的：`tests/Unit/Random/RandomArchTest.php`（RNG-REQ-007，Pest arch test）。正式程式碼只能透過 `App\Domain\Random\RandomSource` 取得亂數；測試注入 `Tests\Support\SeededRandomSource`。
 
 ### 4. 永遠不要在 runtime 呼叫付費 LLM
 

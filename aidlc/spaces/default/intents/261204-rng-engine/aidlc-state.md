@@ -13,7 +13,7 @@
 ## Phase Progress
 - **Initialization**: Verified
 - **Inception**: Completed
-- **Construction**: Active
+- **Construction**: Verified
 - **Operation**: Skipped（D-22）
 
 ## Stage Progress
@@ -21,9 +21,9 @@
 - [x] workspace-detection — EXECUTE
 - [x] state-init — EXECUTE
 - [x] requirements-analysis — EXECUTE（Kiro 代為作答 Q1–Q5）
-- [-] code-generation — EXECUTE
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE
+- [x] build-and-test — EXECUTE
 
 ## Current Status
-- **Current Stage**: code-generation
-- **Status**: Implementing
+- **Current Stage**: —
+- **Status**: Complete

@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Domain\Random\RandomSource;
+use App\Domain\Random\SecureRandomSource;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +13,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // RNG-REQ-002: every environment uses the CSPRNG. Tests inject a seeded engine explicitly.
+        $this->app->singleton(RandomSource::class, SecureRandomSource::class);
     }
 
     /**

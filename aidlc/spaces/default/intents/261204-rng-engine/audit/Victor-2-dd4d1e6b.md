@@ -22,3 +22,10 @@
 **Event**: ARTIFACT_CREATED
 **Stage**: code-generation
 **Details**: requirements.md（RNG-REQ-001–009）、code-generation-plan.md（5 步驟）；鏡像 .kiro/specs/rng-engine/。核准由使用者預先授權（D-26）。
+
+---
+
+## Workflow Completed
+**Timestamp**: 2026-12-04T13:30:12Z
+**Event**: WORKFLOW_COMPLETED
+**Details**: RNG-REQ-001–009 通過；115 tests（2,435 assertions）。laravel-conventions「永遠不要 3」改為指向已實作的 arch test。
