@@ -322,3 +322,49 @@
 **Timestamp**: 2026-12-04T09:20:00Z
 **Event**: STAGE_COMPLETED
 **Stage**: intent-capture
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T09:21:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 529a722 Complete intent capture for Oracle Sticks scope
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-04T09:22:00Z
+**Event**: STAGE_STARTED
+**Stage**: scope-definition
+**Agent**: Kiro
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T09:25:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: scope-definition
+**Details**: scope-definition-questions.md（無新問題）、scope-document.md、intent-backlog.md（19 個 intent）
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-04T09:25:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: scope-definition
+
+---
+
+## Gate Approved
+**Timestamp**: 2026-12-04T09:30:00Z
+**Event**: GATE_APPROVED
+**Stage**: scope-definition
+**Details**: 核准 scope-document.md、intent-backlog.md（19 個 intent）。
+**Person Reply**: ok go
+
+---
+
+## Stage Completed
+**Timestamp**: 2026-12-04T09:30:00Z
+**Event**: STAGE_COMPLETED
+**Stage**: scope-definition

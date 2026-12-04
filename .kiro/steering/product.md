@@ -30,4 +30,29 @@ inclusion: always
 
 ## Intent 待辦
 
-scope-definition 階段核准後填入（19 個 spec）。
+> 同步來源：`aidlc/spaces/default/intents/261204-oracle-sticks-scope/ideation/scope-definition/intent-backlog.md`（依賴、PBT 重點、Kiro 功能在該檔）。
+> 每個 intent 對應 `.kiro/specs/<label>/`；開始前先問問題，再產生 spec。
+
+| # | Spec | 代碼 | 路線 | 里程碑 |
+|---|---|---|---|---|
+| 1 | project-bootstrap | BOOT | express | M1 |
+| 2 | kiro-automation | KIRO | express | M1 |
+| 3 | rng-engine | RNG | classic | M2 |
+| 4 | moon-block-throw | THROW | classic | M2 |
+| 5 | stick-draw | DRAW | classic | M2 |
+| 6 | poem-catalog | POEM | classic | M3 |
+| 7 | poem-content | CONT | classic | M3 |
+| 8 | ritual-session | RITE | classic | M4 |
+| 9 | ritual-http | HTTP | classic | M4 |
+| 10 | fortune-reveal | REVL | classic | M4 |
+| 11 | share-link | SHARE | classic | M4 |
+| 12 | i18n | I18N | classic | M4 |
+| 13 | scene-foundation | SCENE | classic | M5 |
+| 14 | stick-shake-animation | SHAKE | classic | M5 |
+| 15 | block-toss-animation | TOSS | classic | M5 |
+| 16 | slip-cabinet-animation | CAB | classic | M5 |
+| 17 | ritual-ui-flow | FLOW | classic | M5 |
+| 18 | deployment | DEPL | express | M6 |
+| 19 | poem-mcp-server | MCP | classic | M6（有時間才做） |
+
+M1–M4 是可交件的最小範圍。

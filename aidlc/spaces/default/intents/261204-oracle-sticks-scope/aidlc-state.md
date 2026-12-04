@@ -28,8 +28,8 @@
 
 ## Execution Plan Summary
 - **Total Stages**: 7（Initialization 3 + Ideation 4）
-- **Completed**: 4
-- **In Progress**: intent-capture（等待核准）
+- **Completed**: 5
+- **In Progress**: scope-definition（等待核准）
 
 ## Phase Progress
 - **Initialization**: Verified
@@ -48,7 +48,7 @@
 - [x] intent-capture — EXECUTE
 - [ ] market-research — SKIP（hackathon 專案，不需要市場研究）
 - [ ] feasibility — SKIP（可行性在各機制 intent 內處理）
-- [ ] scope-definition — EXECUTE
+- [x] scope-definition — EXECUTE
 - [ ] team-formation — SKIP（單人開發）
 - [x] rough-mockups — EXECUTE（2026-12-04 由 SKIP 改為 EXECUTE：使用者要先看 demo 再決定前端技術）
 - [ ] approval-handoff — EXECUTE
@@ -58,12 +58,12 @@
 
 ## Current Status
 - **Lifecycle Phase**: IDEATION
-- **Current Stage**: intent-capture
-- **Next Stage**: scope-definition
-- **Status**: Awaiting approval（intent-capture）
-- **Last Updated**: 2026-12-04T09:10:00Z
+- **Current Stage**: scope-definition
+- **Next Stage**: approval-handoff
+- **Status**: Awaiting approval（scope-definition）
+- **Last Updated**: 2026-12-04T09:25:00Z
 
 ## Session Resume Point
-- **Last Completed Stage**: rough-mockups
-- **Next Action**: 使用者核准 `intent-statement.md` 與 `stakeholder-map.md` 後，進入 scope-definition，產生 `scope-document.md` 與 `intent-backlog.md`（19 個 spec）
-- **Pending Artifacts**: scope-document.md, intent-backlog.md
+- **Last Completed Stage**: intent-capture
+- **Next Action**: 使用者核准 `scope-document.md` 與 `intent-backlog.md` 後，進入 approval-handoff，產生 `initiative-brief.md`、`decision-log.md`、`verification/phase-check-ideation.md`
+- **Pending Artifacts**: initiative-brief.md, decision-log.md, phase-check-ideation.md
