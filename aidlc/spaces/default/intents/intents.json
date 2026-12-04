@@ -102,5 +102,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a241cc-1bc4-71e0-849b-4fb0c3184cf1",
+        "slug": "scene-foundation",
+        "dirName": "261204-scene-foundation",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
