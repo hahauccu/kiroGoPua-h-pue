@@ -5,7 +5,15 @@ fileMatchPattern: ["resources/poems/**"]
 
 # 籤詩格式
 
-> 資料格式的細節由 poem-catalog spec 定義；本檔先記錄已確定的規則。
+> 資料檔：`resources/poems/<set>.json`（目前 `liushi-jiazi.json`）。格式由 `App\Domain\Poems\PoemValidator` 定義與檢查。
+
+## 檔案格式
+
+每首一個物件：`number`、`ganzhi`、`status`（`published` / `pending`）、`grade`、`lines`（4 句）、`translation.en`（4 句）、`explanation.zh`、`explanation.en`、`source`、`reviewed`。`pending` 的籤除了 `number`、`ganzhi`、`status`、`reviewed` 以外都必須是 `null`。
+
+等級與判斷：上上、上吉、上、中吉 → 吉（Favorable）；中平、中 → 平（Neutral）；下、下下 → 凶（Unfavorable）。
+
+存檔後 poem-validate hook 會自動執行 `php artisan poems:validate`；上線前用 `--complete` 確認 60 首都已發布並審稿。
 
 ## 內容
 
@@ -42,7 +50,7 @@ fileMatchPattern: ["resources/poems/**"]
 正確：原詩照錄；白話意思寫在解籤欄位
 ```
 
-擋下它的：poem-catalog spec 的資料驗證（待實作）。
+擋下它的：`App\Domain\Poems\PoemValidator`（四句、每句七個漢字、無標點）、`php artisan poems:validate`，以及 agent 存檔籤詩檔時自動執行的 poem-validate hook（H6）。原詩用字本身是否與來源一致，靠 poem-content 的人工審稿（`reviewed`）。
 
 ### 3. 永遠不要自行編排干支
 

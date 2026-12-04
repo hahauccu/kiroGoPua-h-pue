@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "poem-validate",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)resources/poems/[^/]+\\.json$",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/poem-validate.php {{filePath}}"
+      }
+    }
+  ]
+}
