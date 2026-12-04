@@ -150,5 +150,13 @@
         "scope": "lean",
         "repos": [],
         "status": "in-flight"
+    },
+    {
+        "uuid": "01a24231-b8a0-79fc-a7fc-8090b1bdcf62",
+        "slug": "ritual-ui-flow",
+        "dirName": "261204-ritual-ui-flow",
+        "scope": "lean",
+        "repos": [],
+        "status": "complete"
     }
 ]

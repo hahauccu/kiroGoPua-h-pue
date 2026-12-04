@@ -6,6 +6,7 @@ import { createStage } from './scene/stage.js';
 import { createMoonBlocks } from './scene/moonBlocks.js';
 import { createSlipCabinet } from './scene/slipCabinet.js';
 import { createStickDraw } from './scene/stickCylinder.js';
+import { registerRitual } from './ritual.js';
 
 /** True when the browser can give us a WebGL context (SCENE-REQ-004). */
 export function supportsWebGL() {
@@ -69,5 +70,8 @@ Alpine.data('stage', () => ({
         cabinet = null;
     },
 }));
+
+// ritual-ui-flow spec: the screens on top of the stage.
+registerRitual(Alpine, { draw: currentDraw, toss: currentToss, cabinet: currentCabinet });
 
 Alpine.start();
