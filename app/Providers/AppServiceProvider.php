@@ -8,6 +8,7 @@ use App\Domain\Random\SecureRandomSource;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -31,5 +32,8 @@ class AppServiceProvider extends ServiceProvider
     {
         // HTTP-REQ-009: one round needs about ten requests; 30 per minute per IP leaves room.
         RateLimiter::for('ritual', fn (Request $request) => Limit::perMinute(30)->by($request->ip()));
+
+        // DEPL-REQ-013: behind a TLS-terminating proxy the request may arrive as http; trust APP_URL.
+        URL::forceHttps(str_starts_with((string) config('app.url'), 'https://'));
     }
 }

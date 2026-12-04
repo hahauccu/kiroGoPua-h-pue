@@ -57,3 +57,27 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## 開發用 MCP server
+
+`oracle-poems` 是只在開發時使用的本機 MCP server（`laravel/mcp`，只在 `require-dev`）。它讓 Kiro 依籤號或干支查籤詩，並用網站同一個 `PoemValidator` 檢查 `resources/poems/` 的籤詩檔與審稿進度。四個 tool 都只讀，不寫檔、不連資料庫或網路，也不呼叫任何 LLM；網站上沒有 MCP 端點。
+
+| Tool | 用途 |
+|---|---|
+| `get-poem-by-number` | 依籤號（1–60 的整數）取一首籤詩，欄位與 `GET /ritual/fortune` 相同，另加 `published` |
+| `get-poem-by-ganzhi` | 依干支（例如「甲子」為第 1 首、「乙丑」為第 7 首）取籤詩 |
+| `validate-poems` | 檢查籤詩檔，回傳 `valid`、各狀態數量、未審稿數量與所有格式錯誤 |
+| `list-unreviewed-poems` | 依籤號列出 `reviewed` 不是 `true` 的籤詩 |
+
+每個 tool 都接受選填的 `set`（預設 `liushi-jiazi`）。
+
+手動啟動：`php artisan mcp:start oracle-poems`（以 stdio 溝通）。要讓 Kiro 使用，把下面這段加進 `.kiro/settings/mcp.json` 的 `mcpServers`：
+
+```json
+"oracle-poems": {
+  "command": "php",
+  "args": ["artisan", "mcp:start", "oracle-poems"],
+  "disabled": false,
+  "autoApprove": ["get-poem-by-number", "get-poem-by-ganzhi", "validate-poems", "list-unreviewed-poems"]
+}
+```

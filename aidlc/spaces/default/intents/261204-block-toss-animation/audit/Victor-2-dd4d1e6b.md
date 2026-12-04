@@ -39,3 +39,27 @@
 **Event**: ARTIFACT_CREATED
 **Stage**: requirements-analysis
 **Details**: 更正上一筆 ARTIFACT_CREATED（記錄腳本的字串插值錯誤造成內容缺漏）：requirements.md 為 TOSS-REQ-001–TOSS-REQ-010，共 10 條；問題 Q1–Q8。
+
+---
+
+## Code generation complete
+**Timestamp**: 2026-12-04T17:51:09Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Details**: tossPlan.js（驗證、組合判定、計畫與每幀姿勢）、moonBlocks.js（show／play／reset／hide／phase）；主 agent 接上 entry。
+
+---
+
+## Build and test complete
+**Timestamp**: 2026-12-04T17:51:09Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+**Details**: 整合後整套 383 passed；植入錯誤（立筊落成凸面、落點出地墊、四元數未正規化、彈跳陷入地墊、序號不遞增）都被測試抓到並還原；主 agent 以 puppeteer 播放伺服器回傳的 flat／round，畫面與 shown 相同。
+
+---
+
+## block-toss-animation complete
+**Timestamp**: 2026-12-04T17:51:09Z
+**Event**: WORKFLOW_COMPLETED
+**Stage**: build-and-test
+**Details**: 全部需求有測試；H3 已刪除 pending 測試。

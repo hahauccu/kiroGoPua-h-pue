@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-block-toss-animation/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：intent backlog #15、ritual-rules「永遠不要 1」、SCENE-REQ-007、SCENE-REQ-009；Q1–Q8（Kiro 代為決定）
-> 測試：`tests/Feature/Scene/BlockTossTest.php`（含 TOSS-REQ-003 到 TOSS-REQ-006 的 property-based test，經 `tests/js/harness.mjs` 執行 JS 模組）
+> 測試：`tests/Feature/Scene/BlockTossTest.php`（落地姿勢、落點、每幀姿勢與軌跡為 property-based test，經 `tests/js/harness.mjs` 執行 JS 模組）
 
 ## Introduction
 

@@ -1,5 +1,7 @@
 // scene-foundation spec: camera views and viewport sizing (SCENE-REQ-006, SCENE-REQ-008).
 // Pure: plain [x, y, z] arrays, so these run in Node for the property-based tests.
+import { CABINET_VIEWS } from './cabinetPlan.js';
+
 
 /** Below this aspect ratio (portrait phones) the camera pulls back so the scene still fits. */
 export const PORTRAIT_ASPECT = 1.3;
@@ -14,6 +16,9 @@ export const VIEWS = Object.freeze({
     throw: { pos: [0, 3.9, 6.4], look: [0, 0.45, 0.5] },
     // stick-shake-animation: close-up of the drawn stick held up to the camera.
     stick: { pos: [0.5, 1.5, 2.3], look: [0.45, 1.45, 1.25] },
+    // slip-cabinet-animation: the whole cabinet, then close to its front where the slip stops (CAB-REQ-011).
+    cabinet: CABINET_VIEWS.cabinet,
+    slip: CABINET_VIEWS.slip,
 });
 
 /**

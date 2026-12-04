@@ -39,3 +39,27 @@
 **Event**: ARTIFACT_CREATED
 **Stage**: requirements-analysis
 **Details**: 更正上一筆 ARTIFACT_CREATED（記錄腳本的字串插值錯誤造成內容缺漏）：requirements.md 為 CAB-REQ-001–CAB-REQ-013，共 13 條；問題 Q1–Q8。
+
+---
+
+## Code generation complete
+**Timestamp**: 2026-12-04T17:51:10Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Details**: cabinetPlan.js（格位、編號、驗證、時間軸、姿勢、籤詩紙排版）、slipCabinet.js、views 加 cabinet／slip；主 agent 接上 entry。
+
+---
+
+## Build and test complete
+**Timestamp**: 2026-12-04T17:51:10Z
+**Event**: STAGE_COMPLETED
+**Stage**: build-and-test
+**Details**: 整合後整套 383 passed；植入錯誤（兩號同格、全部抽屜拉出、UTF-16 字數、程式含詩文、姿勢少轉、紙起點穿出）都被抓到並還原；主 agent 以 puppeteer 播放伺服器第七首，openedNumber 與 slipNumber 皆為 7。
+
+---
+
+## slip-cabinet-animation complete
+**Timestamp**: 2026-12-04T17:51:10Z
+**Event**: WORKFLOW_COMPLETED
+**Stage**: build-and-test
+**Details**: 全部需求有測試；H3 已刪除 pending 測試。

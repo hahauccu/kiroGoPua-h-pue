@@ -2,9 +2,13 @@
 
 // Spec: .kiro/specs/ritual-http/requirements.md
 
+use App\Domain\Poems\PoemNotAvailable;
 use App\Domain\Random\RandomSource;
+use App\Domain\Ritual\InvalidRitualAction;
+use App\Domain\Ritual\RitualPhase;
 use App\Http\Controllers\RitualController;
 use App\Support\RitualSession;
+use Illuminate\Contracts\Debug\ExceptionHandler;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Illuminate\Http\Request;
@@ -131,6 +135,14 @@ it('HTTP-REQ-007: a disallowed action returns 409 with the unchanged state', fun
 
     $this->postJson('/ritual/leave');
     $this->postJson('/ritual/draw')->assertStatus(409)->assertJsonPath('state.phase', 'idle');
+});
+
+it('HTTP-REQ-007: a disallowed action is an expected answer and is not written to the error log', function () {
+    $handler = app(ExceptionHandler::class);
+
+    expect($handler->shouldReport(InvalidRitualAction::for('throw', RitualPhase::Idle)))->toBeFalse()
+        ->and($handler->shouldReport(PoemNotAvailable::number(7)))->toBeFalse()
+        ->and($handler->shouldReport(new RuntimeException('a real fault')))->toBeTrue();
 });
 
 it('HTTP-REQ-008: POST routes are in the web group, which checks CSRF tokens', function () {

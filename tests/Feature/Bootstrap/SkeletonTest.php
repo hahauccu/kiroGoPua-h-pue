@@ -23,10 +23,17 @@ it('BOOT-REQ-003: names the app Oracle Sticks with English locales', function ()
 });
 
 it('BOOT-REQ-006: runs tests against in-memory SQLite', function () {
-    $default = config('database.default');
+    expect(repoFile('phpunit.xml'))
+        ->toContain('<env name="DB_CONNECTION" value="sqlite"/>')
+        ->toContain('<env name="DB_DATABASE" value=":memory:"/>');
 
-    expect($default)->toBe('sqlite')
-        ->and(config("database.connections.{$default}.database"))->toBe(':memory:');
+    // DEPL-REQ-009: the mysql CI job overrides DB_CONNECTION on purpose to run the same suite on MySQL.
+    if (config('database.default') === 'mysql') {
+        return;
+    }
+
+    expect(config('database.default'))->toBe('sqlite')
+        ->and(config('database.connections.sqlite.database'))->toBe(':memory:');
 });
 
 it('BOOT-REQ-011: defaults local development to database/database.sqlite', function () {

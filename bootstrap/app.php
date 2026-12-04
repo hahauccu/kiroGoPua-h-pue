@@ -20,6 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->appendToGroup('web', [SetLocale::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Both are expected answers (409 / 404), not faults; logging each one filled the log with stack traces.
+        $exceptions->dontReport([InvalidRitualAction::class, PoemNotAvailable::class]);
+
         // HTTP-REQ-007: an action the phase does not allow is a conflict; send the current state back.
         $exceptions->render(fn (InvalidRitualAction $e) => response()->json([
             'error' => $e->getMessage(),

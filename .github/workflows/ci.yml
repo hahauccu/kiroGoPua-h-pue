@@ -1,4 +1,5 @@
 # Spec: .kiro/specs/project-bootstrap/requirements.md (BOOT-REQ-020, BOOT-REQ-021)
+# The mysql job: DEPL-REQ-008, DEPL-REQ-009 (spec 18, see docs/ for the production checklist).
 # Quality checks only: it never publishes anything and uses no repository secret values.
 name: CI
 
@@ -18,7 +19,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.3'
-          extensions: mbstring, intl, pdo_sqlite, sqlite3
+          extensions: mbstring, intl, pdo_mysql, pdo_sqlite, sqlite3
           coverage: none
           tools: composer:v2
 
@@ -49,3 +50,59 @@ jobs:
 
       - name: Build assets (Vite)
         run: npm run build
+
+  mysql:
+    # DEPL-REQ-008, DEPL-REQ-009: the same suite on MySQL 8.4. Throwaway container, empty root password, no repository secret values.
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: testing
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=5s --health-timeout=5s --health-retries=20
+    # Job-level variables win over .env (Dotenv does not overwrite them) and over phpunit.xml (no force attribute).
+    env:
+      DB_CONNECTION: mysql
+      DB_HOST: 127.0.0.1
+      DB_PORT: 3306
+      DB_DATABASE: testing
+      DB_USERNAME: root
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: mbstring, intl, pdo_mysql, pdo_sqlite, sqlite3
+          coverage: none
+          tools: composer:v2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install PHP dependencies
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Prepare environment
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Migrations up, down, up (MySQL)
+        run: |
+          php artisan migrate --force
+          php artisan migrate:rollback --force
+          php artisan migrate --force
+
+      - name: Tests on MySQL (Pest)
+        run: composer test

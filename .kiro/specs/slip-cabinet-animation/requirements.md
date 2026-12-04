@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-slip-cabinet-animation/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：intent-backlog #16、使用者要求「櫃子有抽屜動畫、籤詩看起來像真的」、原型 v3、ritual-rules「永遠不要 1」、SCENE-REQ-007、SCENE-REQ-009；Q1–Q8（Kiro 代為決定）
-> 測試：`tests/Feature/Scene/SlipCabinetTest.php`（含 CAB-REQ-005、CAB-REQ-006、CAB-REQ-007、CAB-REQ-008 的 property-based test，CAB-REQ-003、CAB-REQ-004 對 1–60 窮舉，經 `tests/js/harness.mjs` 執行 JS 模組）
+> 測試：`tests/Feature/Scene/SlipCabinetTest.php`（抽屜、籤詩紙姿勢與排版為 property-based test，格位與編號對 1–60 窮舉，經 `tests/js/harness.mjs` 執行 JS 模組）
 
 ## Introduction
 

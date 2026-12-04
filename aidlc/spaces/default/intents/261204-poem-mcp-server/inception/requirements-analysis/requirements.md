@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-poem-mcp-server/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：intent-backlog #19、product「Runtime 不依賴付費 LLM」、POEM-REQ-003..009、CONT-REQ-012；Q1–Q8（Kiro 代為決定）
-> 測試：`tests/Feature/Mcp/PoemMcpServerTest.php`（含 MCP-REQ-005、MCP-REQ-006、MCP-REQ-007、MCP-REQ-009、MCP-REQ-010、MCP-REQ-011 的 property-based test）
+> 測試：`tests/Feature/Mcp/PoemMcpServerTest.php`（查詢、輸入驗證、資料驗證、未審稿清單與唯讀保證為 property-based test）
 
 ## Introduction
 

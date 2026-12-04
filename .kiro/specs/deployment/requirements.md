@@ -2,7 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-deployment/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 依據：D-18、D-22、intent backlog #18、BOOT-REQ-011、BOOT-REQ-020、BOOT-REQ-021、SHAKE-REQ-009、HTTP-REQ-009；Q1–Q10（Kiro 代為決定）
-> 測試：`tests/Unit/Deployment/ProductionChecksTest.php`（評估器的 property-based test）、`tests/Feature/Deployment/CheckProductionCommandTest.php`（不洩漏密鑰的 property-based test）、`tests/Feature/Deployment/DeploymentFilesTest.php`、`tests/Feature/Deployment/DatabasePortabilityTest.php`（姓名的 property-based test；在 `mysql` CI job 以 MySQL 執行）、`tests/Feature/Deployment/ProxyAndHttpsTest.php`（偽造 `X-Forwarded-For` 的 property-based test）、`tests/Feature/Deployment/ConfigCacheTest.php`
+> 測試：`tests/Unit/Deployment/ProductionChecksTest.php`（評估器的 property-based test）、`tests/Feature/Deployment/CheckProductionCommandTest.php`（不洩漏密鑰的 property-based test）、`tests/Feature/Deployment/DeploymentFilesTest.php`、`tests/Feature/Deployment/DatabasePortabilityTest.php`（姓名的 property-based test；在 `mysql` CI job 以 MySQL 執行）、`tests/Feature/Deployment/ProxyAndHttpsTest.php`（偽造 `X-Forwarded-For` 的 property-based test）、`tests/Feature/Deployment/ConfigCacheTest.php`（在暫存路徑執行 `optimize`）
 
 ## Introduction
 

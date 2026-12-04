@@ -125,7 +125,7 @@
         "dirName": "261204-block-toss-animation",
         "scope": "lean",
         "repos": [],
-        "status": "in-flight"
+        "status": "complete"
     },
     {
         "uuid": "01a241e4-2a07-7111-aac7-dca0ae865152",
@@ -133,7 +133,7 @@
         "dirName": "261204-slip-cabinet-animation",
         "scope": "lean",
         "repos": [],
-        "status": "in-flight"
+        "status": "complete"
     },
     {
         "uuid": "01a241e4-2a71-75a4-a0ed-b19b3cd13918",

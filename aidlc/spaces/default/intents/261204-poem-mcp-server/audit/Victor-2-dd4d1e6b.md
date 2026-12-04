@@ -39,3 +39,19 @@
 **Event**: ARTIFACT_CREATED
 **Stage**: requirements-analysis
 **Details**: 更正上一筆 ARTIFACT_CREATED（記錄腳本的字串插值錯誤造成內容缺漏）：requirements.md 為 MCP-REQ-001–MCP-REQ-011，共 11 條；問題 Q1–Q8。
+
+---
+
+## Code generation complete
+**Timestamp**: 2026-12-04T17:51:12Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Details**: routes/ai.php、PoemServer 與四個只讀 tool、PoemPayload、README 開發用 MCP 一節；主 agent 執行 composer require --dev laravel/mcp。
+
+---
+
+## Build and test awaiting one check
+**Timestamp**: 2026-12-04T17:51:12Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: build-and-test
+**Details**: tests/Feature/Mcp 23 passed（含 stdio 整合測試真的啟動 mcp:start oracle-poems）；植入錯誤 5 個被抓到並還原；整合後整套 383 passed。task 5 待使用者設定 mcp.json。

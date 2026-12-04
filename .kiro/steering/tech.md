@@ -34,7 +34,9 @@ Laravel Framework 12.75.0、Pest 4.7.8、Larastan 3.15.0（PHPStan 2.4.0，level
 
 ## 指令
 
-`composer lint`、`composer analyse`、`composer test`、`npm run build`。CI 依同樣順序執行。
+`composer lint`、`composer analyse`、`composer test`、`npm run build`。CI 依同樣順序執行，另有 `mysql` job 在 MySQL 8.4 上跑 migration 與整套測試。
+
+正式環境部署前跑 `php artisan app:check-production`（檢查清單見 `docs/deployment.md`）。籤詩查詢與驗證可用開發用 MCP server：`php artisan mcp:start oracle-poems`。
 
 ## 已知環境問題
 

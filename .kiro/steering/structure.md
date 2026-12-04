@@ -11,6 +11,8 @@ inclusion: manual
 ├── app/  routes/  config/  database/  resources/  tests/   Laravel 慣例目錄
 ├── resources/poems/       籤詩資料（poem-catalog spec 建立）
 ├── resources/js/scene/     three.js 舞台（scene-foundation spec）；純函式模組由 tests/js/harness.mjs 讓 Pest 測試
+├── app/Mcp/, routes/ai.php 開發用 MCP server oracle-poems（poem-mcp-server spec；laravel/mcp 只在 require-dev）
+├── docs/deployment.md     與平台無關的正式環境檢查清單（deployment spec）
 ├── lang/{en,zh_TW}/ui.php 介面文案（i18n spec；兩種語言的 key 與 :placeholder 必須相同）
 ├── .github/workflows/     CI：lint → analyse → test → build
 ├── .kiro/

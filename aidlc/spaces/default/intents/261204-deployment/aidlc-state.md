@@ -8,8 +8,8 @@
 - [x] workspace-detection — EXECUTE
 - [x] state-init — EXECUTE
 - [x] requirements-analysis — EXECUTE（subagent C（deploy） 撰寫，Kiro 代為作答 Q1–Q10，主 agent 審查）
-- [ ] code-generation — EXECUTE
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE（subagent C（deploy） 實作，主 agent 整合）
+- [?] build-and-test — EXECUTE（剩一項待確認，見 tasks）
 ## Current Status
-- **Current Stage**: requirements-analysis
-- **Status**: Spec written
+- **Current Stage**: build-and-test
+- **Status**: Awaiting one check

@@ -39,3 +39,19 @@
 **Event**: ARTIFACT_CREATED
 **Stage**: requirements-analysis
 **Details**: 更正上一筆 ARTIFACT_CREATED（記錄腳本的字串插值錯誤造成內容缺漏）：requirements.md 為 DEPL-REQ-001–DEPL-REQ-015，共 15 條；問題 Q1–Q10。
+
+---
+
+## Code generation complete
+**Timestamp**: 2026-12-04T17:51:11Z
+**Event**: STAGE_COMPLETED
+**Stage**: code-generation
+**Details**: app:check-production 與檢查規則、trustedproxy 設定、forceHttps、docs/deployment.md、.env.example 註解、CI mysql job；主 agent 修 BOOT-REQ-006、memory_limit、dontReport。
+
+---
+
+## Build and test awaiting one check
+**Timestamp**: 2026-12-04T17:51:11Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: build-and-test
+**Details**: 本 spec 25 個測試在 SQLite 與本機 MySQL 8.4（docker）通過；整合後整套 SQLite 383 passed；植入錯誤 3 個被 PBT 抓到並還原。task 5（CI mysql job）待 push 後確認。
