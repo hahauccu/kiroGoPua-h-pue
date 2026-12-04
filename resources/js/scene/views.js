@@ -12,6 +12,8 @@ export const VIEWS = Object.freeze({
     home: { pos: [0, 2.2, 4.2], look: [0, 1.5, -0.9] },
     draw: { pos: [2.1, 2.1, 2.3], look: [0, 1.45, -0.6] },
     throw: { pos: [0, 3.9, 6.4], look: [0, 0.45, 0.5] },
+    // stick-shake-animation: close-up of the drawn stick held up to the camera.
+    stick: { pos: [0.5, 1.5, 2.3], look: [0.45, 1.45, 1.25] },
 });
 
 /**

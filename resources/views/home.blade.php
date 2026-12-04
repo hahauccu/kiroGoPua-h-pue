@@ -3,11 +3,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') }}</title>
     @vite(['resources/css/app.css', 'resources/js/app.js', 'resources/js/stage.js'])
     @include('partials.ui-strings')
 </head>
-<body class="min-h-screen bg-[#1c0f0b] text-[#f7efe0]">
+{{-- stick-shake-animation spec (SHAKE-REQ-009): debug builds expose window.__oracle for screenshots. --}}
+<body class="min-h-screen bg-[#1c0f0b] text-[#f7efe0]" @if (config('app.debug')) data-scene-debug @endif>
     {{-- scene-foundation spec (SCENE-REQ-003, SCENE-REQ-004): the 3D stage sits behind the page. --}}
     <div x-data="stage" class="fixed inset-0" data-test="stage">
         <canvas id="stage" x-ref="canvas" x-show="!failed" class="block h-full w-full" aria-hidden="true"></canvas>

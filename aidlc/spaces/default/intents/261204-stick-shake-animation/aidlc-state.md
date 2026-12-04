@@ -8,8 +8,8 @@
 - [x] workspace-detection — EXECUTE
 - [x] state-init — EXECUTE
 - [x] requirements-analysis — EXECUTE（Kiro 代為作答 Q1–Q6）
-- [-] code-generation — EXECUTE
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE
+- [x] build-and-test — EXECUTE（311 passed；三個植入錯誤都被抓到；puppeteer 以真的伺服器籤號確認）
 ## Current Status
-- **Current Stage**: code-generation
-- **Status**: Spec written
+- **Current Stage**: build-and-test
+- **Status**: Complete

@@ -3,6 +3,7 @@
 import { buildSet, candleIntensity, CANDLE_INTENSITY } from '../../resources/js/scene/set.js';
 import { clampDelta, createTweens } from '../../resources/js/scene/tweens.js';
 import { fitView, viewport, VIEWS } from '../../resources/js/scene/views.js';
+import { createShake, isValidStick, OTHER_MAX, planDraw, stickLabel, TIMELINE } from '../../resources/js/scene/stickPlan.js';
 
 /**
  * @param {{ tweens: { duration: number, delay: number }[], steps: number[], reduced: boolean }[]} cases
@@ -70,3 +71,59 @@ export function describeSet() {
 }
 
 export const views = VIEWS;
+
+/** stick-shake-animation: plans for the given numbers, built twice to show they are deterministic. */
+export function plans(numbers) {
+    return numbers.map((n) => {
+        const a = planDraw(n);
+
+        return { plan: { number: a.number, chosenIndex: a.chosenIndex, numbers: a.sticks.map((s) => s.number) }, same: JSON.stringify(a) === JSON.stringify(planDraw(n)) };
+    });
+}
+
+/** Run the shake over each progress sequence and summarise what every frame looked like. */
+export function shakeRuns(cases) {
+    return cases.map(({ number, progress }) => {
+        const run = () => {
+            const plan = planDraw(number);
+            const shake = createShake(plan);
+
+            return progress.map((u) => shake.advance(u));
+        };
+        const frames = run();
+        const plan = planDraw(number);
+        const others = (f) => f.sticks.filter((_, i) => i !== plan.chosenIndex).map((s) => s.ext);
+        const finite = frames.every((f) => [f.rig.axial, f.rig.rx, f.rig.rz, ...f.sticks.flatMap((s) => [s.ext, s.x, s.y, s.z, s.rx, s.ry, s.rz])].every(Number.isFinite));
+        const last = frames[frames.length - 1];
+
+        return {
+            chosen: frames.map((f) => f.sticks[plan.chosenIndex].ext),
+            othersMin: frames.map((f) => Math.min(...others(f))),
+            othersMax: frames.map((f) => Math.max(...others(f))),
+            finalOverLimit: last.sticks.map((s, i) => (s.ext > OTHER_MAX ? i : null)).filter((i) => i !== null),
+            chosenIndex: plan.chosenIndex,
+            finite,
+            deterministic: JSON.stringify(frames) === JSON.stringify(run()),
+        };
+    });
+}
+
+export function labels() {
+    return Array.from({ length: 60 }, (_, i) => stickLabel(i + 1));
+}
+
+/** isValidStick() for each candidate, and whether planDraw() accepts its number. */
+export function validity(candidates) {
+    return candidates.map((stick) => {
+        let planned = true;
+        try {
+            planDraw(stick?.number);
+        } catch {
+            planned = false;
+        }
+
+        return { valid: isValidStick(stick), planned };
+    });
+}
+
+export const timeline = TIMELINE;

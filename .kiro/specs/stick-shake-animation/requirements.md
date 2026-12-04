@@ -31,7 +31,7 @@
 
 1. `SHAKE-REQ-006` THE 前端畫在籤上的編號 SHALL 與伺服器 `App\Domain\Ritual\Stick::label()` 對 1–60 完全一致。
 2. `SHAKE-REQ-007` WHILE 鏡頭在首頁視角且沒有在播放動畫, THE 籤筒 SHALL 緩慢旋轉；減少動態效果時 SHALL 不旋轉。
-3. `SHAKE-REQ-008` THE 動畫 SHALL 提供 `play(stick)`（展示完成時 resolve）、`reset()`（籤放回籤筒）與目前段落 `phase`；`reset()` 之後 SHALL 能再播放。
+3. `SHAKE-REQ-008` THE 動畫 SHALL 提供 `play(stick)`（展示完成時 resolve，回傳畫出的籤號）、`reset()`（籤放回籤筒）與目前段落 `phase`；`reset()` 之後 SHALL 能再播放。
 
 ### Requirement 4：開發檢查
 
