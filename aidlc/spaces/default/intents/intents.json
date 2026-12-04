@@ -30,5 +30,13 @@
         "scope": "lean",
         "repos": [],
         "status": "complete"
+    },
+    {
+        "uuid": "01a24140-be6f-7d2b-aa09-0001bcf5ace1",
+        "slug": "moon-block-throw",
+        "dirName": "261204-moon-block-throw",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
     }
 ]
