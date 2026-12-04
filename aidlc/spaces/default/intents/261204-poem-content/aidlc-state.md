@@ -10,9 +10,9 @@
 - [x] workspace-detection — EXECUTE
 - [x] state-init — EXECUTE
 - [x] requirements-analysis — EXECUTE（Q1、Q2 使用者；Q3、Q4 Kiro 代為決定）
-- [-] code-generation — EXECUTE
-- [ ] build-and-test — EXECUTE
+- [x] code-generation — EXECUTE
+- [x] build-and-test — EXECUTE
 
 ## Current Status
-- **Current Stage**: code-generation
-- **Status**: Implementing；出處與等級待使用者提供
+- **Current Stage**: —
+- **Status**: Complete（60 首已發布；翻譯待人工審稿）

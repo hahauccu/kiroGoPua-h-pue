@@ -219,3 +219,5 @@
 {"ts":"2026-12-04T14:49:27Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":1}
 {"ts":"2026-12-04T14:49:41Z","hook":"repo-guard","event":"PreToolUse","tool":"fs_write","path":"(outside)","outcome":"allow","ms":8}
 {"ts":"2026-12-04T14:49:45Z","hook":"usage-log","event":"PostToolUse","tool":"fs_write","path":"(outside)","outcome":"logged","ms":0}
+{"ts":"2026-12-04T14:49:49Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":0}
+{"ts":"2026-12-04T14:51:01Z","hook":"usage-log","event":"PostToolUse","tool":"execute_bash","path":"","outcome":"logged","ms":0}

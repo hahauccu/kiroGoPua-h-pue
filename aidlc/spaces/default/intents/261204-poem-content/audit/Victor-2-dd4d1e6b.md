@@ -23,3 +23,11 @@
 **Event**: STAGE_AWAITING_APPROVAL
 **Stage**: build-and-test
 **Details**: 等待：使用者提供出處與吉凶等級、人工審稿。
+
+---
+
+## Workflow Completed
+**Timestamp**: 2026-12-04T14:51:25Z
+**Event**: WORKFLOW_COMPLETED
+**Details**: 使用者提供出處與等級（D-27）。60 首已發布，翻譯 reviewed=false。CI run on 8c983b4: success。
+**Person Reply**: 參考來源是：gods-birth.com 主表、pdways 校對、台灣好廟網抽查
