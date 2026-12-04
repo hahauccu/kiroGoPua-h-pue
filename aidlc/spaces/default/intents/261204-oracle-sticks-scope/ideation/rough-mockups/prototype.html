@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle Sticks · 3D Prototype</title>
+<!--
+  Rough-mockup prototype for intent 261204-oracle-sticks-scope (Ideation 1.6), version 3.
+  PREVIEW ONLY. Results are picked in the browser so the flow can be clicked through
+  without a server. In the real product the server picks every draw and throw; the
+  animation is told the result first and plays toward it (no physics engine decides it).
+  Needs an internet connection to load three.js 0.187.0 from jsDelivr.
+  Preview hook: ?shot=stick|sheng|xiao|yin|li|cabinet|fortune[&n=3][&speed=4]
+-->
+<style>
+  :root { --red:#b3261e; --gold:#e0b252; --ink:#2b1a12; --paper:#f7efe0; --muted:#cdb89f; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#1c0f0b; color:var(--paper);
+    font-family: system-ui, "PingFang TC", "Noto Sans TC", sans-serif; }
+  #gl { position:fixed; inset:0; width:100%; height:100%; display:block; }
+  header { position:fixed; top:0; left:0; right:0; z-index:3; display:flex; justify-content:space-between; align-items:center; padding:14px 20px; pointer-events:none; }
+  .brand { font-weight:700; letter-spacing:.1em; color:var(--gold); text-shadow:0 2px 8px #000; }
+  .lang { pointer-events:auto; }
+  .lang button { background:rgba(0,0,0,.35); border:1px solid var(--muted); color:var(--muted); padding:4px 10px; cursor:pointer; }
+  .lang button.on { border-color:var(--gold); color:var(--gold); }
+  main { position:fixed; inset:56px 0 40px 0; z-index:2; pointer-events:none; }
+  .screen { position:absolute; inset:0; display:none; flex-direction:column; justify-content:space-between; align-items:center; text-align:center; padding:10px 20px 24px; }
+  .screen.on { display:flex; animation:fade .5s ease; }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
+  .top, .bottom { max-width:640px; width:100%; }
+  .top { text-shadow:0 2px 10px rgba(0,0,0,.9); }
+  h1 { font-size:2.6rem; margin:6px 0; color:var(--gold); }
+  h2 { font-size:1.5rem; margin:6px 0; }
+  p.lead { color:var(--muted); margin:6px auto 0; max-width:480px; line-height:1.6; }
+  .btn, input, .card, .lang, .pick { pointer-events:auto; }
+  .btn { background:var(--red); color:var(--paper); border:2px solid var(--gold); border-radius:999px; padding:12px 30px; font-size:1.05rem; cursor:pointer; margin:6px; box-shadow:0 4px 18px rgba(0,0,0,.5); transition:transform .1s; }
+  .btn:hover { transform:scale(1.04); }
+  .btn.ghost { background:rgba(0,0,0,.45); border-color:var(--muted); color:var(--muted); }
+  .attempts { color:var(--muted); font-size:.95rem; }
+  .countdown { font-size:2.4rem; color:var(--gold); text-shadow:0 2px 10px #000; margin-bottom:6px; }
+  .result .name { font-size:1.6rem; color:var(--gold); text-shadow:0 2px 10px #000; }
+  .result .meaning { color:var(--paper); margin-top:4px; text-shadow:0 2px 8px #000; }
+  .tap-hint { color:var(--gold); animation:pulse 1.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity:.35; } }
+  .backdrop { background:rgba(12,6,4,.78); }
+  .center { justify-content:center; }
+
+  /* Fortune: slip image + reading card */
+  .fortune { display:flex; gap:22px; align-items:flex-start; justify-content:center; width:100%; max-width:900px; height:100%; pointer-events:auto; overflow:auto; padding:4px; }
+  .slip-img { height:min(100%, 640px); max-width:40vw; border-radius:2px; box-shadow:0 12px 40px rgba(0,0,0,.7); flex:none; }
+  .card { background:var(--paper); color:var(--ink); border-radius:6px; padding:20px 22px; width:420px; max-width:100%; text-align:left; box-shadow:0 10px 40px rgba(0,0,0,.6); }
+  .card .head { display:flex; justify-content:space-between; align-items:baseline; border-bottom:2px solid var(--red); padding-bottom:8px; margin-bottom:12px; gap:10px; }
+  .card .no { font-weight:700; color:var(--red); }
+  .badge { background:var(--red); color:var(--paper); border-radius:4px; padding:2px 8px; margin-left:6px; }
+  .explain { line-height:1.7; border-top:1px dashed #b9a582; padding-top:12px; margin-top:12px; }
+  .explain:first-of-type { border-top:none; padding-top:0; margin-top:0; }
+  .explain h3 { margin:0 0 6px; font-size:1rem; color:var(--red); }
+  .card .btn { font-size:.95rem; padding:8px 20px; box-shadow:none; }
+  .share { margin-top:14px; border-top:1px solid #d8c8ad; padding-top:12px; }
+  .share input { padding:9px 12px; border:1px solid #b9a582; border-radius:6px; font-size:1rem; width:56%; }
+  .link { word-break:break-all; background:#efe3cc; padding:8px 10px; border-radius:6px; margin-top:8px; font-family:ui-monospace,monospace; font-size:.88rem; }
+  .small { font-size:.85rem; color:#6b5540; margin-top:6px; }
+  .sample-note { background:#fbe3dc; color:#8a1c14; border-radius:4px; padding:6px 10px; font-size:.85rem; margin-bottom:10px; }
+  @media (max-width: 760px) { .fortune { flex-direction:column; align-items:center; } .slip-img { height:auto; width:60vw; max-width:280px; } }
+
+  .demo { position:fixed; bottom:0; left:0; right:0; z-index:4; height:40px; background:rgba(0,0,0,.8); border-top:1px solid #444; display:flex; align-items:center; justify-content:center; gap:14px; font-size:.8rem; color:#ccc; }
+  .demo strong { color:#ffcf5a; }
+  #gl-error { position:fixed; inset:0; z-index:5; display:none; align-items:center; justify-content:center; text-align:center; padding:30px; background:#1c0f0b; color:var(--muted); }
+  .hidden { display:none !important; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="gl-error">3D could not load. This prototype needs an internet connection to load three.js and a browser with WebGL.<br>3D 載入失敗：需要網路連線載入 three.js，以及支援 WebGL 的瀏覽器。</div>
+
+<header>
+  <div class="brand">ORACLE STICKS</div>
+  <div class="lang"><button data-lang="en" class="on">EN</button><button data-lang="zh">中文</button></div>
+</header>
+
+<main>
+  <section class="screen on" id="s-home">
+    <div class="top"><h1 data-t="title"></h1><p class="lead" data-t="tagline"></p></div>
+    <div class="bottom"><button class="btn" id="btn-start" data-t="start"></button></div>
+  </section>
+
+  <section class="screen" id="s-meditate">
+    <div class="top"><h2 data-t="meditateTitle"></h2><p class="lead" data-t="meditateBody"></p></div>
+    <div class="bottom"><div class="countdown" id="countdown">60</div><button class="btn" id="btn-ready" data-t="ready"></button></div>
+  </section>
+
+  <section class="screen" id="s-draw">
+    <div class="top"><div class="attempts" id="draw-attempt"></div><h2 id="draw-status"></h2></div>
+    <div class="bottom"></div>
+  </section>
+
+  <section class="screen" id="s-throw">
+    <div class="top"><div class="attempts" id="throw-attempt"></div><h2 id="stick-label"></h2><p class="lead tap-hint" id="tap-hint" data-t="throwHint"></p></div>
+    <div class="bottom"><div class="result" id="throw-result"></div><div id="throw-actions"></div></div>
+  </section>
+
+  <section class="screen" id="s-cabinet">
+    <div class="top"><h2 id="cabinet-status"></h2></div>
+    <div class="bottom"></div>
+  </section>
+
+  <section class="screen backdrop" id="s-fortune">
+    <div class="fortune">
+      <img class="slip-img" id="slip-img" alt="">
+      <div class="card">
+        <div id="sample-note" class="sample-note hidden"></div>
+        <div class="head"><span class="no" id="f-no"></span><span><span id="f-grade"></span><span class="badge" id="f-verdict"></span></span></div>
+        <div id="f-zh" class="explain"></div>
+        <button class="btn" id="btn-en" data-t="showEnglish"></button>
+        <div id="f-en" class="explain hidden"></div>
+        <div class="share">
+          <div data-t="shareTitle" style="font-weight:600;margin-bottom:8px"></div>
+          <input id="name" maxlength="40" data-tp="namePh"><button class="btn" id="btn-link" data-t="createLink"></button>
+          <div id="link-out" class="hidden"></div>
+        </div>
+        <div style="text-align:center;margin-top:12px"><button class="btn ghost" id="btn-home" data-t="home"></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen center backdrop" id="s-exhausted">
+    <div><h2 data-t="exhaustedTitle"></h2><p class="lead" data-t="exhaustedBody"></p><button class="btn" id="btn-retry" data-t="retry" style="margin-top:18px"></button></div>
+  </section>
+</main>
+
+<div class="demo">
+  <strong data-t="demoTag"></strong>
+  <label class="pick"><span data-t="demoStick"></span>
+    <select id="force-n"><option value="random">Random</option><option value="1">1</option><option value="3">3</option><option value="27">27</option><option value="60">60</option></select>
+  </label>
+  <label class="pick"><span data-t="demoNext"></span>
+    <select id="force">
+      <option value="random">Random</option>
+      <option value="sheng">聖筊 Divine Yes</option>
+      <option value="xiao">笑筊 Laughing</option>
+      <option value="yin">陰筊 No</option>
+      <option value="li">立筊 Standing</option>
+    </select>
+  </label>
+</div>
+
+<script>
+  setTimeout(() => { if (!window.__glReady) document.getElementById('gl-error').style.display = 'flex'; }, 8000);
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+/* ======================= Rules and content ======================= */
+const MAX_DRAWS = 3;          // Q19 B
+const MEDITATE_SECONDS = 60;  // Q1
+const STICK_COUNT = 60;       // 六十甲子籤
+
+// 六十甲子籤 order: each heavenly stem covers six poems. Yang stems (甲丙戊庚壬) take
+// 子寅辰午申戌, yin stems (乙丁己辛癸) take 丑卯巳未酉亥. Matches 第六首=甲戌, 第十一首=乙酉, 第十四首=丙寅.
+const STEMS = '甲乙丙丁戊己庚辛壬癸';
+const ganzhi = n => {
+  const s = Math.floor((n - 1) / 6), b = (n - 1) % 6;
+  return STEMS[s] + (s % 2 === 0 ? '子寅辰午申戌' : '丑卯巳未酉亥')[b];
+};
+const DIGITS = '〇一二三四五六七八九';
+const zhNum = n => n <= 10 ? (n === 10 ? '十' : DIGITS[n])
+  : n < 20 ? '十' + (n % 10 ? DIGITS[n % 10] : '')
+  : DIGITS[Math.floor(n / 10)] + '十' + (n % 10 ? DIGITS[n % 10] : '');
+
+// Only poem No. 1 is written for this prototype. Explanations are placeholders.
+const SAMPLE = {
+  poem: ['日出便見風雲散', '光明清淨照世間', '一向前途通大道', '萬事清吉保平安'],
+  grade: { zh: '上上', en: 'Great Fortune' }, verdict: { zh: '吉', en: 'Favorable' },
+  zhExplain: '雲開日出，阻礙正在散去，前途一片光明。你心中所問的事正往好的方向發展，照原本的計畫前進即可，凡事平安順利。',
+  enPoem: ['The sun rises; wind and clouds scatter.', 'Bright and pure, its light fills the world.', 'Keep walking the open road ahead,', 'and every matter will be calm and safe.'],
+  enExplain: 'Obstacles are clearing like clouds at sunrise. What you asked about is heading in a good direction. Stay with your plan and move forward with confidence.'
+};
+
+const OUTCOMES = {
+  sheng: { faces: ['flat', 'round'],  zh: '聖筊', en: 'Divine Yes (Shèng)', mZh: '一平一凸，神明應允。', mEn: 'One flat, one round: the gods say yes.' },
+  xiao:  { faces: ['flat', 'flat'],   zh: '笑筊', en: 'Laughing (Xiào)',    mZh: '兩平面朝上，神明笑而不答。', mEn: 'Both flat sides up: the gods laugh and give no answer.' },
+  yin:   { faces: ['round', 'round'], zh: '陰筊', en: 'No (Yīn)',           mZh: '兩凸面朝上，神明不允。', mEn: 'Both rounded sides up: the gods say no.' },
+  li:    { faces: ['stand', 'round'], zh: '立筊', en: 'Standing (Lì)',      mZh: '筊杯立起，請再擲一次（本次不計）。', mEn: 'A block stands on its tips: throw again (this throw does not count).' }
+};
+
+const T = {
+  en: { title:'Oracle Sticks', tagline:'A 3,000-year-old random number generator from Taiwan’s temples. Hold a question in your heart, draw a stick, and let the moon blocks confirm it.',
+    start:'Begin', meditateTitle:'Hold your question in your heart', meditateBody:'Do not type it. Think of it clearly, then press the button when you are ready.',
+    ready:'I’m ready', drawing:'Shaking the sticks…', drawn:'Stick No. {n} has fallen', attempt:'Draw {a} of {m}',
+    stickLabel:'Stick No. {n} · {g}', throwHint:'Tap to throw the moon blocks', read:'Get your poem slip', redraw:'Draw again', leave:'Leave', throwAgain:'Throw again',
+    finding:'Finding poem slip No. {n}…',
+    showEnglish:'Show English translation', hideEnglish:'Hide English', poemEn:'Translation', meaningEn:'Meaning', zhHead:'Reading',
+    shareTitle:'Keep this fortune', namePh:'Your name (optional)', createLink:'Create my link', linkMade:'Your link (demo only, not saved):', home:'Back to start',
+    exhaustedTitle:'Not meant to be today', exhaustedBody:'The gods did not confirm a stick after three draws. Please come back tomorrow.', retry:'Retry',
+    sampleNote:'Prototype: only poem No. 1 is written. No. {n} shows its real number and stem-branch with the sample text.',
+    demoTag:'PROTOTYPE: results are picked in the browser for preview only.', demoNext:'Next throw:', demoStick:'Stick:' },
+  zh: { title:'求籤', tagline:'台灣廟宇三千年的隨機數產生器。把問題放在心中，抽一支籤，再讓筊杯確認。',
+    start:'開始', meditateTitle:'請在心中默想你要問的問題', meditateBody:'不用輸入。把問題想清楚，準備好後按下按鈕。',
+    ready:'想好了', drawing:'搖籤中…', drawn:'抽到第{z}首', attempt:'第 {a} / {m} 次抽籤',
+    stickLabel:'第{z}首 · {g}', throwHint:'點一下畫面擲筊', read:'去拿籤詩', redraw:'重抽', leave:'離開', throwAgain:'再擲一次',
+    finding:'正在籤櫃找第{z}首…',
+    showEnglish:'看英文翻譯', hideEnglish:'收起英文', poemEn:'Translation', meaningEn:'Meaning', zhHead:'解籤',
+    shareTitle:'保存這支籤', namePh:'你的姓名（選填）', createLink:'產生專屬連結', linkMade:'你的專屬連結（示範用，未保存）：', home:'回到首頁',
+    exhaustedTitle:'今日緣分未到', exhaustedBody:'三次抽籤都沒有得到聖筊，建議明天再來。', retry:'重試',
+    sampleNote:'原型只寫了第一首。第{z}首顯示真實的籤號與干支，詩文為第一首的樣本。',
+    demoTag:'原型：結果在瀏覽器產生，僅供預覽。', demoNext:'下一次擲筊：', demoStick:'籤號：' }
+};
+
+/* ======================= Shared drawing helpers ======================= */
+const SERIF = '"Songti TC","Noto Serif TC","PMingLiU",serif';
+function verticalText(g, text, x, y, size, gap = 1.12) {
+  g.font = `bold ${size}px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  [...text].forEach((ch, i) => g.fillText(ch, x, y + i * size * gap));
+}
+function paperNoise(g, w, h, base, amount = 14, count = 9000) {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < count; i++) {
+    const v = (Math.random() - 0.5) * amount;
+    g.fillStyle = `rgba(${v > 0 ? 255 : 60},${v > 0 ? 240 : 30},${v > 0 ? 220 : 10},${Math.abs(v) / 255})`;
+    g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2);
+  }
+}
+
+// Poem slip (籤詩), drawn once per number and reused for the 3D slip and the result screen.
+// Layout follows the common temple slip: narrow paper, printed in red, double border,
+// title band on top, number / stem-branch / grade column on the right, four 7-character
+// lines read top-to-bottom, right-to-left.
+function drawSlip(n) {
+  const W = 600, H = 1180, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'), INK = '#b01c17';
+  paperNoise(g, W, H, '#f3d9b0');
+  g.strokeStyle = INK;
+  g.lineWidth = 10; g.strokeRect(22, 22, W - 44, H - 44);
+  g.lineWidth = 3; g.strokeRect(40, 40, W - 80, H - 80);
+  // title band
+  g.fillStyle = INK; g.fillRect(40, 40, W - 80, 120);
+  g.fillStyle = '#f3d9b0'; g.font = `bold 58px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('六 十 甲 子 籤', W / 2, 101);
+  // right header column
+  const colR = W - 98;
+  g.lineWidth = 3; g.beginPath(); g.moveTo(W - 156, 160); g.lineTo(W - 156, H - 40); g.stroke();
+  g.fillStyle = INK;
+  verticalText(g, '第' + zhNum(n) + '首', colR, 230, 62);
+  verticalText(g, ganzhi(n), colR, 230 + 62 * 1.12 * (zhNum(n).length + 2) + 40, 62);
+  // grade box
+  const gy = H - 330;
+  g.lineWidth = 4; g.strokeRect(colR - 46, gy, 92, 220);
+  verticalText(g, SAMPLE.grade.zh, colR, gy + 70, 66);
+  // poem: four columns, right to left
+  g.fillStyle = '#2a1410';
+  const top = 250, size = 84, colW = 96;
+  SAMPLE.poem.forEach((line, i) => verticalText(g, line, W - 156 - 58 - i * colW, top, size, 1.13));
+  // seal
+  g.save(); g.translate(112, H - 150); g.rotate(-0.06);
+  g.fillStyle = 'rgba(176,28,23,.88)'; g.fillRect(-52, -52, 104, 104);
+  g.fillStyle = '#f3d9b0'; g.font = `bold 40px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('靈', -1, -20); g.fillText('籤', -1, 24);
+  g.restore();
+  if (n !== 1) { // mark sample text
+    g.save(); g.translate(W / 2, H / 2); g.rotate(-0.5);
+    g.fillStyle = 'rgba(176,28,23,.28)'; g.font = `bold 92px ${SERIF}`; g.textAlign = 'center';
+    g.fillText('樣本 SAMPLE', 0, 0); g.restore();
+  }
+  return c;
+}
+
+/* ======================= Three.js scene ======================= */
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1c0f0b);
+scene.fog = new THREE.Fog(0x1c0f0b, 8, 18);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.35;
+
+const camera = new THREE.PerspectiveCamera(42, 1, 0.05, 60);
+const camLook = new THREE.Vector3();
+
+scene.add(new THREE.HemisphereLight(0xffd9a8, 0x2a1008, 0.8));
+const key = new THREE.DirectionalLight(0xfff1dd, 2.6);
+key.position.set(2.5, 7, 4);
+key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048);
+Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 25 });
+key.shadow.bias = -0.0005;
+scene.add(key);
+const candle = new THREE.PointLight(0xff8a3d, 14, 9, 2);
+candle.position.set(-2, 1.8, 1.4);
+scene.add(candle);
+
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x3a2418, roughness: 0.9 }));
+floor.receiveShadow = true; scene.add(floor);
+const mat = new THREE.Mesh(new THREE.CircleGeometry(1.9, 64).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x5a1410, roughness: 0.8 }));
+mat.position.set(0, 0.002, 0.6); mat.receiveShadow = true; scene.add(mat);
+
+const lacquer = new THREE.MeshStandardMaterial({ color: 0xb3261e, roughness: 0.3, metalness: 0.05 });
+const lacquerFlat = new THREE.MeshStandardMaterial({ color: 0xcf4b3f, roughness: 0.6 });
+const gold = new THREE.MeshStandardMaterial({ color: 0xe0b252, roughness: 0.3, metalness: 0.9 });
+const wood = new THREE.MeshStandardMaterial({ color: 0x4a1a10, roughness: 0.55 });
+const woodDark = new THREE.MeshStandardMaterial({ color: 0x2c0f09, roughness: 0.7 });
+
+const AX = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+const qAxis = (axis, ang) => new THREE.Quaternion().setFromAxisAngle(axis, ang);
+const rand = (a, b) => a + Math.random() * (b - a);
+
+/* ---- Stick cylinder (籤筒). rig = hands pivot at mid-height; tube origin = base. ---- */
+const RIG_REST = new THREE.Vector3(0, 0.75, -0.9);
+const rig = new THREE.Group(); rig.position.copy(RIG_REST); scene.add(rig);
+const tube = new THREE.Group(); tube.position.y = -0.75; rig.add(tube);
+{
+  const bodyMat = lacquer.clone(); bodyMat.side = THREE.DoubleSide;
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.45, 1.5, 56, 1, true), bodyMat);
+  body.position.y = 0.75; body.castShadow = true; body.receiveShadow = true; tube.add(body);
+  const base = new THREE.Mesh(new THREE.CircleGeometry(0.45, 48).rotateX(-Math.PI / 2), lacquer);
+  base.position.y = 0.03; tube.add(base);
+  for (const [r, y, t] of [[0.505, 1.5, 0.035], [0.457, 0.05, 0.03], [0.49, 1.2, 0.015], [0.468, 0.32, 0.015]]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, t, 12, 72).rotateX(Math.PI / 2), gold);
+    ring.position.y = y; ring.castShadow = true; tube.add(ring);
+  }
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = '#e0b252'; g.font = `bold 190px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('籤', 128, 138);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+  const label = new THREE.Mesh(new THREE.CylinderGeometry(0.494, 0.494, 0.5, 24, 1, true, -0.5, 1.0),
+    new THREE.MeshStandardMaterial({ map: tex, transparent: true, metalness: 0.6, roughness: 0.35 }));
+  label.position.y = 0.76; tube.add(label);
+}
+
+/* ---- Numbered sticks. The number is painted in red near the top, like temple sticks. ---- */
+const STICK_W = 0.05, STICK_L = 1.9, STICK_T = 0.014;
+const stickTexCache = new Map();
+function stickTexture(n) {
+  if (stickTexCache.has(n)) return stickTexCache.get(n);
+  const c = document.createElement('canvas'); c.width = 48; c.height = 1824;
+  const g = c.getContext('2d');
+  const grad = g.createLinearGradient(0, 0, 48, 0);
+  grad.addColorStop(0, '#c9a463'); grad.addColorStop(0.5, '#e6c88c'); grad.addColorStop(1, '#c29a58');
+  g.fillStyle = grad; g.fillRect(0, 0, 48, 1824);
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(120,80,30,${rand(0.03, 0.09)})`; g.fillRect(rand(0, 48), 0, 1, 1824); } // grain
+  g.fillStyle = '#9e1712';
+  verticalText(g, '第' + zhNum(n) + '首', 24, 70, 38, 1.08);
+  g.fillStyle = 'rgba(158,23,18,.85)'; g.fillRect(4, 1824 - 60, 40, 60); // red-dipped end
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  stickTexCache.set(n, tex); return tex;
+}
+const stickGeo = new THREE.BoxGeometry(STICK_W, STICK_L, STICK_T);
+const sticks = [];
+{
+  const N = 36, golden = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < N; i++) {
+    const a = i * golden, r = 0.33 * Math.sqrt((i + 0.5) / N);
+    const x = r * Math.cos(a), z = r * Math.sin(a);
+    const s = new THREE.Mesh(stickGeo, new THREE.MeshStandardMaterial({ map: stickTexture(1 + ((i * 7) % 60)), roughness: 0.65 }));
+    s.castShadow = true;
+    s.userData = { base: new THREE.Vector3(x, 0.99 + rand(0, 0.12), z), rot: new THREE.Euler(z * 0.16, a, -x * 0.16),
+      ext: 0, f1: rand(17, 29), f2: rand(23, 37), p1: rand(0, 6.3), p2: rand(0, 6.3) };
+    tube.add(s); sticks.push(s);
+  }
+}
+const chosen = sticks.reduce((best, s) => (s.userData.base.z > best.userData.base.z ? s : best));
+function resetSticks() {
+  if (chosen.parent !== tube) tube.attach(chosen);
+  for (const s of sticks) { s.userData.ext = 0; s.position.copy(s.userData.base); s.rotation.copy(s.userData.rot); s.visible = true; }
+  rig.position.copy(RIG_REST); rig.rotation.set(0, 0, 0);
+}
+resetSticks();
+
+/* ---- Moon blocks (筊): half ellipsoid bent into a crescent. Dome = +Y, flat face = -Y. ---- */
+const BL = 0.62, BH = 0.22, BW = 0.26, BEND = 0.22;
+function bend(geo) {
+  const p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, p.getZ(i) - BEND * (x / BL) ** 2 + BEND / 2); }
+  p.needsUpdate = true; geo.computeVertexNormals(); return geo;
+}
+function makeBlock() {
+  const g = new THREE.Group();
+  const dome = new THREE.Mesh(bend(new THREE.SphereGeometry(1, 72, 24, 0, Math.PI * 2, 0, Math.PI / 2).scale(BL, BH, BW)), lacquer);
+  const flat = new THREE.Mesh(bend(new THREE.CircleGeometry(1, 72).rotateX(Math.PI / 2).scale(BL, 1, BW)), lacquerFlat);
+  for (const m of [dome, flat]) { m.castShadow = true; m.receiveShadow = true; g.add(m); }
+  return g;
+}
+const blocks = [makeBlock(), makeBlock()];
+blocks.forEach(b => { b.visible = false; scene.add(b); });
+const probe = makeBlock();
+function baseQ(face) {
+  if (face === 'flat') return qAxis(AX.x, Math.PI);
+  if (face === 'stand') return qAxis(AX.x, -Math.PI / 2);
+  return new THREE.Quaternion();
+}
+const box3 = new THREE.Box3();
+function restHeight(q) { probe.position.set(0, 0, 0); probe.quaternion.copy(q); probe.updateMatrixWorld(true); box3.setFromObject(probe, true); return -box3.min.y; }
+const HOVER = [new THREE.Vector3(-0.3, 1.2, 1.7), new THREE.Vector3(0.3, 1.2, 1.7)];
+const HOVER_Q = qAxis(AX.y, Math.PI / 2);
+let blockState = 'hidden';
+
+/* ---- Poem-slip cabinet (籤詩櫃): 10 x 6 drawers, numbered right-to-left, top-to-bottom. ---- */
+const COLS = 10, ROWS = 6, CELL = 0.22;
+const cabinet = new THREE.Group();
+cabinet.position.set(-2.9, 0, -1.4); cabinet.rotation.y = 0.62; scene.add(cabinet);
+const CAB_W = COLS * CELL + 0.18, CAB_H = ROWS * CELL + 0.2, CAB_D = 0.46, CAB_Y = 0.62 + CAB_H / 2;
+{
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(CAB_W + 0.1, 0.62, CAB_D + 0.08), woodDark);
+  stand.position.y = 0.31; stand.castShadow = stand.receiveShadow = true; cabinet.add(stand);
+  const body = new THREE.Mesh(new THREE.BoxGeometry(CAB_W, CAB_H, CAB_D), wood);
+  body.position.y = CAB_Y; body.castShadow = body.receiveShadow = true; cabinet.add(body);
+  const crown = new THREE.Mesh(new THREE.BoxGeometry(CAB_W + 0.16, 0.12, CAB_D + 0.1), woodDark);
+  crown.position.y = CAB_Y + CAB_H / 2 + 0.06; crown.castShadow = true; cabinet.add(crown);
+  // signboard
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 160;
+  const g = c.getContext('2d'); g.fillStyle = '#7a1712'; g.fillRect(0, 0, 1024, 160);
+  g.strokeStyle = '#e0b252'; g.lineWidth = 8; g.strokeRect(8, 8, 1008, 144);
+  g.fillStyle = '#e0b252'; g.font = `bold 96px ${SERIF}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('籤 詩 櫃', 512, 84);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 0.2), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5 }));
+  sign.position.set(0, CAB_Y + CAB_H / 2 + 0.24, CAB_D / 2 - 0.02); cabinet.add(sign);
+}
+function drawerTexture(n) {
+  const c = document.createElement('canvas'); c.width = c.height = 160;
+  const g = c.getContext('2d');
+  g.fillStyle = '#5a1f12'; g.fillRect(0, 0, 160, 160);
+  g.strokeStyle = 'rgba(0,0,0,.45)'; g.lineWidth = 6; g.strokeRect(6, 6, 148, 148);
+  g.fillStyle = '#f1e0b5'; g.fillRect(44, 18, 72, 100);
+  g.fillStyle = '#9e1712';
+  const z = zhNum(n), size = z.length === 1 ? 52 : z.length === 2 ? 40 : 30;
+  verticalText(g, z, 80, 68 - (z.length - 1) * size * 0.55, size, 1.08);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
+const drawers = [];
+{
+  const frontGeo = new THREE.BoxGeometry(CELL - 0.02, CELL - 0.02, 0.03);
+  const boxGeo = new THREE.BoxGeometry(CELL - 0.04, CELL - 0.05, 0.36);
+  const knobGeo = new THREE.SphereGeometry(0.016, 12, 8);
+  for (let n = 1; n <= STICK_COUNT; n++) {
+    const col = (n - 1) % COLS, row = Math.floor((n - 1) / COLS);
+    const d = new THREE.Group();
+    d.position.set(CAB_W / 2 - 0.09 - (col + 0.5) * CELL, CAB_Y + CAB_H / 2 - 0.1 - (row + 0.5) * CELL, CAB_D / 2 + 0.004);
+    const front = new THREE.Mesh(frontGeo, new THREE.MeshStandardMaterial({ map: drawerTexture(n), roughness: 0.6, emissive: 0x000000 }));
+    front.position.z = 0.015; front.castShadow = true;
+    const inner = new THREE.Mesh(boxGeo, wood); inner.position.z = -0.18;
+    const knob = new THREE.Mesh(knobGeo, gold); knob.position.set(0, -0.07, 0.04);
+    d.add(front, inner, knob); d.userData = { front, z0: d.position.z };
+    cabinet.add(d); drawers.push(d);
+  }
+}
+// The 3D slip that comes out of the drawer.
+const slipMat = new THREE.MeshStandardMaterial({ roughness: 0.85, side: THREE.DoubleSide });
+const slip3d = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.59), slipMat); // same 600:1180 ratio as the slip canvas
+slip3d.visible = false; slip3d.castShadow = true; scene.add(slip3d);
+
+/* ======================= Tweens, camera ======================= */
+let SPEED = 1, STEP = 0, frozen = false, animTime = 0, FREEZE_AT = 0;
+const tweens = new Set();
+const tween = (dur, fn, delay = 0) => new Promise(res => tweens.add({ t: -delay, dur, fn, res }));
+const easeInOut = u => (u < 0.5 ? 2 * u * u : 1 - (-2 * u + 2) ** 2 / 2);
+const easeOut = u => 1 - (1 - u) ** 3;
+const sleep = s => tween(s, () => {});
+
+let camTweening = 0, view = 'home';
+const VIEWS = {
+  home:  () => ({ pos: new THREE.Vector3(0, 2.2, 4.2), look: new THREE.Vector3(0, 1.5, -0.9) }),
+  draw:  () => ({ pos: new THREE.Vector3(2.1, 2.1, 2.3), look: new THREE.Vector3(0, 1.45, -0.6) }),
+  throw: () => ({ pos: new THREE.Vector3(0, 3.9, 6.4), look: new THREE.Vector3(0, 0.45, 0.5) })
+};
+function fit(v) { // pull back on narrow (portrait) screens
+  const k = Math.max(1, 1.3 / camera.aspect);
+  return { pos: v.pos.clone().sub(v.look).multiplyScalar(k).add(v.look), look: v.look.clone() };
+}
+function moveCameraTo(v, dur = 0.9, name = 'custom') {
+  view = name; camTweening++;
+  const { pos, look } = fit(v), p0 = camera.position.clone(), l0 = camLook.clone();
+  return tween(dur, u => { const e = easeInOut(u); camera.position.lerpVectors(p0, pos, e); camLook.lerpVectors(l0, look, e); camera.lookAt(camLook); })
+    .then(() => { camTweening--; });
+}
+const moveCamera = (name, dur) => moveCameraTo(VIEWS[name](), dur, name);
+function resize() {
+  renderer.setSize(window.innerWidth, window.innerHeight, false);
+  camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+  if (VIEWS[view]) { const { pos, look } = fit(VIEWS[view]()); camera.position.copy(pos); camLook.copy(look); camera.lookAt(camLook); }
+}
+window.addEventListener('resize', resize);
+resize();
+
+/* ======================= Draw: realistic shaking ======================= */
+// Lift and tilt the cylinder, then shake it along its axis in short jerks. Every stick
+// rattles on its own and slides out a little on each jerk; the chosen stick works its
+// way out, slips free and drops to the floor. Which stick it is (its number) is decided
+// before the animation starts.
+const STICK_REST = { pos: new THREE.Vector3(0.55, STICK_T / 2 + 0.003, 0.35), q: qAxis(AX.y, 0.5).multiply(qAxis(AX.x, -Math.PI / 2)) };
+async function playDraw(n) {
+  resetSticks();
+  chosen.material.map = stickTexture(n); chosen.material.needsUpdate = true;
+  blocks.forEach(b => (b.visible = false)); blockState = 'hidden';
+  const y0 = tube.rotation.y, y1 = Math.ceil(y0 / (Math.PI * 2)) * Math.PI * 2;
+  await Promise.all([moveCamera('draw', 0.8), tween(0.8, u => { tube.rotation.y = y0 + (y1 - y0) * easeInOut(u); })]);
+
+  const TILT = 1.02, LIFT = 0.55;
+  await tween(0.7, u => { const e = easeInOut(u); rig.position.y = RIG_REST.y + LIFT * e; rig.rotation.x = TILT * e; });
+
+  const D = 3.8, HZ = 3.1, w = Math.PI * 2 * HZ;
+  let lastCycle = -1;
+  const axis = new THREE.Vector3();
+  await tween(D, u => {
+    const t = u * D, env = Math.min(1, t / 0.4);
+    // short forward jerk then slower return: sharp shaking along the cylinder's axis
+    const ph = (t * HZ) % 1, jerk = ph < 0.28 ? Math.sin((ph / 0.28) * Math.PI / 2) : Math.cos(((ph - 0.28) / 0.72) * Math.PI / 2);
+    const s = 0.075 * env * (jerk - 0.5);
+    axis.set(0, Math.cos(TILT), Math.sin(TILT));
+    rig.position.set(RIG_REST.x, RIG_REST.y + LIFT, RIG_REST.z).addScaledVector(axis, s);
+    rig.rotation.x = TILT + 0.035 * env * Math.sin(w * t + 1.2);
+    rig.rotation.z = 0.025 * env * Math.sin(w * 0.5 * t);
+    const cycle = Math.floor(t * HZ);
+    const kick = cycle !== lastCycle; lastCycle = cycle;
+    for (const st of sticks) {
+      const d = st.userData;
+      if (st === chosen) {
+        d.ext = Math.max(d.ext, 1.05 * u ** 1.7 + (kick ? rand(0, 0.02) : 0));
+      } else {
+        if (kick) d.ext = Math.min(0.2, d.ext + rand(0, 0.045));
+        d.ext = Math.max(0, d.ext - 0.25 * (1 / 60));
+      }
+      const r = 0.006 * env, a = 0.03 * env;
+      st.position.set(d.base.x + r * Math.sin(d.f1 * t + d.p1), d.base.y + d.ext + 0.012 * env * Math.max(0, Math.sin(w * t + d.p2)), d.base.z + r * Math.sin(d.f2 * t + d.p2));
+      st.rotation.set(d.rot.x + a * Math.sin(d.f2 * t + d.p1), d.rot.y, d.rot.z + a * Math.sin(d.f1 * t + d.p2));
+    }
+  });
+
+  // The chosen stick slips free and drops to the floor; the cylinder is put down.
+  scene.attach(chosen);
+  const p0 = chosen.position.clone(), q0 = chosen.quaternion.clone();
+  const out = new THREE.Vector3(0, 1, 0).applyQuaternion(rig.getWorldQuaternion(new THREE.Quaternion()));
+  const pOut = p0.clone().addScaledVector(out, 0.75);
+  const pEnd = STICK_REST.pos, qEnd = STICK_REST.q;
+  const others = sticks.filter(s => s !== chosen).map(s => ({ s, e0: s.userData.ext }));
+  const rp0 = rig.position.clone(), rr0 = rig.rotation.x;
+  await Promise.all([
+    tween(0.9, u => {
+      const e = easeInOut(u);
+      rig.position.lerpVectors(rp0, RIG_REST, e); rig.rotation.x = rr0 * (1 - e); rig.rotation.z = 0;
+      for (const { s, e0 } of others) { s.userData.ext = e0 * (1 - e); s.position.copy(s.userData.base); s.position.y += s.userData.ext; s.rotation.copy(s.userData.rot); }
+    }),
+    (async () => {
+      await tween(0.28, u => chosen.position.lerpVectors(p0, pOut, u * u));
+      const pA = chosen.position.clone();
+      await tween(0.55, u => {
+        chosen.position.lerpVectors(pA, pEnd, u); chosen.position.y = pA.y + (pEnd.y - pA.y) * u * u + 0.25 * u * (1 - u);
+        chosen.quaternion.slerpQuaternions(q0, qEnd, easeOut(u));
+      });
+      await tween(0.45, u => { // clatter: two small bounces
+        chosen.position.copy(pEnd); chosen.position.y += 0.06 * Math.abs(Math.sin(u * Math.PI * 2)) * (1 - u);
+        chosen.quaternion.copy(qEnd).multiply(qAxis(AX.y, 0.08 * Math.sin(u * Math.PI * 3) * (1 - u)));
+      });
+    })()
+  ]);
+
+  // Pick it up and show the number to the camera.
+  const look = new THREE.Vector3(0.45, 1.45, 1.25);
+  const present = { pos: look.clone().add(new THREE.Vector3(0, -0.72, 0)), q: qAxis(AX.z, 0.06) };
+  const s0 = chosen.position.clone(), sq0 = chosen.quaternion.clone();
+  await Promise.all([
+    moveCameraTo({ pos: look.clone().add(new THREE.Vector3(0.05, 0.05, 1.05)), look }, 1.1, 'stick'),
+    tween(1.1, u => { const e = easeInOut(u); chosen.position.lerpVectors(s0, present.pos, e); chosen.position.y += 0.2 * Math.sin(Math.PI * e); chosen.quaternion.slerpQuaternions(sq0, present.q, e); }, 0.25)
+  ]);
+}
+function layStick() { chosen.position.copy(STICK_REST.pos).add(new THREE.Vector3(0.7, 0, -0.3)); chosen.quaternion.copy(STICK_REST.q); }
+
+/* ======================= Throw: higher toss ======================= */
+function placeHover() { blocks.forEach((b, i) => { b.visible = true; b.position.copy(HOVER[i]); b.quaternion.copy(HOVER_Q); }); blockState = 'hover'; }
+async function returnToHover() {
+  blockState = 'tossing';
+  await Promise.all(blocks.map((b, i) => { const p0 = b.position.clone(), q0 = b.quaternion.clone();
+    return tween(0.6, u => { const e = easeInOut(u); b.position.lerpVectors(p0, HOVER[i], e); b.quaternion.slerpQuaternions(q0, HOVER_Q, e); }); }));
+  blockState = 'hover';
+}
+function tossBlock(b, face, target, delay) {
+  const p0 = b.position.clone(), q0 = b.quaternion.clone();
+  const qT = qAxis(AX.y, rand(-0.6, 0.6)).multiply(baseQ(face));
+  const yF = restHeight(qT);
+  const spinAxis = new THREE.Vector3(rand(-1, 1), rand(-0.3, 0.3), rand(-1, 1)).normalize();
+  const turns = 3 + Math.floor(rand(0, 2)), apex = rand(2.3, 2.7);
+  const rock = face === 'flat' ? 0.34 : face === 'stand' ? 0.05 : 0.03;
+  const slideDir = new THREE.Vector3(target.x - p0.x, 0, target.z - p0.z).normalize();
+  const land = target.clone().addScaledVector(slideDir, -0.18);
+  const LAND = 0.62;
+  return tween(2.5, u => {
+    if (u < LAND) {
+      const s = u / LAND, e = 1 - (1 - s) ** 2;
+      b.position.x = p0.x + (land.x - p0.x) * s;
+      b.position.z = p0.z + (land.z - p0.z) * s;
+      // parabola from hand height through the apex (at s = 0.5) down to the floor
+      const h0 = p0.y, h1 = yF, k = apex - (h0 + h1) / 2;
+      b.position.y = h0 + (h1 - h0) * s + 4 * k * s * (1 - s);
+      b.quaternion.slerpQuaternions(q0, qT, e).premultiply(qAxis(spinAxis, turns * Math.PI * 2 * (1 - e)));
+    } else {
+      const s = (u - LAND) / (1 - LAND);
+      b.position.lerpVectors(land, target, easeOut(Math.min(1, s * 1.6)));
+      b.position.y = yF + 0.18 * Math.abs(Math.sin(Math.PI * s * 2.6)) * (1 - s) ** 2.2;
+      b.quaternion.copy(qT).multiply(qAxis(AX.x, rock * Math.exp(-4 * s) * Math.sin(17 * s)));
+      if (u >= 1) { b.position.copy(target); b.position.y = yF; b.quaternion.copy(qT); }
+    }
+  }, delay);
+}
+async function playThrow(faces) {
+  blockState = 'tossing';
+  const targets = [new THREE.Vector3(rand(-0.95, -0.55), 0, rand(0.35, 0.8)), new THREE.Vector3(rand(0.55, 0.95), 0, rand(0.45, 0.9))];
+  await Promise.all([tossBlock(blocks[0], faces[0], targets[0], 0), tossBlock(blocks[1], faces[1], targets[1], 0.07)]);
+  blockState = 'rest';
+}
+
+/* ======================= Cabinet: find drawer n, pull the slip ======================= */
+async function playCabinet(n) {
+  const slipCanvas = drawSlip(n);
+  if (slipMat.map) slipMat.map.dispose();
+  slipMat.map = new THREE.CanvasTexture(slipCanvas); slipMat.map.colorSpace = THREE.SRGBColorSpace; slipMat.map.anisotropy = 8; slipMat.needsUpdate = true;
+  cabinet.updateMatrixWorld(true);
+  const normal = new THREE.Vector3(0, 0, 1).applyQuaternion(cabinet.quaternion);
+  const center = cabinet.localToWorld(new THREE.Vector3(0, CAB_Y, 0));
+  await moveCameraTo({ pos: center.clone().addScaledVector(normal, 3.1).add(new THREE.Vector3(0, 0.25, 0)), look: center }, 1.3, 'cabinet');
+  // scan from drawer 1 to drawer n
+  const d = drawers[n - 1], first = drawers[0];
+  const target = d.getWorldPosition(new THREE.Vector3()), start = first.getWorldPosition(new THREE.Vector3());
+  const camFrom = camera.position.clone(), camTo = target.clone().addScaledVector(normal, 1.7).add(new THREE.Vector3(0, 0.12, 0));
+  const l0 = camLook.clone();
+  camTweening++;
+  await tween(0.6, u => { camLook.lerpVectors(l0, start, easeInOut(u)); camera.lookAt(camLook); });
+  await tween(1.3, u => { const e = easeInOut(u); camLook.lerpVectors(start, target, e); camera.position.lerpVectors(camFrom, camTo, e); camera.lookAt(camLook); });
+  camTweening--;
+  const front = d.userData.front.material;
+  await tween(0.7, u => { front.emissive.setRGB(0.5 * Math.sin(Math.PI * u * 2) ** 2, 0.25 * Math.sin(Math.PI * u * 2) ** 2, 0); });
+  await tween(0.7, u => { d.position.z = d.userData.z0 + 0.3 * easeOut(u); });
+  // the slip rises out of the drawer and comes to the camera
+  const inDrawer = cabinet.localToWorld(new THREE.Vector3(d.position.x, d.position.y + 0.02, d.position.z - 0.05));
+  // Matrix4.lookAt points +Z from the target toward the eye, so the slip's front faces the camera.
+  const lookAtCam = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().lookAt(camera.position, inDrawer, AX.y));
+  const qFlat = cabinet.quaternion.clone().multiply(qAxis(AX.x, -Math.PI / 2));
+  slip3d.position.copy(inDrawer); slip3d.quaternion.copy(qFlat); slip3d.scale.setScalar(0.35); slip3d.visible = true;
+  const up = inDrawer.clone().add(new THREE.Vector3(0, 0.3, 0));
+  await tween(0.6, u => { const e = easeOut(u); slip3d.position.lerpVectors(inDrawer, up, e); slip3d.quaternion.slerpQuaternions(qFlat, lookAtCam, e); slip3d.scale.setScalar(0.35 + 0.35 * e); });
+  const dir = new THREE.Vector3().subVectors(camLook, camera.position).normalize();
+  // stop well in front of the open drawer (camera is 1.7 from the drawer face, the drawer sticks out 0.3)
+  const near = camera.position.clone().addScaledVector(dir, 0.8);
+  const camQ = camera.quaternion.clone();
+  await tween(0.9, u => { const e = easeInOut(u); slip3d.position.lerpVectors(up, near, e); slip3d.quaternion.slerpQuaternions(lookAtCam, camQ, e); slip3d.scale.setScalar(0.7 + 0.15 * e); });
+  return slipCanvas;
+}
+function resetCabinet() { drawers.forEach(d => { d.position.z = d.userData.z0; d.userData.front.material.emissive.setRGB(0, 0, 0); }); slip3d.visible = false; }
+
+/* ======================= Render loop ======================= */
+const timer3d = new THREE.Timer(); timer3d.connect(document);
+renderer.setAnimationLoop(time => {
+  timer3d.update(time);
+  const dt = STEP || Math.min(timer3d.getDelta(), 0.05) * SPEED;
+  const t = STEP ? animTime : timer3d.getElapsed();
+  if (!frozen) {
+    animTime += dt;
+    if (FREEZE_AT && animTime >= FREEZE_AT) frozen = true;
+    for (const tw of [...tweens]) {
+      tw.t += dt; if (tw.t < 0) continue;
+      const u = Math.min(1, tw.t / tw.dur); tw.fn(u);
+      if (u >= 1) { tweens.delete(tw); tw.res(); }
+    }
+    if (view === 'home') tube.rotation.y += dt * 0.25;
+    if (blockState === 'hover') blocks.forEach((b, i) => { b.position.y = HOVER[i].y + 0.04 * Math.sin(t * 2.2 + i); });
+    // follow the blocks up during a high toss
+    if (view === 'throw' && !camTweening) {
+      const base = VIEWS.throw().look.y, top = Math.max(...blocks.map(b => b.position.y));
+      const want = blockState === 'tossing' ? base + 0.5 * Math.max(0, top - 0.6) : base;
+      camLook.y += (want - camLook.y) * Math.min(1, dt * 5); camera.lookAt(camLook);
+    }
+  }
+  candle.intensity = 14 + Math.sin(t * 9) * 0.8 + Math.sin(t * 23) * 0.5;
+  renderer.render(scene, camera);
+  window.__frozen = frozen; // read by the screenshot script
+});
+window.__glReady = true;
+
+/* ======================= UI flow ======================= */
+let lang = 'en', draws = 0, timer = null, remaining = MEDITATE_SECONDS, enOpen = false, canThrow = false, stickNo = 1, busy = false;
+const $ = id => document.getElementById(id);
+const t = (k, v = {}) => T[lang][k].replace(/\{(\w)\}/g, (_, x) => v[x]);
+const labelVars = () => ({ n: stickNo, z: zhNum(stickNo), g: ganzhi(stickNo) });
+const show = id => document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+let shot = null;
+
+function applyLang() {
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+  document.querySelectorAll('[data-t]').forEach(el => (el.textContent = t(el.dataset.t)));
+  document.querySelectorAll('[data-tp]').forEach(el => (el.placeholder = t(el.dataset.tp)));
+  document.querySelectorAll('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  $('draw-attempt').textContent = $('throw-attempt').textContent = draws ? t('attempt', { a: draws, m: MAX_DRAWS }) : '';
+  $('stick-label').textContent = t('stickLabel', labelVars());
+  renderFortune();
+}
+
+function goHome() {
+  clearInterval(timer); canThrow = false; busy = false; show('s-home');
+  blocks.forEach(b => (b.visible = false)); blockState = 'hidden'; resetSticks(); resetCabinet(); moveCamera('home', 1.0);
+}
+function startRound() { draws = 0; startMeditation(); }
+function startMeditation() {
+  show('s-meditate'); remaining = MEDITATE_SECONDS; $('countdown').textContent = remaining;
+  clearInterval(timer);
+  timer = setInterval(() => { remaining--; $('countdown').textContent = remaining; if (remaining <= 0) finishMeditation(); }, 1000);
+}
+function finishMeditation() { clearInterval(timer); drawStick(); }
+
+function pickStick() { const f = $('force-n').value; return f === 'random' ? 1 + Math.floor(Math.random() * STICK_COUNT) : Number(f); }
+async function drawStick() {
+  if (busy) return; busy = true;
+  draws++; canThrow = false; resetCabinet(); show('s-draw');
+  stickNo = pickStick(); // decided before the animation (server-side in the real product)
+  $('draw-attempt').textContent = t('attempt', { a: draws, m: MAX_DRAWS });
+  $('draw-status').textContent = t('drawing');
+  await playDraw(stickNo);
+  $('draw-status').textContent = t('drawn', labelVars());
+  if (shot === 'stick') { frozen = true; return; }
+  await sleep(1.4);
+  layStick();
+  placeHover();
+  show('s-throw');
+  $('throw-attempt').textContent = t('attempt', { a: draws, m: MAX_DRAWS });
+  $('stick-label').textContent = t('stickLabel', labelVars());
+  $('throw-result').innerHTML = ''; $('throw-actions').innerHTML = ''; $('tap-hint').classList.remove('hidden');
+  await moveCamera('throw', 1.0);
+  canThrow = true; busy = false;
+}
+
+function pickOutcome() {
+  const forced = $('force').value;
+  if (forced !== 'random') return forced;
+  const r = Math.random(); // preview-only odds (Q23 option A): 49.5 / 24.75 / 24.75 / ~1
+  if (r < 0.01) return 'li';
+  if (r < 0.505) return 'sheng';
+  return r < 0.7525 ? 'xiao' : 'yin';
+}
+const button = (label, fn, ghost) => { const b = document.createElement('button'); b.className = 'btn' + (ghost ? ' ghost' : ''); b.textContent = label; b.onclick = fn; return b; };
+
+async function throwBlocks() {
+  if (!canThrow || blockState !== 'hover') return;
+  canThrow = false; $('tap-hint').classList.add('hidden');
+  const k = pickOutcome(), o = OUTCOMES[k];
+  await playThrow(Math.random() < 0.5 ? o.faces : [...o.faces].reverse());
+  $('throw-result').innerHTML = `<div class="name">${lang === 'en' ? o.en : o.zh}</div><div class="meaning">${lang === 'en' ? o.mEn : o.mZh}</div>`;
+  const actions = $('throw-actions');
+  if (k === 'sheng') actions.append(button(t('read'), getSlip));
+  else if (k === 'li') actions.append(button(t('throwAgain'), async () => {
+    actions.innerHTML = ''; $('throw-result').innerHTML = ''; await returnToHover(); $('tap-hint').classList.remove('hidden'); canThrow = true;
+  }));
+  else if (draws >= MAX_DRAWS) setTimeout(() => show('s-exhausted'), 1500);
+  else actions.append(button(t('redraw'), drawStick), button(t('leave'), goHome, true));
+  return k;
+}
+
+async function getSlip() {
+  if (busy) return; busy = true;
+  show('s-cabinet');
+  $('cabinet-status').textContent = t('finding', labelVars());
+  blocks.forEach(b => (b.visible = false)); blockState = 'hidden';
+  const slipCanvas = await playCabinet(stickNo);
+  if (shot === 'cabinet') { frozen = true; return; }
+  $('slip-img').src = slipCanvas.toDataURL('image/jpeg', 0.9);
+  $('slip-img').alt = t('stickLabel', labelVars());
+  await sleep(0.3);
+  slip3d.visible = false;
+  enOpen = false; $('link-out').classList.add('hidden'); renderFortune(); show('s-fortune');
+  busy = false;
+}
+function renderFortune() {
+  $('f-no').textContent = t('stickLabel', labelVars());
+  $('f-grade').textContent = lang === 'en' ? `${SAMPLE.grade.en} · ${SAMPLE.grade.zh}` : SAMPLE.grade.zh;
+  $('f-verdict').textContent = lang === 'en' ? `${SAMPLE.verdict.en} ${SAMPLE.verdict.zh}` : SAMPLE.verdict.zh;
+  $('sample-note').classList.toggle('hidden', stickNo === 1);
+  $('sample-note').textContent = t('sampleNote', labelVars());
+  $('f-zh').classList.toggle('hidden', lang === 'en');
+  $('f-zh').innerHTML = `<h3>${t('zhHead')}</h3>${SAMPLE.zhExplain}`;
+  $('f-en').innerHTML = `<h3>${t('poemEn')}</h3>${SAMPLE.enPoem.join('<br>')}<h3 style="margin-top:12px">${t('meaningEn')}</h3>${SAMPLE.enExplain}`;
+  $('f-en').classList.toggle('hidden', !enOpen);
+  $('btn-en').textContent = enOpen ? t('hideEnglish') : t('showEnglish');
+}
+function createLink() {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  const who = $('name').value.trim().replace(/[<>&"]/g, ''), out = $('link-out');
+  out.classList.remove('hidden');
+  out.innerHTML = `<div class="small">${t('linkMade')}</div><div class="link">https://oracle-sticks.example/r/${id}</div>` +
+    `<div class="small">${who ? who + ' · ' : ''}${new Date().toLocaleString(lang === 'en' ? 'en-US' : 'zh-TW')} · ${t('stickLabel', labelVars())}</div>`;
+}
+
+$('btn-start').onclick = startRound;
+$('btn-ready').onclick = finishMeditation;
+canvas.addEventListener('click', throwBlocks);
+$('btn-en').onclick = () => { enOpen = !enOpen; renderFortune(); };
+$('btn-link').onclick = createLink;
+$('btn-home').onclick = goHome;
+$('btn-retry').onclick = goHome;
+document.querySelectorAll('.lang button').forEach(b => (b.onclick = () => { lang = b.dataset.lang; applyLang(); }));
+applyLang();
+
+/* ======================= Preview hook (screenshots) ======================= */
+const params = new URLSearchParams(location.search);
+shot = params.get('shot');
+SPEED = Number(params.get('speed') || 1);
+FREEZE_AT = Number(params.get('freezeAt') || 0); // animation seconds, for screenshots
+STEP = Number(params.get('step') || 0);          // fixed seconds per frame, for slow headless renderers
+if (params.get('lowres')) { renderer.setPixelRatio(0.5); key.shadow.mapSize.set(512, 512); }
+if (params.get('n')) $('force-n').value = params.get('n');
+if (params.get('lang') === 'zh') { lang = 'zh'; applyLang(); }
+if (shot && shot !== 'home') {
+  $('force').value = OUTCOMES[shot] ? shot : 'sheng';
+  startRound(); finishMeditation();
+  const until = cond => new Promise(r => { const i = setInterval(() => { if (cond()) { clearInterval(i); r(); } }, 50); });
+  until(() => canThrow).then(async () => {
+    const k = await throwBlocks();
+    if (k === 'sheng' && (shot === 'cabinet' || shot === 'fortune')) getSlip();
+    else if (OUTCOMES[shot]) frozen = true;
+  });
+}
+</script>
+</body>
+</html>
