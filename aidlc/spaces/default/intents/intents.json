@@ -117,6 +117,38 @@
         "dirName": "261204-stick-shake-animation",
         "scope": "lean",
         "repos": [],
+        "status": "complete"
+    },
+    {
+        "uuid": "01a241e4-297f-71d0-b1e3-f9e7095133e4",
+        "slug": "block-toss-animation",
+        "dirName": "261204-block-toss-animation",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
+    },
+    {
+        "uuid": "01a241e4-2a07-7111-aac7-dca0ae865152",
+        "slug": "slip-cabinet-animation",
+        "dirName": "261204-slip-cabinet-animation",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
+    },
+    {
+        "uuid": "01a241e4-2a71-75a4-a0ed-b19b3cd13918",
+        "slug": "deployment",
+        "dirName": "261204-deployment",
+        "scope": "lean",
+        "repos": [],
+        "status": "in-flight"
+    },
+    {
+        "uuid": "01a241e4-2b14-7a24-bfad-88aff9729eca",
+        "slug": "poem-mcp-server",
+        "dirName": "261204-poem-mcp-server",
+        "scope": "lean",
+        "repos": [],
         "status": "in-flight"
     }
 ]
