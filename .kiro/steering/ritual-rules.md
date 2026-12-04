@@ -76,7 +76,7 @@ $flatUp = mt_rand() / mt_getrandmax() < 0.4975;
 $roll = $rng->int(0, 399); // 0–198 平面朝上、199–397 凸面朝上、398–399 立起
 ```
 
-擋下它的：moon-block-throw spec 的 property-based test 與十萬次分布檢定（待實作）。
+擋下它的：`tests/Unit/Ritual/MoonBlocksTest.php`（0–399 窮舉、恰好兩次 `int(0, 399)`）與 `ThrowProbabilityTest.php`（400 × 400 窮舉的精確機率、十萬次卡方檢定）。實作在 `App\Domain\Ritual\BlockFace` / `MoonBlocks`。
 
 ### 4. 永遠不要讓立筊消耗抽籤次數
 
