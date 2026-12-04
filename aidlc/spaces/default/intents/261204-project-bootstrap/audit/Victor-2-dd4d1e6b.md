@@ -84,3 +84,43 @@
 **Timestamp**: 2026-12-04T10:00:00Z
 **Event**: STAGE_COMPLETED
 **Stage**: requirements-analysis
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T10:01:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 60f7ff6 Add project-bootstrap requirements (spec before code)
+
+---
+
+## Stage Start
+**Timestamp**: 2026-12-04T10:02:00Z
+**Event**: STAGE_STARTED
+**Stage**: code-generation
+**Agent**: Kiro
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T10:10:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: code-generation
+**Details**: code-generation-plan.md（做法 + 10 個步驟，依據 laravel/laravel v12.12.2 實際檔案）；鏡像 .kiro/specs/project-bootstrap/design.md、tasks.md
+
+---
+
+## Plan Approval Requested
+**Timestamp**: 2026-12-04T10:10:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: code-generation
+**Details**: Plan Approval：核准前不產生程式碼。
+
+---
+
+## Plan Approval Recorded
+**Timestamp**: 2026-12-04T10:15:00Z
+**Event**: PLAN_APPROVAL_RECORDED
+**Stage**: code-generation
+**Details**: code-generation-plan.md（10 個步驟）核准。
+**Person Reply**: ok
