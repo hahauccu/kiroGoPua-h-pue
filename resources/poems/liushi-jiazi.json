@@ -35,651 +35,1013 @@
         {
             "number": 2,
             "ganzhi": "甲寅",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "於今此景正當時",
+                "看看欲吐百花魁",
+                "若能遇得春色到",
+                "一洒清吉脫塵埃"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 3,
             "ganzhi": "甲辰",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "勸君把定心莫虛",
+                "天註衣祿自有餘",
+                "和合重重常吉慶",
+                "時來終遇得明珠"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 4,
             "ganzhi": "甲午",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "風恬浪靜可行舟",
+                "恰是中秋月一輪",
+                "凡事不須多憂慮",
+                "福祿自有慶家門"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": [
+                "風恬浪靜可行船"
+            ]
         },
         {
             "number": 5,
             "ganzhi": "甲申",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "只恐前途命有變",
+                "勸君作急可宜先",
+                "且守長江無大事",
+                "命逢太白守身邊"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 6,
             "ganzhi": "甲戌",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "風雲致雨落洋洋",
+                "天災時氣必有傷",
+                "命內此事難和合",
+                "更逢一足出外鄉"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 7,
             "ganzhi": "乙丑",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "雲開月出正分明",
+                "不須進退問前程",
+                "婚姻皆由天註定",
+                "和合清吉萬事成"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 8,
             "ganzhi": "乙卯",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "禾稻看看結成完",
+                "此事必定兩相全",
+                "回到家中寬心坐",
+                "妻兒鼓舞樂團圓"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 9,
             "ganzhi": "乙巳",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "龍虎相隨在深山",
+                "君爾何須背後看",
+                "不知此去相愛愉",
+                "他日與我卻無干"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 10,
             "ganzhi": "乙未",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "花開結子一半枯",
+                "可惜今年汝虛度",
+                "漸漸日落西山去",
+                "勸君不用向前途"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": [
+                "可惜今年爾虛度"
+            ]
         },
         {
             "number": 11,
             "ganzhi": "乙酉",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "靈雞漸漸見分明",
+                "凡事且看子丑寅",
+                "雲開月出照天下",
+                "郎君即便見太平"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 12,
             "ganzhi": "乙亥",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "長江風浪漸漸靜",
+                "于今得進可安寧",
+                "必有貴人相扶助",
+                "凶事脫出見太平"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 13,
             "ganzhi": "丙子",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "命中正逢羅孛關",
+                "用盡心機總未休",
+                "作福問神難得過",
+                "恰是行舟上高灘"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": [
+                "命內正逢羅孛關"
+            ]
         },
         {
             "number": 14,
             "ganzhi": "丙寅",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "財中漸漸見分明",
+                "花開花謝結子成",
+                "寬心且看月中桂",
+                "郎君即便見太平"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 15,
             "ganzhi": "丙辰",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "八十原來是太公",
+                "看看晚景遇文王",
+                "目下緊事休相問",
+                "勸君且守待運通"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 16,
             "ganzhi": "丙午",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "不須作福不須求",
+                "用盡心機總未休",
+                "陽世不知陰世事",
+                "官法如爐不自由"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 17,
             "ganzhi": "丙申",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "舊恨重重未改為",
+                "家中禍患不臨身",
+                "須當謹防宜作福",
+                "龍蛇交會得和合"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 18,
             "ganzhi": "丙戌",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "君問中間此言因",
+                "看看祿馬拱前程",
+                "若得貴人多得利",
+                "和合自有兩分明"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 19,
             "ganzhi": "丁丑",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "富貴由命天註定",
+                "心高必然誤君期",
+                "不然且回依舊路",
+                "雲開月出自分明"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 20,
             "ganzhi": "丁卯",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "前途功名未得意",
+                "只恐命內有交加",
+                "兩家必定防損失",
+                "勸君且退莫咨嗟"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 21,
             "ganzhi": "丁巳",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "十方佛法有靈通",
+                "大難禍患不相同",
+                "紅日當空常照耀",
+                "還有貴人到家堂"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 22,
             "ganzhi": "丁未",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "太公家業八十成",
+                "月出光輝四海明",
+                "命內自然逢大吉",
+                "茅屋中間百事亨"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 23,
             "ganzhi": "丁酉",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "欲去長江水闊茫",
+                "前途未遂運未通",
+                "如今絲綸常在手",
+                "只恐魚水不相逢"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 24,
             "ganzhi": "丁亥",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "月出光輝四海明",
+                "前途祿位見太平",
+                "浮雲掃退終無事",
+                "可保禍患不臨身"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 25,
             "ganzhi": "戊子",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "總是前途莫心勞",
+                "求神問聖枉是多",
+                "但看雞犬日過後",
+                "不須作福事如何"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 26,
             "ganzhi": "戊寅",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "選出牡丹第一枝",
+                "勸君折取莫遲疑",
+                "世間若問相知處",
+                "萬事逢春正及時"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 27,
             "ganzhi": "戊辰",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "君爾寬心且自由",
+                "門庭清吉家無憂",
+                "財寶自然終吉利",
+                "凡事無傷不用求"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 28,
             "ganzhi": "戊午",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "於今莫作此當時",
+                "虎落平陽被犬欺",
+                "世間凡事何難定",
+                "千山萬水也遲疑"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 29,
             "ganzhi": "戊申",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "枯木可惜未逢春",
+                "如今反在暗中藏",
+                "寬心且守風霜退",
+                "還君依舊作乾坤"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 30,
             "ganzhi": "戊戌",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "漸漸看此月中和",
+                "過後須防未得高",
+                "改變顏色前途去",
+                "凡事必定見重勞"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 31,
             "ganzhi": "己丑",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "綠柳蒼蒼正當時",
+                "任君此去作乾坤",
+                "花果結實無殘謝",
+                "福祿自有慶家門"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 32,
             "ganzhi": "己卯",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "龍虎相交在門前",
+                "此事必定兩相連",
+                "黃金忽然變成鐵",
+                "何用作福問神仙"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 33,
             "ganzhi": "己巳",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "欲去長江水闊茫",
+                "行舟把定未遭風",
+                "戶內用心再作福",
+                "看看魚水得相逢"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 34,
             "ganzhi": "己未",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "危險高山行過盡",
+                "莫嫌此路有重重",
+                "若見蘭桂漸漸發",
+                "長蛇反轉變成龍"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 35,
             "ganzhi": "己酉",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "此事何須用心機",
+                "前途變怪自然知",
+                "看看此去得和合",
+                "漸漸脫出見太平"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 36,
             "ganzhi": "己亥",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "福如東海壽如山",
+                "君爾何須嘆苦難",
+                "命內自然逢大吉",
+                "祈保分明自平安"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 37,
             "ganzhi": "庚子",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "運逢得意身顯變",
+                "君爾身中皆有益",
+                "一向前途無難事",
+                "決意之中保清吉"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 38,
             "ganzhi": "庚寅",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "名顯有意在中央",
+                "不須祈禱心自安",
+                "看看早晚日過後",
+                "即時得意在其間"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 39,
             "ganzhi": "庚辰",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "意中若問神仙路",
+                "勸爾且退望高樓",
+                "寬心且守寬心坐",
+                "必然遇得貴人扶"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 40,
             "ganzhi": "庚午",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "平生富貴成祿位",
+                "君家門戶定光輝",
+                "此中必定無損失",
+                "夫妻百歲喜相隨"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 41,
             "ganzhi": "庚申",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "今行到此實難推",
+                "歌歌暢飲自徘徊",
+                "雞犬相聞消息近",
+                "婚姻夙世結成雙"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 42,
             "ganzhi": "庚戌",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "一重江水一重山",
+                "誰知此去路又難",
+                "任他改求終不過",
+                "是非終久未得安"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 43,
             "ganzhi": "辛丑",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "一年作事急如飛",
+                "君爾寬心莫遲疑",
+                "貴人還在千里外",
+                "音信月中漸漸知"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 44,
             "ganzhi": "辛卯",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "客到前途多得利",
+                "君爾何故兩相疑",
+                "雖是中間逢進退",
+                "月出光輝得運時"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 45,
             "ganzhi": "辛巳",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "花開今已結成果",
+                "富貴榮華終到老",
+                "君子小人相會合",
+                "萬事清吉莫煩惱"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 46,
             "ganzhi": "辛未",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "功名得意與君顯",
+                "前途富貴喜安然",
+                "若遇一輪明月照",
+                "十五團圓光滿天"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 47,
             "ganzhi": "辛酉",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "君爾何須問聖跡",
+                "自己心中皆有益",
+                "於今且看月中旬",
+                "凶事脫出化成吉"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 48,
             "ganzhi": "辛亥",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "陽世作事未和同",
+                "雲遮月色正朦朧",
+                "心中意欲前途去",
+                "只恐命內運未通"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 49,
             "ganzhi": "壬子",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "言語雖多不可從",
+                "風雲靜處未行龍",
+                "暗中終得明消息",
+                "君爾何須問重重"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 50,
             "ganzhi": "壬寅",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "佛前發誓無異心",
+                "且看前途得好音",
+                "此物原來本是鐵",
+                "也能變化得成金"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": [
+                "亦能變化得成金"
+            ]
         },
         {
             "number": 51,
             "ganzhi": "壬辰",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "東西南北不堪行",
+                "前途此事正可當",
+                "勸君把定莫煩惱",
+                "家門自有保安康"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 52,
             "ganzhi": "壬午",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "功名事業本由天",
+                "不須掛念意懸懸",
+                "若問中間遲與速",
+                "風雲際會在眼前"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 53,
             "ganzhi": "壬申",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "看君來問心中事",
+                "積善之家慶有餘",
+                "運亨財子雙雙至",
+                "指日喜氣溢門閭"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 54,
             "ganzhi": "壬戌",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "孤燈寂寂夜沉沉",
+                "萬事清吉萬事成",
+                "若逢陰中有善果",
+                "燒得好香達神明"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 55,
             "ganzhi": "癸丑",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "須知進退總言虛",
+                "看看發暗未必全",
+                "珠玉深藏還未變",
+                "心中但得枉徒然"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 56,
             "ganzhi": "癸卯",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "病中若得苦心勞",
+                "到底完全總未遭",
+                "去後不須回頭問",
+                "心中事務盡消磨"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 57,
             "ganzhi": "癸巳",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "勸君把定心莫虛",
+                "前途清吉得運時",
+                "到底中間無大事",
+                "又遇神仙守安居"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 58,
             "ganzhi": "癸未",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "蛇身意欲變成龍",
+                "只恐命內運未通",
+                "久病且作寬心坐",
+                "言語雖多不可從"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 59,
             "ganzhi": "癸酉",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "有心作福莫遲疑",
+                "求名清吉正當時",
+                "此事必能成會合",
+                "財寶自然喜相隨"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         },
         {
             "number": 60,
             "ganzhi": "癸亥",
-            "status": "pending",
+            "status": "draft",
             "grade": null,
-            "lines": null,
+            "lines": [
+                "月出光輝本清吉",
+                "浮雲總是蔽陰色",
+                "戶內用心再作福",
+                "當官分理便有益"
+            ],
             "translation": null,
             "explanation": null,
             "source": null,
-            "reviewed": false
+            "reviewed": false,
+            "variants": []
         }
     ]
 }

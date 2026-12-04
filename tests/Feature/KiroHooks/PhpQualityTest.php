@@ -73,7 +73,14 @@ it('KIRO-REQ-011: fails with the problems listed when Pint or tests fail', funct
 })->group('slow');
 
 it('KIRO-REQ-011: passes a formatted file whose related test passes', function () {
-    $result = runHook('php-quality.php', repoPath(), null, ['tests/Unit/ExampleTest.php'], ['KIRO_USAGE_LOG' => tempDir().'/usage.jsonl']);
+    $file = repoPath('tests/Unit/ZzHookProbeTest.php');
+    file_put_contents($file, "<?php\n\nit('probe', function () {\n    expect(true)->toBeTrue();\n});\n");
+
+    try {
+        $result = runHook('php-quality.php', repoPath(), null, ['tests/Unit/ZzHookProbeTest.php'], ['KIRO_USAGE_LOG' => tempDir().'/usage.jsonl']);
+    } finally {
+        unlink($file);
+    }
 
     expect($result['exit'])->toBe(0)
         ->and($result['out'])->toContain('passed Pint and 1 related test file(s)');

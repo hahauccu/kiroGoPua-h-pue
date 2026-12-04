@@ -2,6 +2,7 @@
 
 > AI-DLC intent：`aidlc/spaces/default/intents/261204-poem-content/`（正本：`inception/requirements-analysis/requirements.md`，與本檔內容相同）
 > 決定來源：`requirements-analysis-questions.md`（Q1–Q4）
+> 測試：`tests/Feature/Poems/PoemContentTest.php`、`tests/Unit/Poems/NoRuntimeLlmTest.php`（測試名稱以完整需求 ID 開頭）
 
 ## Introduction
 

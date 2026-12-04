@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "poem-translate",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)resources/poems/translations/[^/]+\\.json$",
+      "action": {
+        "type": "agent",
+        "prompt": "A poem translation batch file was just saved (poem-content spec, CONT-REQ-010). Do this now: (1) Run `php artisan poems:merge-translations <that file> --no-interaction </dev/null`. If it reports errors, fix the batch file and stop; saving it again re-runs this hook. (2) Run `php artisan poems:translation-queue --limit=10 --no-interaction </dev/null`. (3) If `remaining` is 0, stop and report that every poem is translated and still needs human review. Otherwise write the next batch to `resources/poems/translations/liushi-jiazi-<first>-<last>.json` (three-digit numbers) with the file tool, in the format {\"set\": \"liushi-jiazi\", \"poems\": [{\"number\", \"translation\": {\"en\": [4 lines]}, \"explanation\": {\"zh\", \"en\"}}]}. Rules (CONT-REQ-011, poem-format steering): never change the original Chinese lines; translate each poem into exactly four English lines that follow the four Chinese lines; write both explanations in your own words — never copy an existing modern interpretation; explain what the poem means for the question the person holds in their heart and give a clear direction (go ahead, wait, be careful, let go); 2–3 sentences each; refer to the deities as \"the gods\", never \"God\"; do not invent a grade or a source."
+      }
+    }
+  ]
+}

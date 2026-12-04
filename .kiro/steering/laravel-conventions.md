@@ -78,7 +78,7 @@ Http::post('https://api.openai.com/v1/chat/completions', [...]);
 正確：AI 只在開發時產生靜態內容（poem-content spec），runtime 只讀檔案
 ```
 
-擋下它的：沒有自動檢查；poem-content spec 會加入檢查（待實作）。
+擋下它的：`tests/Unit/Poems/NoRuntimeLlmTest.php`（CONT-REQ-012：`app/` 不得使用 HTTP client，也不得出現 LLM 服務的網址）。翻譯由 poem-translate hook（H7）在開發時驅動 agent 產生，結果存成 `resources/poems/` 的靜態檔。
 
 ### 5. 永遠不要寫 `.env` 或在 `config/*.php` 以外用 `env()`
 
