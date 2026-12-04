@@ -1,0 +1,251 @@
+{
+    "unit": "kiro-automation",
+    "spec": ".kiro/specs/kiro-automation/requirements.md",
+    "requirements": {
+        "KIRO-REQ-001": {
+            "files": [
+                ".kiro/steering/ritual-rules.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        },
+        "KIRO-REQ-002": {
+            "files": [
+                ".kiro/steering/laravel-conventions.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        },
+        "KIRO-REQ-003": {
+            "files": [
+                ".kiro/steering/poem-format.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        },
+        "KIRO-REQ-004": {
+            "files": [
+                ".kiro/steering/ritual-rules.md",
+                ".kiro/steering/laravel-conventions.md",
+                ".kiro/steering/poem-format.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        },
+        "KIRO-REQ-005": {
+            "files": [
+                ".kiro/steering/structure.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        },
+        "KIRO-REQ-006": {
+            "files": [
+                ".kiro/hooks/*.json"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/HookDefinitionsTest.php"
+            ]
+        },
+        "KIRO-REQ-007": {
+            "files": [
+                ".kiro/hooks/bin/lib.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/RepoGuardTest.php",
+                "tests/Feature/KiroHooks/PhpQualityTest.php",
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php",
+                "tests/Feature/KiroHooks/UsageLogTest.php",
+                "tests/Feature/KiroHooks/HookDefinitionsTest.php"
+            ]
+        },
+        "KIRO-REQ-008": {
+            "files": [
+                "tests/Feature/KiroHooks"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/HookDefinitionsTest.php"
+            ]
+        },
+        "KIRO-REQ-009": {
+            "files": [
+                ".kiro/hooks/php-quality.json",
+                ".kiro/hooks/bin/php-quality.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/PhpQualityTest.php"
+            ]
+        },
+        "KIRO-REQ-010": {
+            "files": [
+                ".kiro/hooks/php-quality.json",
+                ".kiro/hooks/bin/php-quality.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/PhpQualityTest.php"
+            ]
+        },
+        "KIRO-REQ-011": {
+            "files": [
+                ".kiro/hooks/php-quality.json",
+                ".kiro/hooks/bin/php-quality.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/PhpQualityTest.php"
+            ]
+        },
+        "KIRO-REQ-012": {
+            "files": [
+                ".kiro/hooks/php-quality.json",
+                ".kiro/hooks/bin/php-quality.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/PhpQualityTest.php"
+            ]
+        },
+        "KIRO-REQ-013": {
+            "files": [
+                ".kiro/hooks/repo-guard.json",
+                ".kiro/hooks/bin/repo-guard.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/RepoGuardTest.php"
+            ]
+        },
+        "KIRO-REQ-014": {
+            "files": [
+                ".kiro/hooks/repo-guard.json",
+                ".kiro/hooks/bin/repo-guard.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/RepoGuardTest.php"
+            ]
+        },
+        "KIRO-REQ-015": {
+            "files": [
+                ".kiro/hooks/repo-guard.json",
+                ".kiro/hooks/bin/repo-guard.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/RepoGuardTest.php"
+            ]
+        },
+        "KIRO-REQ-016": {
+            "files": [
+                ".kiro/hooks/spec-test-skeleton.json",
+                ".kiro/hooks/bin/spec-test-skeleton.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php"
+            ]
+        },
+        "KIRO-REQ-017": {
+            "files": [
+                ".kiro/hooks/spec-test-skeleton.json",
+                ".kiro/hooks/bin/spec-test-skeleton.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php"
+            ]
+        },
+        "KIRO-REQ-018": {
+            "files": [
+                ".kiro/hooks/spec-test-skeleton.json",
+                ".kiro/hooks/bin/spec-test-skeleton.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php"
+            ]
+        },
+        "KIRO-REQ-019": {
+            "files": [
+                ".kiro/hooks/spec-test-skeleton.json",
+                ".kiro/hooks/bin/spec-test-skeleton.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php"
+            ]
+        },
+        "KIRO-REQ-020": {
+            "files": [
+                ".kiro/hooks/migration-reminder.json"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/MigrationReminderTest.php"
+            ]
+        },
+        "KIRO-REQ-021": {
+            "files": [
+                ".kiro/hooks/usage-log.json",
+                ".kiro/hooks/bin/usage-log.php",
+                ".kiro/hooks/bin/lib.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/LibTest.php",
+                "tests/Feature/KiroHooks/UsageLogTest.php"
+            ]
+        },
+        "KIRO-REQ-022": {
+            "files": [
+                ".kiro/hooks/usage-log.json",
+                ".kiro/hooks/bin/usage-log.php",
+                ".kiro/hooks/bin/lib.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/UsageLogTest.php"
+            ]
+        },
+        "KIRO-REQ-023": {
+            "files": [
+                ".kiro/hooks/usage-log.json",
+                ".kiro/hooks/bin/usage-log.php",
+                ".kiro/hooks/bin/lib.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/RepoGuardTest.php",
+                "tests/Feature/KiroHooks/PhpQualityTest.php",
+                "tests/Feature/KiroHooks/SpecTestSkeletonTest.php"
+            ]
+        },
+        "KIRO-REQ-024": {
+            "files": [
+                ".kiro/hooks/usage-log.json",
+                ".kiro/hooks/bin/usage-log.php",
+                ".kiro/hooks/bin/lib.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/LibTest.php",
+                "tests/Feature/KiroHooks/UsageLogTest.php"
+            ]
+        },
+        "KIRO-REQ-025": {
+            "files": [
+                ".kiro/hooks/bin/usage-report.php"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/UsageLogTest.php"
+            ]
+        },
+        "KIRO-REQ-026": {
+            "files": [
+                ".kiro/logs/usage.jsonl"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/LibTest.php"
+            ]
+        },
+        "KIRO-REQ-027": {
+            "files": [
+                ".kiro/steering/project-rules.md"
+            ],
+            "tests": [
+                "tests/Feature/KiroHooks/SteeringTest.php"
+            ]
+        }
+    }
+}

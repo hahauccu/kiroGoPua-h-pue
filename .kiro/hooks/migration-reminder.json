@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "migration-reminder",
+      "trigger": "PostFileCreate",
+      "matcher": "(^|/)database/migrations/[^/]+\\.php$",
+      "action": {
+        "type": "agent",
+        "prompt": "A new migration was just created. Before moving on, check it against laravel-conventions.md: (1) use only column types and indexes that work on both SQLite (local and tests) and MySQL (production) — no enum(), no raw SQL, no database-specific functions; (2) down() must fully reverse up(); (3) add or update a Pest test that runs the migration (RefreshDatabase) and asserts the new tables and columns exist. Report what you checked."
+      }
+    }
+  ]
+}

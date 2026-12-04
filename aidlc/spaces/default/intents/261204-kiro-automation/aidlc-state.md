@@ -49,7 +49,7 @@
 - [x] requirements-analysis — EXECUTE
 
 ### CONSTRUCTION PHASE
-- [-] code-generation — EXECUTE（計畫已核准，實作中）
+- [?] code-generation — EXECUTE（9 / 9 步驟完成，等待核准）
 - [ ] build-and-test — EXECUTE
 
 ### OPERATION PHASE
@@ -61,10 +61,10 @@
 - **Lifecycle Phase**: CONSTRUCTION
 - **Current Stage**: code-generation
 - **Next Stage**: build-and-test
-- **Status**: Implementing（code-generation）
-- **Last Updated**: 2026-12-04T12:05:00Z
+- **Status**: Awaiting approval（code-generation）；hooks 尚未被 Kiro 載入
+- **Last Updated**: 2026-12-04T12:55:00Z
 
 ## Session Resume Point
 - **Last Completed Stage**: requirements-analysis
-- **Next Action**: 使用者核准計畫後 commit design.md、tasks.md，再逐項實作
+- **Next Action**: 使用者在 Agent Hooks 面板確認 8 個 hook 已載入並啟用；核准後進入 build-and-test，由 agent 實際觸發 H1–H5
 - **Pending Artifacts**: requirements.md

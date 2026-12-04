@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "spec-test-skeleton",
+      "trigger": "PostFileSave",
+      "matcher": "\\.kiro/specs/[^/]+/requirements\\.md$",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/spec-test-skeleton.php {{filePath}}"
+      }
+    }
+  ]
+}

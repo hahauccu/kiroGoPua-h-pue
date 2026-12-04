@@ -1,0 +1,39 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "usage-log-write",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/usage-log.php tool"
+      }
+    },
+    {
+      "name": "usage-log-shell",
+      "trigger": "PostToolUse",
+      "matcher": "shell",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/usage-log.php tool"
+      }
+    },
+    {
+      "name": "usage-log-stop",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/usage-log.php stop"
+      }
+    },
+    {
+      "name": "task-checks",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/usage-log.php task"
+      }
+    }
+  ]
+}

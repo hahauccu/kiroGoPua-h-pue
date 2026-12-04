@@ -56,6 +56,10 @@ inclusion: always
 
 未經使用者核准，不得進入下一個階段。
 
+### spec task 的執行方式
+
+從 rng-engine spec（intent 3）起，`tasks.md` 的 task 以 Kiro 的 spec task 執行功能逐項執行（在 `tasks.md` 按 Start task），讓 `PreTaskExec` / `PostTaskExec` hook 真的觸發、task 打勾由 Kiro 記錄。對話只用於提問、撰寫 spec 與核准。project-bootstrap、kiro-automation 兩個 spec 是在對話中執行的（hook 尚未建立）。
+
 ### 與 Kiro spec 同步
 
 AI-DLC 產出物是來源；Kiro spec 是同步的鏡像，兩者在同一個 commit 內更新。

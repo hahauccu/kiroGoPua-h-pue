@@ -108,3 +108,33 @@
 **Stage**: code-generation
 **Details**: code-generation-plan.md（9 個步驟）核准。
 **Person Reply**: ok 專案正式能跑的部分 推了嗎
+
+---
+
+## Source Committed
+**Timestamp**: 2026-12-04T12:11:00Z
+**Event**: SOURCE_COMMITTED
+**Details**: 9985d2a Add kiro-automation design and tasks (approved plan, before code)；與 2b7fbad 一起 push 到 origin/main。
+
+---
+
+## Artifact Created
+**Timestamp**: 2026-12-04T12:55:00Z
+**Event**: ARTIFACT_CREATED
+**Stage**: code-generation
+**Details**: 5 個 hook 定義檔（8 個 hook）、6 個 PHP 腳本、3 份新 steering、structure.md 改 manual、project-rules 新增 spec task 執行方式、8 個測試檔；code-summary.md、unit-test-instructions.md、traceability.json（27 條）。lint、analyse、91 tests（404 assertions）、build 全部通過。
+
+---
+
+## Note
+**Timestamp**: 2026-12-04T12:55:00Z
+**Event**: NOTE
+**Stage**: code-generation
+**Details**: 實作期間 agent 寫入大量 .php 與 .kiro 檔案，但 `.kiro/logs/usage.jsonl` 仍為 0 行：Kiro 尚未載入新 hook。需使用者在 Agent Hooks 面板確認。
+
+---
+
+## Stage Awaiting Approval
+**Timestamp**: 2026-12-04T12:55:00Z
+**Event**: STAGE_AWAITING_APPROVAL
+**Stage**: code-generation

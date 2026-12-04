@@ -1,22 +1,30 @@
 ---
-inclusion: always
+inclusion: manual
 ---
 
 # Repo 結構
 
+> 用 `#structure` 在對話中叫出。
+
 ```
-/                          Laravel 應用程式根目錄（project-bootstrap 後建立）
+/                          Laravel 12 應用程式
+├── app/  routes/  config/  database/  resources/  tests/   Laravel 慣例目錄
+├── resources/poems/       籤詩資料（poem-catalog spec 建立）
+├── .github/workflows/     CI：lint → analyse → test → build
 ├── .kiro/
-│   ├── steering/          常駐規則：project-rules、product、tech、structure
-│   └── specs/<label>/     Kiro spec：requirements.md、design.md、tasks.md（AI-DLC 產出物的鏡像）
+│   ├── steering/          常駐與條件載入的規則
+│   ├── specs/<label>/     Kiro spec：requirements.md、design.md、tasks.md（AI-DLC 產出物的鏡像）
+│   ├── hooks/             hook 定義（*.json）
+│   │   └── bin/           hook 的 PHP 腳本（每個都有 tests/Feature/KiroHooks/ 的測試）
+│   ├── logs/usage.jsonl   hook 寫的使用日誌（只有中繼資料）
+│   └── settings/mcp.json  Laravel Boost MCP（agent 不能寫，由使用者維護）
 └── aidlc/
     └── spaces/default/
-        ├── memory/        AI-DLC 專案層規則（引用 .kiro/steering/project-rules.md）
-        ├── knowledge/     領域資料（例如籤詩原文、出處）
-        └── intents/
-            ├── intents.json            intent 登記表
-            └── <YYMMDD>-<label>/       單一 intent 的狀態、稽核紀錄、各階段產出物
+        ├── memory/        AI-DLC 專案層規則
+        ├── knowledge/     領域研究（擲筊、評分重點）
+        └── intents/<YYMMDD>-<label>/   每個 intent 的狀態、稽核、各階段產出物
 ```
 
-- 應用程式程式碼放在 repo 根目錄，不放在 `aidlc/` 底下。
-- `.kiro/` 和 `aidlc/` 全部進 git。
+- 應用程式程式碼不放在 `aidlc/` 底下。
+- `.kiro/` 與 `aidlc/` 全部進 git；`tests/Feature/Bootstrap/RepositoryRulesTest.php` 與 repo-guard hook 確保 `.kiro/` 不會被忽略。
+- `tests/Feature/Pending/` 由 spec-test-skeleton hook 產生，不要手動編輯。

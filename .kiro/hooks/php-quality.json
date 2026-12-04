@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "php-quality",
+      "trigger": "PostFileSave",
+      "matcher": "(^|/)(app|routes|database|config|tests)/.*\\.php$",
+      "action": {
+        "type": "command",
+        "command": "php .kiro/hooks/bin/php-quality.php {{filePath}}"
+      }
+    }
+  ]
+}

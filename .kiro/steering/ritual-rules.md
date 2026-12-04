@@ -1,0 +1,104 @@
+---
+inclusion: always
+---
+
+# 儀式規則
+
+> 來源：`aidlc/.../261204-oracle-sticks-scope/ideation/approval-handoff/decision-log.md`（D-03–D-10）。數字改動必須先改 decision log 並經使用者核准。
+
+## 流程
+
+開始 → 默想（60 秒或「想好了」，前端提示）→ 抽籤 → 擲筊 → 聖筊：到籤詩櫃取籤詩 → 解籤 → 選填姓名產生專屬連結。
+
+## 數字
+
+| 規則 | 值 |
+|---|---|
+| 單片筊落地權重（平面朝上 : 凸面朝上 : 立起） | 199 : 199 : 2，每片獨立以 `0..399` 抽一次 |
+| 兩片組合 | 聖筊（一平一凸）49.50%、笑筊（兩平）24.75%、陰筊（兩凸）24.75%、立筊（至少一片立起）約 1.00% |
+| 成功條件 | 擲一次，聖筊即成功 |
+| 每輪抽籤上限 | 3 次（含第一次） |
+| 立筊 | 不算成功也不算失敗；再擲一次，不消耗抽籤次數 |
+| 用完 3 次 | 顯示「今日緣分未到，建議明天再來」，只有「重試」回首頁；不強制冷卻 |
+| 籤號 | 1–60 均勻抽取 |
+
+## 文案（主詞一律是 "The gods"）
+
+| 結果 | EN 標題 | 中文標題 |
+|---|---|---|
+| 聖筊 | The gods say OK. | 聖筊：神明應允 |
+| 笑筊 | The gods laugh. | 笑筊：神明笑而不答 |
+| 陰筊 | The gods say no. | 陰筊：神明不允 |
+| 立筊 | The gods are here. | 立筊：神明顯靈 |
+
+完整說明文字見 `intent-capture-questions.md` Q25。
+
+## 永遠不要
+
+### 1. 永遠不要在前端產生或決定結果
+
+```js
+// 錯誤：前端擲筊
+const outcome = Math.random() < 0.495 ? 'sheng' : 'xiao';
+```
+
+```js
+// 正確：前端只送動作，播放伺服器給的結果
+const { outcome } = await post('/ritual/throw');
+playToss(outcome);
+```
+
+擋下它的：ritual-http spec 的測試「任何前端送來的結果欄位都被忽略」（待實作）。
+
+### 2. 永遠不要採信前端送來的結果、籤號、seed 或機率
+
+```php
+// 錯誤
+$stick = $request->integer('stick');
+```
+
+```php
+// 正確：籤號只來自伺服器 session
+$stick = $session->currentStick();
+```
+
+擋下它的：ritual-http、share-link spec 的測試（待實作）。
+
+### 3. 永遠不要改權重或用浮點數比較
+
+```php
+// 錯誤
+$flatUp = mt_rand() / mt_getrandmax() < 0.4975;
+```
+
+```php
+// 正確：整數權重，可注入的 CSPRNG
+$roll = $rng->int(0, 399); // 0–198 平面朝上、199–397 凸面朝上、398–399 立起
+```
+
+擋下它的：moon-block-throw spec 的 property-based test 與十萬次分布檢定（待實作）。
+
+### 4. 永遠不要讓立筊消耗抽籤次數
+
+```php
+// 錯誤
+$session->attempts++; // 不論結果
+```
+
+```php
+// 正確
+if ($outcome !== Outcome::Standing) {
+    $session->attempts++;
+}
+```
+
+擋下它的：ritual-session spec 的 property-based test「抽籤次數 ≤ 3」（待實作）。
+
+### 5. 永遠不要用 "God" 當主詞
+
+```text
+錯誤：God says OK.
+正確：The gods say OK.
+```
+
+擋下它的：i18n spec 的翻譯測試（待實作）。
